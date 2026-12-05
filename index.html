@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Reine - Hero Section</title>
+<style>
+  :root {
+    --ivory: #FAF7F2;
+    --champagne: #C9A96A;
+    --gold: #B9975B;
+    --black: #111111;
+    --taupe: #8A7D70;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; font-family: Georgia, 'Times New Roman', serif; background: var(--ivory); }
+  body { color: #fff; }
+
+  /* HERO - sama seperti referensi Brunello: satu layar penuh, tidak di-scroll */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    background: var(--ivory);
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+  }
+  .hero-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(17,17,17,0.55) 0%, rgba(17,17,17,0.15) 45%, rgba(17,17,17,0.25) 100%);
+  }
+
+  /* HEADER - sama seperti referensi: Menu kiri, logo tengah, ikon kanan, menempel di atas foto */
+  .header {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 48px;
+    color: #fff;
+  }
+  .header-left, .header-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex: 1;
+  }
+  .header-right { justify-content: flex-end; }
+  .header-center {
+    flex: 1;
+    text-align: center;
+    font-size: 26px;
+    letter-spacing: 0.35em;
+    font-weight: 400;
+    text-indent: 0.35em;
+    white-space: nowrap;
+  }
+  .menu-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .menu-btn span.lines { display: inline-block; width: 22px; }
+  .menu-btn span.lines i { display: block; height: 1px; background: #fff; margin: 6px 0; }
+  .icon-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.03em;
+  }
+  .icon-btn svg { width: 22px; height: 22px; stroke: #fff; fill: none; stroke-width: 1.4; }
+
+  /* PANAH KIRI KANAN - sama seperti referensi: Browse previous / next media */
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    width: 48px; height: 48px;
+    border: 1px solid rgba(255,255,255,0.6);
+    border-radius: 50%;
+    background: rgba(17,17,17,0.15);
+    color: #fff;
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-arrow.prev { left: 32px; }
+  .nav-arrow.next { right: 32px; }
+
+  /* KONTEN HERO - sama seperti referensi: headline di tengah bawah */
+  .hero-content {
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 88px;
+    z-index: 10;
+    text-align: center;
+    padding: 0 24px;
+  }
+  .eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1.05;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    margin-bottom: 18px;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.25);
+  }
+  .rotating {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 28px;
+    min-height: 18px;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-gold {
+    background: var(--champagne);
+    color: var(--black);
+    border: 1px solid var(--champagne);
+    padding: 14px 34px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.85);
+    padding: 14px 34px;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  /* KANAN BAWAH - sama seperti referensi: Scroll to explore dan Find the ideal gift */
+  .hero-bottom-right {
+    position: absolute;
+    right: 48px;
+    bottom: 32px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+  }
+  .scroll-link { color: #fff; background: none; border: none; cursor: pointer; font-size: 12px; letter-spacing: 0.12em; }
+  .hero-bottom-left {
+    position: absolute;
+    left: 48px;
+    bottom: 32px;
+    z-index: 10;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.9);
+  }
+
+  @media (max-width: 768px) {
+    .header { padding: 20px 20px; }
+    .header-center { font-size: 18px; letter-spacing: 0.22em; }
+    .header-right .label { display: none; }
+    .nav-arrow { display: none; }
+    .hero-content { bottom: 110px; }
+    .hero-bottom-right, .hero-bottom-left { display: none; }
+  }
+</style>
+</head>
+<body>
+  <section class="hero" aria-label="Hero Maison Reine">
+    <img class="hero-media" src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Aurelia Pleated Gown champagne gold">
+    <div class="hero-shade"></div>
+
+    <header class="header">
+      <div class="header-left">
+        <button class="menu-btn" type="button" aria-label="Menu">
+          <span class="lines"><i></i><i></i><i></i></span>
+          Menu
+        </button>
+      </div>
+      <div class="header-center">MAISON REINE</div>
+      <div class="header-right">
+        <button class="icon-btn" type="button" aria-label="Wishlist">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1.2 4.5 2.8l1 1.6 1-1.6C14 6.2 15.5 5 17.5 5 21 5 23 8.5 21.5 12c-2 4.3-9.5 9-9.5 9z"/></svg>
+          <span class="label">Wishlist</span>
+        </button>
+        <button class="icon-btn" type="button" aria-label="Tas">
+          <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="label">Tas</span>
+        </button>
+      </div>
+    </header>
+
+    <button class="nav-arrow prev" type="button" aria-label="Browse previous media">&#8249;</button>
+    <button class="nav-arrow next" type="button" aria-label="Browse next media">&#8250;</button>
+
+    <div class="hero-content">
+      <p class="eyebrow">Welcome to Maison Reine</p>
+      <h1>The Art of Quiet Luxury</h1>
+      <p class="rotating" id="rotating">Crafted quietly, worn timelessly</p>
+      <div class="hero-actions">
+        <button class="btn-gold" type="button">Belanja Koleksi</button>
+        <button class="btn-outline" type="button">Find the ideal gift</button>
+      </div>
+    </div>
+
+    <div class="hero-bottom-left">Aurelia Pleated Gown, Champagne</div>
+    <div class="hero-bottom-right">
+      <button class="scroll-link" type="button">Scroll to explore &#8595;</button>
+    </div>
+  </section>
+
+<script>
+  // Teks berputar, sama seperti referensi Brunello, tanpa AI
+  var texts = [
+    "Crafted quietly, worn timelessly",
+    "Timeless elegance, made to last",
+    "Where ideas become endless possibilities"
+  ];
+  var i = 0;
+  var el = document.getElementById("rotating");
+  setInterval(function() {
+    i = (i + 1) % texts.length;
+    el.textContent = texts[i];
+  }, 3000);
+</script>
+</body>
+</html>
