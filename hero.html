@@ -10,156 +10,167 @@
     --champagne: #C9A96A;
     --gold: #B9975B;
     --black: #111111;
-    --taupe: #8A7D70;
-    --card-bg: #EDE8E0;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { font-family: Georgia, 'Times New Roman', serif; background: var(--ivory); color: var(--black); }
-  body { min-height: 100vh; }
+  html, body { height: 100%; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #050914;
+    color: #fff;
+    overflow: hidden;
+  }
 
-  /* HEADER - Menu kiri, logo tengah, ikon kanan, di atas background ivory */
-  .header {
+  /* HERO - sama persis seperti screenshot referensi Brunello:
+     latar malam berbintang, logo di tengah atas,
+     7 card portrait berjajar di tengah, card tengah lebih besar,
+     headline besar di bawah */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 22px 48px;
-    color: var(--black);
-  }
-  .header-left, .header-right { display: flex; align-items: center; gap: 24px; flex: 1; }
-  .header-right { justify-content: flex-end; }
-  .header-center { flex: 1; text-align: center; font-size: 20px; letter-spacing: 0.32em; font-weight: 400; text-indent: 0.32em; white-space: nowrap; }
-  .menu-btn { background: none; border: none; color: var(--black); font-family: Georgia, serif; font-size: 14px; letter-spacing: 0.05em; cursor: pointer; display: flex; align-items: center; gap: 10px; }
-  .menu-btn span.lines { display: inline-block; width: 20px; }
-  .menu-btn span.lines i { display: block; height: 1px; background: var(--black); margin: 5px 0; }
-  .icon-btn { background: none; border: none; color: var(--black); cursor: pointer; display: flex; align-items: center; gap: 7px; font-family: Arial, sans-serif; font-size: 12px; letter-spacing: 0.03em; }
-  .icon-btn svg { width: 20px; height: 20px; stroke: var(--black); fill: none; stroke-width: 1.4; }
-
-  /* HERO - teks kecil di atas, gambar di dalam card seperti referensi Brunello */
-  .hero { max-width: 1180px; margin: 0 auto; padding: 12px 24px 56px; text-align: center; }
-  .eyebrow { font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
-  h1 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.15; font-weight: 400; letter-spacing: 0.01em; margin-bottom: 10px; }
-  .rotating { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--taupe); margin-bottom: 26px; min-height: 16px; }
-
-  /* MEDIA CARD - seperti frame media di referensi Brunello */
-  .media-wrap { position: relative; max-width: 1080px; margin: 0 auto; }
-  .media-card {
-    position: relative;
-    border-radius: 18px;
-    overflow: hidden;
-    background: var(--card-bg);
-    box-shadow: 0 24px 60px rgba(17,17,17,0.12);
-    aspect-ratio: 16 / 9;
-    max-height: 68vh;
-  }
-  .media-card img { width: 100%; height: 100%; object-fit: cover; object-position: center 28%; display: block; }
-  .media-label {
-    position: absolute; top: 18px; left: 18px;
-    background: rgba(250,247,242,0.92); color: var(--black);
-    font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 0.12em;
-    padding: 8px 12px; border-radius: 20px;
+    padding: 36px 24px 48px;
+    background:
+      radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 28% 12%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 42% 28%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 58% 10%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 72% 24%, #fff 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 86% 14%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 94% 38%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 6% 48%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 20% 68%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 80% 62%, #fff 50%, transparent 51%),
+      radial-gradient(1px 1px at 96% 68%, #fff 50%, transparent 51%),
+      radial-gradient(ellipse at 50% 0%, rgba(201,169,106,0.12), transparent 55%),
+      linear-gradient(to bottom, #050914 0%, #070d1f 55%, #050914 100%);
   }
 
-  /* GLASS CARD DI DALAM GAMBAR - seperti Discover the look di referensi Brunello */
-  .look-card {
-    position: absolute; left: 18px; bottom: 18px; right: 18px;
-    display: flex; align-items: center; justify-content: space-between; gap: 14px;
-    background: rgba(17,17,17,0.55);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 14px;
-    padding: 14px 16px;
-    color: #fff;
-    text-align: left;
+  /* LOGO ATAS TENGAH - sama seperti screenshot */
+  .logo {
+    text-align: center;
+    z-index: 2;
   }
-  .look-card .look-title { font-size: 15px; letter-spacing: 0.02em; }
-  .look-card .look-sub { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 0.08em; color: rgba(255,255,255,0.85); margin-top: 3px; }
-  .look-card .look-link { font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--champagne); text-transform: uppercase; white-space: nowrap; }
-  .look-card .look-heart { background: none; border: none; color: #fff; cursor: pointer; font-size: 18px; line-height: 1; }
-
-  /* PANAH BROWSE MEDIA - seperti referensi Brunello, di sisi card */
-  .nav-arrow {
-    position: absolute; top: 50%; transform: translateY(-50%);
+  .logo-mark {
     width: 44px; height: 44px;
-    border: 1px solid rgba(17,17,17,0.25); border-radius: 50%;
-    background: #fff; color: var(--black); font-size: 20px; cursor: pointer;
+    margin: 0 auto 10px;
+    border: 1px solid var(--champagne);
+    border-radius: 2px;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 8px 24px rgba(17,17,17,0.1);
-    z-index: 5;
+    font-size: 20px; color: var(--champagne); letter-spacing: 0.05em;
   }
-  .nav-arrow.prev { left: -22px; }
-  .nav-arrow.next { right: -22px; }
+  .logo-text {
+    font-size: 20px;
+    letter-spacing: 0.42em;
+    text-indent: 0.42em;
+    font-weight: 400;
+    white-space: nowrap;
+  }
 
-  .scroll-hint { margin-top: 22px; font-family: Arial, sans-serif; font-size: 11px; letter-spacing: 0.14em; color: var(--taupe); }
+  /* 7 CARD - sama seperti screenshot: berjajar, portrait, card tengah lebih besar */
+  .cards {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 1280px;
+    z-index: 2;
+  }
+  .card {
+    flex: 0 0 11.5%;
+    aspect-ratio: 3 / 4;
+    border: 1px solid rgba(255,255,255,0.65);
+    border-radius: 2px;
+    overflow: hidden;
+    cursor: pointer;
+    background: #111;
+    opacity: 0.92;
+    transition: transform 0.35s ease, border-color 0.35s ease, opacity 0.35s ease;
+  }
+  .card img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+  }
+  .card.active {
+    flex-basis: 14.5%;
+    aspect-ratio: 3 / 4.4;
+    border: 1px solid var(--champagne);
+    box-shadow: 0 0 0 1px var(--champagne), 0 18px 48px rgba(0,0,0,0.55);
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  .card.detail img { object-position: center 82%; filter: brightness(0.92); }
+  .card.detail-top img { object-position: center 12%; filter: brightness(0.9); }
+
+  /* HEADLINE BAWAH - sama persis seperti screenshot */
+  h1 {
+    font-size: clamp(34px, 4.6vw, 62px);
+    line-height: 1.1;
+    font-weight: 400;
+    text-align: center;
+    letter-spacing: 0.01em;
+    z-index: 2;
+    max-width: 1100px;
+  }
 
   @media (max-width: 768px) {
-    .header { padding: 18px 20px; }
-    .header-center { font-size: 16px; letter-spacing: 0.22em; }
-    .header-right .label { display: none; }
-    .media-card { aspect-ratio: 4 / 5; max-height: none; }
-    .nav-arrow { display: none; }
-    .look-card { flex-wrap: wrap; }
+    .hero { padding: 28px 16px 36px; }
+    .logo-text { font-size: 15px; letter-spacing: 0.3em; }
+    .cards { gap: 8px; overflow-x: auto; justify-content: flex-start; padding: 0 4px; }
+    .card { flex: 0 0 32%; }
+    .card.active { flex-basis: 38%; }
+    h1 { font-size: 30px; }
   }
 </style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-left">
-      <button class="menu-btn" type="button" aria-label="Menu">
-        <span class="lines"><i></i><i></i><i></i></span>
-        Menu
-      </button>
-    </div>
-    <div class="header-center">MAISON REINE</div>
-    <div class="header-right">
-      <button class="icon-btn" type="button" aria-label="Wishlist">
-        <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.5-9C1 8.5 3 5 6.5 5c2 0 3.5 1.2 4.5 2.8l1 1.6 1-1.6C14 6.2 15.5 5 17.5 5 21 5 23 8.5 21.5 12c-2 4.3-9.5 9-9.5 9z"/></svg>
-        <span class="label">Wishlist</span>
-      </button>
-      <button class="icon-btn" type="button" aria-label="Tas">
-        <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
-        <span class="label">Tas</span>
-      </button>
-    </div>
-  </header>
-
   <section class="hero" aria-label="Hero Maison Reine">
-    <p class="eyebrow">Welcome to Maison Reine</p>
-    <h1>The Art of Quiet Luxury</h1>
-    <p class="rotating" id="rotating">Crafted quietly, worn timelessly</p>
-
-    <div class="media-wrap">
-      <button class="nav-arrow prev" type="button" aria-label="Browse previous media">&#8249;</button>
-      <div class="media-card">
-        <img src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Aurelia Pleated Gown champagne gold">
-        <span class="media-label">Koleksi Baru, Musim Ini</span>
-        <div class="look-card">
-          <div>
-            <div class="look-title">Aurelia Pleated Gown</div>
-            <div class="look-sub">Champagne, pleated mengalir</div>
-          </div>
-          <span class="look-link">Discover the look</span>
-          <button class="look-heart" type="button" aria-label="Wishlist">&#9825;</button>
-        </div>
-      </div>
-      <button class="nav-arrow next" type="button" aria-label="Browse next media">&#8250;</button>
+    <div class="logo">
+      <div class="logo-mark">MR</div>
+      <div class="logo-text">MAISON REINE</div>
     </div>
 
-    <p class="scroll-hint">Scroll to explore</p>
+    <div class="cards" id="cards">
+      <div class="card" data-title="Sculpted Peplum Ensemble">
+        <img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt="Sculpted Peplum Ensemble, close up">
+      </div>
+      <div class="card" data-title="Celeste Asymmetric Jumpsuit">
+        <img src="assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" alt="Celeste Asymmetric Jumpsuit">
+      </div>
+      <div class="card" data-title="Opal Wrap Coat">
+        <img src="assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" alt="Opal Wrap Coat, taman malam">
+      </div>
+      <div class="card active" data-title="Lumiere Cape Dress">
+        <img src="assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp" alt="Lumiere Cape Dress, emas">
+      </div>
+      <div class="card" data-title="Aurelia Pleated Gown">
+        <img src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Aurelia Pleated Gown, champagne">
+      </div>
+      <div class="card detail" data-title="Sculpted Peplum Ensemble, detail">
+        <img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt="Sculpted Peplum Ensemble, detail gaun">
+      </div>
+      <div class="card detail-top" data-title="Opal Wrap Coat, detail lampu">
+        <img src="assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" alt="Opal Wrap Coat, detail lampu malam">
+      </div>
+    </div>
+
+    <h1>Where ideas become endless possibilities</h1>
   </section>
 
 <script>
-  var texts = [
-    "Crafted quietly, worn timelessly",
-    "Timeless elegance, made to last",
-    "Where ideas become endless possibilities"
-  ];
-  var i = 0;
-  var el = document.getElementById("rotating");
-  setInterval(function() {
-    i = (i + 1) % texts.length;
-    el.textContent = texts[i];
-  }, 3000);
+  // Klik card untuk jadikan card tengah yang aktif, seperti carousel referensi
+  var cards = document.querySelectorAll(".card");
+  cards.forEach(function(card) {
+    card.addEventListener("click", function() {
+      cards.forEach(function(c) { c.classList.remove("active"); });
+      card.classList.add("active");
+    });
+  });
 </script>
 </body>
 </html>
