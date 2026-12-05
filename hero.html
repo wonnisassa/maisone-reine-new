@@ -20,10 +20,10 @@
     overflow: hidden;
   }
 
-  /* HERO - sama persis seperti screenshot referensi Brunello:
+  /* HERO CAROUSEL - seperti referensi Brunello:
      latar malam berbintang, logo di tengah atas,
-     7 card portrait berjajar di tengah, card tengah lebih besar,
-     headline besar di bawah */
+     7 card carousel, card yang sampai di tengah menonjol lebih besar,
+     card makin ke pinggir makin kecil, headline di bawah */
   .hero {
     position: relative;
     width: 100%;
@@ -50,11 +50,7 @@
       linear-gradient(to bottom, #050914 0%, #070d1f 55%, #050914 100%);
   }
 
-  /* LOGO ATAS TENGAH - sama seperti screenshot */
-  .logo {
-    text-align: center;
-    z-index: 2;
-  }
+  .logo { text-align: center; z-index: 2; }
   .logo-mark {
     width: 34px; height: 34px;
     margin: 0 auto 8px;
@@ -71,43 +67,76 @@
     white-space: nowrap;
   }
 
-  /* 7 CARD - sama seperti screenshot: berjajar, portrait, card tengah lebih besar */
+  /* CAROUSEL */
+  .carousel {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+  }
   .cards {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     width: 100%;
-    max-width: 920px;
-    z-index: 2;
   }
   .card {
-    flex: 0 0 11%;
-    aspect-ratio: 3 / 4;
-    border: 1px solid rgba(255,255,255,0.65);
+    flex: 0 0 92px;
+    height: 124px;
+    border: 1px solid rgba(255,255,255,0.55);
     border-radius: 2px;
     overflow: hidden;
     cursor: pointer;
     background: #111;
-    opacity: 0.92;
-    transition: transform 0.35s ease, border-color 0.35s ease, opacity 0.35s ease;
+    transition: transform 0.55s ease, opacity 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease;
+    will-change: transform;
   }
   .card img {
     width: 100%; height: 100%;
     object-fit: cover; display: block;
+    pointer-events: none;
   }
   .card.active {
-    flex-basis: 13.5%;
-    aspect-ratio: 3 / 4.4;
     border: 1px solid var(--champagne);
     box-shadow: 0 0 0 1px var(--champagne), 0 14px 36px rgba(0,0,0,0.55);
-    opacity: 1;
-    transform: scale(1.03);
   }
   .card.detail img { object-position: center 82%; filter: brightness(0.92); }
   .card.detail-top img { object-position: center 12%; filter: brightness(0.9); }
 
-  /* HEADLINE BAWAH - sama persis seperti screenshot */
+  .nav {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.5);
+    background: rgba(5,9,20,0.45);
+    color: #fff;
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 20;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav:hover { border-color: var(--champagne); color: var(--champagne); }
+  .nav.prev { left: -8px; }
+  .nav.next { right: -8px; }
+
+  .caption {
+    margin-top: 18px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--champagne);
+    text-align: center;
+    z-index: 2;
+    min-height: 14px;
+  }
+
   h1 {
     font-size: clamp(26px, 3.2vw, 42px);
     line-height: 1.1;
@@ -121,9 +150,8 @@
   @media (max-width: 768px) {
     .hero { padding: 28px 16px 36px; }
     .logo-text { font-size: 15px; letter-spacing: 0.3em; }
-    .cards { gap: 8px; overflow-x: auto; justify-content: flex-start; padding: 0 4px; }
-    .card { flex: 0 0 32%; }
-    .card.active { flex-basis: 38%; }
+    .card { flex-basis: 62px; height: 84px; }
+    .nav { display: none; }
     h1 { font-size: 30px; }
   }
 </style>
@@ -135,42 +163,106 @@
       <div class="logo-text">MAISON REINE</div>
     </div>
 
-    <div class="cards" id="cards">
-      <div class="card" data-title="Sculpted Peplum Ensemble">
-        <img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt="Sculpted Peplum Ensemble, close up">
-      </div>
-      <div class="card" data-title="Celeste Asymmetric Jumpsuit">
-        <img src="assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" alt="Celeste Asymmetric Jumpsuit">
-      </div>
-      <div class="card" data-title="Opal Wrap Coat">
-        <img src="assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" alt="Opal Wrap Coat, taman malam">
-      </div>
-      <div class="card active" data-title="Lumiere Cape Dress">
-        <img src="assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp" alt="Lumiere Cape Dress, emas">
-      </div>
-      <div class="card" data-title="Aurelia Pleated Gown">
-        <img src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Aurelia Pleated Gown, champagne">
-      </div>
-      <div class="card detail" data-title="Sculpted Peplum Ensemble, detail">
-        <img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt="Sculpted Peplum Ensemble, detail gaun">
-      </div>
-      <div class="card detail-top" data-title="Opal Wrap Coat, detail lampu">
-        <img src="assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" alt="Opal Wrap Coat, detail lampu malam">
-      </div>
+    <div class="carousel" id="carousel">
+      <button class="nav prev" id="prevBtn" aria-label="Sebelumnya">&#8249;</button>
+      <div class="cards" id="cards"></div>
+      <button class="nav next" id="nextBtn" aria-label="Berikutnya">&#8250;</button>
     </div>
+    <div class="caption" id="caption">Lumiere Cape Dress</div>
 
     <h1>Where ideas become endless possibilities</h1>
   </section>
 
 <script>
-  // Klik card untuk jadikan card tengah yang aktif, seperti carousel referensi
-  var cards = document.querySelectorAll(".card");
-  cards.forEach(function(card) {
-    card.addEventListener("click", function() {
-      cards.forEach(function(c) { c.classList.remove("active"); });
-      card.classList.add("active");
+  // Data 7 card, urutan awal: Lumiere di tengah (posisi 3)
+  var looks = [
+    { title: "Sculpted Peplum Ensemble", src: "assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp", cls: "" },
+    { title: "Celeste Asymmetric Jumpsuit", src: "assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp", cls: "" },
+    { title: "Opal Wrap Coat", src: "assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp", cls: "" },
+    { title: "Lumiere Cape Dress", src: "assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp", cls: "" },
+    { title: "Aurelia Pleated Gown", src: "assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp", cls: "" },
+    { title: "Sculpted Peplum Ensemble, detail", src: "assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp", cls: "detail" },
+    { title: "Opal Wrap Coat, detail", src: "assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp", cls: "detail-top" }
+  ];
+
+  var wrap = document.getElementById("cards");
+  var caption = document.getElementById("caption");
+  var scales = [1.24, 1.04, 0.88, 0.74];
+  var opacities = [1, 0.95, 0.82, 0.68];
+
+  // Buat elemen card sekali, lalu putar urutannya
+  var els = looks.map(function(look) {
+    var div = document.createElement("div");
+    div.className = "card " + look.cls;
+    var img = document.createElement("img");
+    img.src = look.src;
+    img.alt = look.title;
+    div.appendChild(img);
+    div.addEventListener("click", function() {
+      var pos = els.indexOf(div);
+      if (pos !== 3) {
+        rotate(pos - 3);
+        pauseAuto();
+      }
     });
+    return div;
   });
+
+  function render() {
+    els.forEach(function(el, pos) {
+      var dist = Math.abs(pos - 3);
+      el.style.transform = "scale(" + scales[dist] + ")";
+      el.style.opacity = opacities[dist];
+      el.style.zIndex = 10 - dist;
+      el.classList.toggle("active", pos === 3);
+      wrap.appendChild(el);
+    });
+    caption.textContent = looks[3].title;
+  }
+
+  function rotateLeft(n) {
+    for (var i = 0; i < n; i++) {
+      looks.push(looks.shift());
+      els.push(els.shift());
+    }
+    render();
+  }
+  function rotateRight(n) {
+    for (var i = 0; i < n; i++) {
+      looks.unshift(looks.pop());
+      els.unshift(els.pop());
+    }
+    render();
+  }
+  function rotate(n) {
+    if (n > 0) rotateLeft(n);
+    if (n < 0) rotateRight(-n);
+  }
+
+  document.getElementById("nextBtn").addEventListener("click", function() { rotateLeft(1); pauseAuto(); });
+  document.getElementById("prevBtn").addEventListener("click", function() { rotateRight(1); pauseAuto(); });
+
+  // Carousel jalan otomatis, card yang sampai di tengah menonjol lebih besar
+  var timer = null;
+  var resumeTimer = null;
+  function startAuto() {
+    stopAuto();
+    timer = setInterval(function() { rotateLeft(1); }, 4500);
+  }
+  function stopAuto() {
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+  function pauseAuto() {
+    stopAuto();
+    if (resumeTimer) clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(startAuto, 8000);
+  }
+  var carousel = document.getElementById("carousel");
+  carousel.addEventListener("mouseenter", stopAuto);
+  carousel.addEventListener("mouseleave", startAuto);
+
+  render();
+  startAuto();
 </script>
 </body>
 </html>
