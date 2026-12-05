@@ -20,9 +20,12 @@
     overflow: hidden;
   }
 
-  /* HERO CAROUSEL - seperti referensi Brunello, animasi geser mulus:
-     card benar-benar bergeser meluncur, bukan lompat kaku.
-     Card tengah skala 1,18x seperti referensi, makin ke pinggir makin kecil */
+  /* HERO - posisi teks dicocokkan dengan referensi, diukur 5 Des 2026, viewport 1908x869:
+     Header y 55-155, Menu kiri dan ikon kanan y sekitar 78, logo tengah y 55-155.
+     Tidak ada teks di atas card, celah logo ke card 50 px.
+     Card y 205-450, headline langsung di bawah card, celah 35 px, tanpa label di bawah card.
+     Headline y 485-535, sub-headline y 555-580, celah 20-25 px.
+     Footer kiri dan kanan y 825-840, 30-45 px dari bawah. */
   .hero {
     position: relative;
     width: 100%;
@@ -31,8 +34,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    padding: 28px 24px 36px;
+    justify-content: flex-start;
+    padding: 55px 24px 30px;
     background:
       radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
       radial-gradient(1px 1px at 28% 12%, #fff 50%, transparent 51%),
@@ -49,7 +52,28 @@
       linear-gradient(to bottom, #050914 0%, #070d1f 55%, #050914 100%);
   }
 
-  .logo { text-align: center; z-index: 2; }
+  /* HEADER - seperti referensi: Menu kiri, logo tengah, ikon kanan, sejajar di atas */
+  .header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 2;
+  }
+  .menu, .header-icons {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding-top: 12px;
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    white-space: nowrap;
+  }
+  .burger { display: inline-flex; flex-direction: column; gap: 3px; }
+  .burger span { display: block; width: 16px; height: 1px; background: #fff; }
+  .logo { text-align: center; }
   .logo-mark {
     width: 34px; height: 34px;
     margin: 0 auto 8px;
@@ -66,11 +90,12 @@
     white-space: nowrap;
   }
 
-  /* CAROUSEL - panggung geser, card bergerak meluncur */
+  /* CAROUSEL - celah 50 px dari bawah logo, seperti referensi */
   .carousel {
     position: relative;
     width: 100%;
     max-width: 920px;
+    margin-top: 50px;
     z-index: 2;
     cursor: grab;
     user-select: none;
@@ -129,52 +154,83 @@
   .nav.prev { left: -6px; }
   .nav.next { right: -6px; }
 
-  .caption {
-    margin-top: 14px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px;
-    letter-spacing: 0.3em;
-    text-transform: uppercase;
-    color: var(--champagne);
+  /* BLOK TEKS DI BAWAH CARD - celah 35 px dari bawah card, tanpa label di bawah card */
+  .headline-block {
+    margin-top: 35px;
     text-align: center;
     z-index: 2;
-    min-height: 14px;
   }
-
   h1 {
     font-size: clamp(26px, 3.2vw, 42px);
     line-height: 1.1;
     font-weight: 400;
-    text-align: center;
     letter-spacing: 0.01em;
-    z-index: 2;
     max-width: 820px;
+  }
+  .subheadline {
+    margin-top: 22px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.85);
+    text-align: center;
+  }
+
+  .spacer { flex: 1; }
+
+  /* FOOTER HERO - kiri dan kanan, 30 px dari bawah, seperti referensi */
+  .hero-footer {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    z-index: 2;
   }
 
   @media (max-width: 768px) {
-    .hero { padding: 28px 16px 36px; }
+    .hero { padding: 28px 16px 24px; }
     .logo-text { font-size: 15px; letter-spacing: 0.3em; }
+    .menu span:last-child, .header-icons { display: none; }
+    .carousel { margin-top: 28px; }
     .stage { height: 150px; }
     .card { width: 62px; height: 84px; margin-left: -31px; margin-top: -42px; }
     h1 { font-size: 30px; }
+    .hero-footer { font-size: 9px; }
   }
 </style>
 </head>
 <body>
   <section class="hero" aria-label="Hero Maison Reine">
-    <div class="logo">
-      <div class="logo-mark">MR</div>
-      <div class="logo-text">MAISON REINE</div>
-    </div>
+    <header class="header">
+      <div class="menu"><span class="burger"><span></span><span></span><span></span></span><span>Menu</span></div>
+      <div class="logo">
+        <div class="logo-mark">MR</div>
+        <div class="logo-text">MAISON REINE</div>
+      </div>
+      <div class="header-icons"><span>Wishlist</span><span>Tas</span></div>
+    </header>
 
     <div class="carousel" id="carousel">
       <button class="nav prev" id="prevBtn" aria-label="Sebelumnya">&#8249;</button>
       <div class="stage" id="stage"></div>
       <button class="nav next" id="nextBtn" aria-label="Berikutnya">&#8250;</button>
     </div>
-    <div class="caption" id="caption">Lumiere Cape Dress</div>
 
-    <h1>Where ideas become endless possibilities</h1>
+    <div class="headline-block">
+      <h1>Where ideas become endless possibilities</h1>
+      <p class="subheadline">Welcome to the Maison Reine Boutique</p>
+    </div>
+
+    <div class="spacer"></div>
+
+    <div class="hero-footer">
+      <span>&copy;2026 Maison Reine</span>
+      <span>The Art of Quiet Luxury</span>
+    </div>
   </section>
 
 <script>
@@ -189,14 +245,11 @@
   ];
 
   var stage = document.getElementById("stage");
-  var caption = document.getElementById("caption");
   var carousel = document.getElementById("carousel");
   var centerIndex = 3;
   var offsets = [-344, -236, -128, 0, 128, 236, 344];
   var prevRaw = looks.map(function(_, i) { return i - centerIndex; });
 
-  // Skala mulus dari jarak ke tengah, bukan lompat per posisi:
-  // 0 px = 1,18, 128 px = 1,0, 236 px = 0,88, 344 px = 0,76
   function smoothValue(absX, points) {
     if (absX <= points[0][0]) return points[0][1];
     for (var i = 1; i < points.length; i++) {
@@ -239,13 +292,10 @@
   function render(extraDx, animate) {
     if (animate === false) stage.classList.add("no-anim");
     else stage.classList.remove("no-anim");
-    var closestIdx = centerIndex;
-    var closestAbs = 9999;
     els.forEach(function(el, idx) {
       var raw = wrapRaw(idx - centerIndex);
       var offset = offsets[raw + 3] + (extraDx || 0);
       var absX = Math.abs(offset);
-      // Yang besar adalah card yang paling dekat ke tengah, bukan posisi tetap
       var scale = smoothValue(absX, scalePoints);
       var opacity = smoothValue(absX, opacityPoints);
       var lift = -8 * Math.max(0, 1 - absX / 128);
@@ -260,10 +310,7 @@
         el.style.transition = "";
       }
       prevRaw[idx] = raw;
-      if (absX < closestAbs) { closestAbs = absX; closestIdx = idx; }
     });
-    // Caption mengikuti card yang paling dekat ke tengah saat digeser
-    caption.textContent = looks[closestIdx].title;
   }
 
   function move(step) {
@@ -274,7 +321,6 @@
   document.getElementById("nextBtn").addEventListener("click", function() { move(1); pauseAuto(); });
   document.getElementById("prevBtn").addEventListener("click", function() { move(-1); pauseAuto(); });
 
-  // Geser pakai kursor, animasi meluncur mulus, bukan lompat kaku
   var isDown = false;
   var startX = 0;
   var dragDx = 0;
@@ -297,7 +343,6 @@
     if (!isDown) return;
     isDown = false;
     carousel.classList.remove("dragging");
-    // Snap ke card berikutnya yang paling dekat ke tengah, bukan sekadar geser posisi
     var steps = Math.round(Math.abs(dragDx) / 110);
     if (steps > 0) {
       if (dragDx < 0) move(steps);
@@ -312,7 +357,6 @@
   carousel.addEventListener("pointerup", endDrag);
   carousel.addEventListener("pointercancel", endDrag);
 
-  // Autoplay seperti referensi, satu langkah tiap 4,5 detik, gerakan meluncur mulus
   var timer = null;
   var resumeTimer = null;
   function startAuto() {
