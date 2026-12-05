@@ -76,14 +76,21 @@
     align-items: center;
     justify-content: center;
     z-index: 2;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
   }
+  .carousel.dragging { cursor: grabbing; }
   .cards {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
     width: 100%;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
+  .cards.dragging { transition: none; }
   .card {
     flex: 0 0 92px;
     height: 124px;
@@ -106,24 +113,7 @@
   }
   .card.detail img { object-position: center 82%; filter: brightness(0.92); }
   .card.detail-top img { object-position: center 12%; filter: brightness(0.9); }
-
-  .nav {
-    position: absolute;
-    top: 50%; transform: translateY(-50%);
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.5);
-    background: rgba(5,9,20,0.45);
-    color: #fff;
-    font-size: 18px;
-    line-height: 1;
-    cursor: pointer;
-    z-index: 20;
-    display: flex; align-items: center; justify-content: center;
-  }
-  .nav:hover { border-color: var(--champagne); color: var(--champagne); }
-  .nav.prev { left: -8px; }
-  .nav.next { right: -8px; }
+  .card img { -webkit-user-drag: none; }
 
   .caption {
     margin-top: 18px;
@@ -151,7 +141,6 @@
     .hero { padding: 28px 16px 36px; }
     .logo-text { font-size: 15px; letter-spacing: 0.3em; }
     .card { flex-basis: 62px; height: 84px; }
-    .nav { display: none; }
     h1 { font-size: 30px; }
   }
 </style>
@@ -164,9 +153,7 @@
     </div>
 
     <div class="carousel" id="carousel">
-      <button class="nav prev" id="prevBtn" aria-label="Sebelumnya">&#8249;</button>
       <div class="cards" id="cards"></div>
-      <button class="nav next" id="nextBtn" aria-label="Berikutnya">&#8250;</button>
     </div>
     <div class="caption" id="caption">Lumiere Cape Dress</div>
 
@@ -191,19 +178,19 @@
   var opacities = [1, 0.95, 0.82, 0.68];
 
   // Buat elemen card sekali, lalu putar urutannya
+  var dragMoved = false;
   var els = looks.map(function(look) {
     var div = document.createElement("div");
     div.className = "card " + look.cls;
     var img = document.createElement("img");
     img.src = look.src;
     img.alt = look.title;
+    img.draggable = false;
     div.appendChild(img);
     div.addEventListener("click", function() {
+      if (dragMoved) return;
       var pos = els.indexOf(div);
-      if (pos !== 3) {
-        rotate(pos - 3);
-        pauseAuto();
-      }
+      if (pos !== 3) rotate(pos - 3);
     });
     return div;
   });
@@ -239,30 +226,45 @@
     if (n < 0) rotateRight(-n);
   }
 
-  document.getElementById("nextBtn").addEventListener("click", function() { rotateLeft(1); pauseAuto(); });
-  document.getElementById("prevBtn").addEventListener("click", function() { rotateRight(1); pauseAuto(); });
-
-  // Carousel jalan otomatis, card yang sampai di tengah menonjol lebih besar
-  var timer = null;
-  var resumeTimer = null;
-  function startAuto() {
-    stopAuto();
-    timer = setInterval(function() { rotateLeft(1); }, 4500);
-  }
-  function stopAuto() {
-    if (timer) { clearInterval(timer); timer = null; }
-  }
-  function pauseAuto() {
-    stopAuto();
-    if (resumeTimer) clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(startAuto, 8000);
-  }
+  // Geser pakai kursor, tanpa tombol. Seret kiri atau kanan, lepas untuk snap mulus ke tengah.
   var carousel = document.getElementById("carousel");
-  carousel.addEventListener("mouseenter", stopAuto);
-  carousel.addEventListener("mouseleave", startAuto);
+  var isDown = false;
+  var startX = 0;
+  var dragDx = 0;
+
+  carousel.addEventListener("pointerdown", function(e) {
+    isDown = true;
+    dragMoved = false;
+    startX = e.clientX;
+    dragDx = 0;
+    carousel.classList.add("dragging");
+    wrap.classList.add("dragging");
+    carousel.setPointerCapture(e.pointerId);
+  });
+  carousel.addEventListener("pointermove", function(e) {
+    if (!isDown) return;
+    dragDx = e.clientX - startX;
+    if (Math.abs(dragDx) > 8) dragMoved = true;
+    wrap.style.transform = "translateX(" + dragDx + "px)";
+  });
+  function endDrag() {
+    if (!isDown) return;
+    isDown = false;
+    carousel.classList.remove("dragging");
+    wrap.classList.remove("dragging");
+    wrap.style.transform = "";
+    var steps = Math.round(Math.abs(dragDx) / 80);
+    if (steps > 0) {
+      if (dragDx < 0) rotateLeft(steps);
+      else rotateRight(steps);
+    }
+    dragDx = 0;
+    setTimeout(function() { dragMoved = false; }, 50);
+  }
+  carousel.addEventListener("pointerup", endDrag);
+  carousel.addEventListener("pointercancel", endDrag);
 
   render();
-  startAuto();
 </script>
 </body>
 </html>
