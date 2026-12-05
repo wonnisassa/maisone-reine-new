@@ -305,18 +305,18 @@
   .new-arrivals-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    gap: 32px;
   }
   .product-card {
-    background: #fff;
-    border: 1px solid #E8DDD0;
-    border-radius: 4px;
-    overflow: hidden;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
     cursor: pointer;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    transition: transform 0.35s ease;
     text-align: left;
   }
-  .product-card:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(17,17,17,0.12); }
+  .product-card:hover { transform: translateY(-4px); box-shadow: none; }
   .product-photo { position: relative; background: #EDE8E0; }
   .product-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
   .wishlist-btn {
@@ -327,19 +327,8 @@
     box-shadow: 0 4px 12px rgba(17,17,17,0.15);
   }
   .wishlist-btn.active { color: var(--gold); }
-  .product-body { padding: 18px 20px 22px; }
-  .product-collection {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--taupe);
-  }
-  .product-body h3 { font-size: 18px; font-weight: 400; margin: 8px 0 6px; }
-  .product-price {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 15px; color: var(--gold);
-  }
-  .new-arrivals-more {
-    display: block; text-align: center; margin-top: 36px;
+  .product-discover {
+    display: block; margin-top: 14px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
     color: var(--black); cursor: pointer;
@@ -424,43 +413,28 @@
     <div class="new-arrivals-inner">
       <p class="new-arrivals-eyebrow">New Arrivals</p>
       <h2>Explore Fresh Designs Today</h2>
-      <p class="new-arrivals-sub">Tiga produk terbaru, satu dari setiap koleksi. Nama dan harga terlihat langsung di grid, tidak disembunyikan seperti di referensi.</p>
+      <p class="new-arrivals-sub">Seperti di referensi, grid hanya menampilkan foto dan hati wishlist. Nama dan harga muncul setelah produk diklik.</p>
       <div class="new-arrivals-grid">
-        <article class="product-card" data-product="Aurelia Pleated Gown" data-price="Rp1.100.000" tabindex="0">
+        <article class="product-card" data-product="Aurelia Pleated Gown" data-price="Rp1.100.000" data-collection="Atelier" tabindex="0">
           <div class="product-photo">
             <img src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Aurelia Pleated Gown">
             <button class="wishlist-btn" data-product="Aurelia Pleated Gown" aria-label="Tambah Aurelia Pleated Gown ke Wishlist">&#9825;</button>
           </div>
-          <div class="product-body">
-            <span class="product-collection">Atelier</span>
-            <h3>Aurelia Pleated Gown</h3>
-            <span class="product-price">Rp1.100.000</span>
-          </div>
+          <span class="product-discover" id="newArrivalsMore">Discover More New Arrivals &gt;</span>
         </article>
-        <article class="product-card" data-product="Lumiere Cape Dress" data-price="Rp1.200.000" tabindex="0">
+        <article class="product-card" data-product="Lumiere Cape Dress" data-price="Rp1.200.000" data-collection="Muse" tabindex="0">
           <div class="product-photo">
             <img src="assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp" alt="Lumiere Cape Dress">
             <button class="wishlist-btn" data-product="Lumiere Cape Dress" aria-label="Tambah Lumiere Cape Dress ke Wishlist">&#9825;</button>
           </div>
-          <div class="product-body">
-            <span class="product-collection">Muse</span>
-            <h3>Lumiere Cape Dress</h3>
-            <span class="product-price">Rp1.200.000</span>
-          </div>
         </article>
-        <article class="product-card" data-product="Voyage Trench Coat" data-price="Rp1.050.000" tabindex="0">
+        <article class="product-card" data-product="Voyage Trench Coat" data-price="Rp1.050.000" data-collection="Voyage" tabindex="0">
           <div class="product-photo">
             <img src="assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" alt="Voyage Trench Coat">
             <button class="wishlist-btn" data-product="Voyage Trench Coat" aria-label="Tambah Voyage Trench Coat ke Wishlist">&#9825;</button>
           </div>
-          <div class="product-body">
-            <span class="product-collection">Voyage</span>
-            <h3>Voyage Trench Coat</h3>
-            <span class="product-price">Rp1.050.000</span>
-          </div>
         </article>
       </div>
-      <span class="new-arrivals-more" id="newArrivalsMore">Discover More New Arrivals &rarr;</span>
       <p class="new-arrivals-note" id="newArrivalsNote">Klik produk untuk melihat detailnya di Section 8.</p>
     </div>
   </section>
@@ -650,7 +624,8 @@
     card.addEventListener("click", openProduct);
     card.addEventListener("keydown", function(e) { if (e.key === "Enter") openProduct(); });
   });
-  document.getElementById("newArrivalsMore").addEventListener("click", function() {
+  document.getElementById("newArrivalsMore").addEventListener("click", function(e) {
+    e.stopPropagation();
     newArrivalsNote.innerHTML = "Katalog lengkap dengan semua produk akan dibuka di Section 8.";
   });
 
