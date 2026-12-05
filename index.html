@@ -214,6 +214,9 @@
     .creations { min-height: 90vh; padding: 60px 16px; }
     .creations-thumb { width: 52px; height: 70px; }
     .creations-thumbs { gap: 8px; margin-top: 32px; }
+    .gift-options { grid-template-columns: 1fr; }
+    .gift-results { grid-template-columns: repeat(2, 1fr); }
+    .gift-panel { padding: 32px 20px; }
   }
 
   /* SECTION 5: NEW ARRIVALS - pola referensi, hanya foto dan hati di grid */
@@ -426,6 +429,113 @@
     text-align: center; margin-top: 24px; min-height: 18px;
   }
   .creations-note strong { color: #fff; font-weight: 400; }
+
+  /* SECTION 7: GIFT FINDER tanpa AI - seperti Find the ideal gift di referensi, 4 langkah filter statis */
+  .gift {
+    background: var(--ivory);
+    color: var(--black);
+    padding: 80px 24px 90px;
+    border-top: 1px solid #EFE9E0;
+  }
+  .gift-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .gift-eyebrow {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); text-align: center;
+  }
+  .gift h2 {
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 400; text-align: center;
+    margin: 14px 0 12px;
+  }
+  .gift-sub {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px; color: var(--taupe);
+    text-align: center; max-width: 560px; margin: 0 auto;
+    line-height: 1.6;
+  }
+  .gift-panel {
+    background: #fff;
+    border: 1px solid #E8DDD0;
+    border-radius: 4px;
+    padding: 40px 32px;
+    margin-top: 48px;
+  }
+  .gift-step-label {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--taupe);
+  }
+  .gift-question { font-size: 24px; font-weight: 400; margin: 12px 0 28px; }
+  .gift-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .gift-option {
+    border: 1px solid #E8DDD0;
+    background: var(--ivory);
+    padding: 20px 12px;
+    cursor: pointer;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px; color: var(--black);
+    border-radius: 4px;
+    transition: border-color 0.3s ease, background 0.3s ease;
+  }
+  .gift-option:hover { border-color: var(--champagne); }
+  .gift-option.selected { border-color: var(--gold); background: #F7F0E3; }
+  .gift-back {
+    margin-top: 24px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--taupe); background: none; border: none; cursor: pointer;
+  }
+  .gift-breadcrumb {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px; color: var(--taupe);
+    margin: 48px 0 24px;
+  }
+  .gift-breadcrumb strong { color: var(--black); font-weight: 400; }
+  .gift-results {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    text-align: left;
+  }
+  .gift-result-card {
+    background: #fff;
+    border: 1px solid #E8DDD0;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .gift-result-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(17,17,17,0.12); }
+  .gift-result-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #EDE8E0; }
+  .gift-result-body { padding: 16px 16px 18px; }
+  .gift-result-body h3 { font-size: 16px; font-weight: 400; margin: 0 0 6px; }
+  .gift-result-price {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px; color: var(--gold);
+  }
+  .gift-more {
+    display: block; text-align: center; margin-top: 32px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--black); cursor: pointer;
+  }
+  .gift-restart {
+    display: block; text-align: center; margin-top: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--taupe); cursor: pointer;
+  }
+  .gift-note {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px; color: var(--taupe);
+    text-align: center; margin-top: 20px; min-height: 18px;
+  }
+  .gift-note strong { color: var(--black); font-weight: 400; }
 </style>
 </head>
 <body>
@@ -538,6 +648,27 @@
         <img class="creations-thumb" data-product="Celeste Asymmetric Jumpsuit" src="assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" alt="Celeste Asymmetric Jumpsuit" tabindex="0">
       </div>
       <p class="creations-note" id="creationsNote"></p>
+    </div>
+  </section>
+
+  <section class="gift" id="gift" aria-label="Find the ideal gift Maison Reine">
+    <div class="gift-inner">
+      <p class="gift-eyebrow">Gift Finder</p>
+      <h2>Find the ideal gift</h2>
+      <p class="gift-sub">Jawab empat langkah cepat, tanpa AI, dan kami tunjukkan hadiah yang paling cocok.</p>
+      <div class="gift-panel" id="giftPanel">
+        <p class="gift-step-label" id="giftStepLabel">Step 1 of 4</p>
+        <h3 class="gift-question" id="giftQuestion">Who is the gift for?</h3>
+        <div class="gift-options" id="giftOptions"></div>
+        <button class="gift-back" id="giftBack" style="display:none">&larr; Back</button>
+      </div>
+      <div id="giftResultsWrap" style="display:none">
+        <p class="gift-breadcrumb" id="giftBreadcrumb"></p>
+        <div class="gift-results" id="giftResults"></div>
+        <span class="gift-more" id="giftMore">View more products &gt;</span>
+        <p class="gift-note" id="giftNote"></p>
+        <span class="gift-restart" id="giftRestart">Start over</span>
+      </div>
     </div>
   </section>
 
@@ -755,6 +886,113 @@
   document.getElementById("creationsDiscover").addEventListener("click", function() {
     creationsNote.innerHTML = "Katalog lengkap dengan semua produk akan dibuka di Section 8.";
   });
+
+  // Section 7 Gift Finder tanpa AI: 4 langkah, filter statis dengan skor, hasil 4 kolom
+  var giftProducts = [
+    { name: "Aurelia Pleated Gown", collection: "Atelier", category: "Dresses", style: "Elegant and refined", who: ["For Her", "For Mom"], price: "Rp1.100.000", photo: "assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" },
+    { name: "Sculpted Peplum Ensemble", collection: "Atelier", category: "Sets & Jumpsuits", style: "Elegant and refined", who: ["For Her", "For a Friend"], price: "Rp1.150.000", photo: "assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" },
+    { name: "Lumiere Cape Dress", collection: "Muse", category: "Dresses", style: "Elegant and refined", who: ["For Her", "For Mom", "For a Friend"], price: "Rp1.200.000", photo: "assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp" },
+    { name: "Celeste Asymmetric Jumpsuit", collection: "Muse", category: "Sets & Jumpsuits", style: "Casual and urban", who: ["For Her", "For a Friend"], price: "Rp1.150.000", photo: "assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" },
+    { name: "Opal Wrap Coat", collection: "Muse", category: "Outerwear", style: "Elegant and refined", who: ["For Her", "For Mom"], price: "Rp1.250.000", photo: "assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" },
+    { name: "Voyage Trench Coat", collection: "Voyage", category: "Outerwear", style: "Casual and urban", who: ["For Her", "For Mom", "For a Friend"], price: "Rp1.050.000", photo: "assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" }
+  ];
+  var giftSteps = [
+    { key: "who", question: "Who is the gift for?", options: ["For Her", "For Mom", "For a Friend"] },
+    { key: "category", question: "What kind of gift?", options: ["Dresses", "Outerwear", "Sets & Jumpsuits"] },
+    { key: "style", question: "Which style fits best?", options: ["Elegant and refined", "Casual and urban", "Active and dynamic"] }
+  ];
+  var giftAnswers = {};
+  var giftStep = 0;
+  var giftPanel = document.getElementById("giftPanel");
+  var giftResultsWrap = document.getElementById("giftResultsWrap");
+  var giftResultsEl = document.getElementById("giftResults");
+  var giftNote = document.getElementById("giftNote");
+  var giftMore = document.getElementById("giftMore");
+  var giftRanked = [];
+  var giftShown = 0;
+  function renderGiftStep() {
+    var step = giftSteps[giftStep];
+    document.getElementById("giftStepLabel").textContent = "Step " + (giftStep + 1) + " of 4";
+    document.getElementById("giftQuestion").textContent = step.question;
+    var box = document.getElementById("giftOptions");
+    box.innerHTML = "";
+    step.options.forEach(function(opt) {
+      var btn = document.createElement("button");
+      btn.className = "gift-option";
+      btn.type = "button";
+      btn.textContent = opt;
+      if (giftAnswers[step.key] === opt) btn.classList.add("selected");
+      btn.addEventListener("click", function() {
+        giftAnswers[step.key] = opt;
+        if (giftStep < giftSteps.length - 1) { giftStep++; renderGiftStep(); }
+        else { showGiftResults(); }
+      });
+      box.appendChild(btn);
+    });
+    document.getElementById("giftBack").style.display = giftStep === 0 ? "none" : "inline-block";
+  }
+  document.getElementById("giftBack").addEventListener("click", function() {
+    if (giftStep > 0) { giftStep--; renderGiftStep(); }
+  });
+  function giftScore(p) {
+    var s = 0;
+    if (p.who.indexOf(giftAnswers.who) !== -1) s += 1;
+    if (p.category === giftAnswers.category) s += 2;
+    if (p.style === giftAnswers.style) s += 2;
+    return s;
+  }
+  function renderGiftCards(list) {
+    list.forEach(function(p) {
+      var card = document.createElement("article");
+      card.className = "gift-result-card";
+      card.tabIndex = 0;
+      var img = document.createElement("img");
+      img.src = p.photo; img.alt = p.name;
+      var body = document.createElement("div");
+      body.className = "gift-result-body";
+      var h = document.createElement("h3");
+      h.textContent = p.name;
+      var price = document.createElement("span");
+      price.className = "gift-result-price";
+      price.textContent = p.price;
+      body.appendChild(h); body.appendChild(price);
+      card.appendChild(img); card.appendChild(body);
+      function openGiftProduct() {
+        try { localStorage.setItem("maison-reine-product", p.name); } catch (e) {}
+        giftNote.innerHTML = "<strong>" + p.name + "</strong>, " + p.price + ". Detail produk akan dibuka di Section 8.";
+      }
+      card.addEventListener("click", openGiftProduct);
+      card.addEventListener("keydown", function(e) { if (e.key === "Enter") openGiftProduct(); });
+      giftResultsEl.appendChild(card);
+    });
+  }
+  function showGiftResults() {
+    giftRanked = giftProducts.slice().sort(function(a, b) { return giftScore(b) - giftScore(a); });
+    giftResultsEl.innerHTML = "";
+    giftShown = 0;
+    var first = giftRanked.slice(0, 4);
+    renderGiftCards(first);
+    giftShown = first.length;
+    giftMore.style.display = giftShown < giftRanked.length ? "block" : "none";
+    document.getElementById("giftBreadcrumb").innerHTML = "Your selection: <strong>" + giftAnswers.who + " &gt; " + giftAnswers.category + " &gt; " + giftAnswers.style + "</strong>";
+    giftPanel.style.display = "none";
+    giftResultsWrap.style.display = "block";
+    giftNote.innerHTML = "";
+  }
+  giftMore.addEventListener("click", function() {
+    var rest = giftRanked.slice(giftShown);
+    renderGiftCards(rest);
+    giftShown += rest.length;
+    giftMore.style.display = "none";
+  });
+  document.getElementById("giftRestart").addEventListener("click", function() {
+    giftAnswers = {};
+    giftStep = 0;
+    giftResultsWrap.style.display = "none";
+    giftPanel.style.display = "block";
+    renderGiftStep();
+  });
+  renderGiftStep();
 
   render(0);
   startAuto();
