@@ -14,7 +14,6 @@
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { min-height: 100%; }
-  html { scroll-snap-type: y mandatory; }
   body {
     font-family: Georgia, 'Times New Roman', serif;
     background: #050914;
@@ -1349,7 +1348,26 @@
     mixmatchSection.classList.add("visible");
   }
 
-  /* Zoom foto mengikuti scroll di frame layar penuh (Creations, Gift, Mix and Match) */
+  /* Zoom foto mengikuti scroll di frame layar penuh (Creations, Gift, Mix and Match).
+     Progres dihitung dari posisi scroll dan posisi layout section, bukan dari
+     posisi gambar di layar, supaya tetap berubah untuk section yang menempel. */
+  function pageScrollY() {
+    if (typeof window.scrollY === "number" && window.scrollY) return window.scrollY;
+    var de = document.documentElement;
+    if (de && typeof de.scrollTop === "number" && de.scrollTop) return de.scrollTop;
+    var b = document.body;
+    if (b && typeof b.scrollTop === "number" && b.scrollTop) return b.scrollTop;
+    return 0;
+  }
+  function docTopOf(el) {
+    var top = 0;
+    var node = el;
+    while (node) {
+      top += node.offsetTop || 0;
+      node = node.offsetParent;
+    }
+    return top;
+  }
   var scrollZoomTargets = [];
   ["creationsBg", "giftBg"].forEach(function(id) {
     var el = document.getElementById(id);
@@ -1360,33 +1378,104 @@
   function applyScrollZoom() {
     var vh = (typeof window.innerHeight === "number" && window.innerHeight) || 0;
     if (!vh) return;
+    var y = pageScrollY();
     scrollZoomTargets.forEach(function(img) {
-      if (!img.getBoundingClientRect) return;
-      var rect = img.getBoundingClientRect();
-      if (!rect.height) return;
-      var progress = (vh - rect.top) / vh;
+      var section = null;
+      var node = img;
+      while (node && node.tagName !== "SECTION") node = node.parentNode;
+      section = node;
+      if (!section || typeof section.offsetTop !== "number") return;
+      var top = docTopOf(section);
+      var progress = (y - top + vh) / vh;
       if (progress < 0) progress = 0;
       if (progress > 1) progress = 1;
       img.style.transform = "scale(" + (1 + progress * 0.12).toFixed(3) + ")";
     });
   }
-  if (typeof window.addEventListener === "function" && typeof window.requestAnimationFrame === "function") {
-    var scrollZoomTicking = false;
-    var onScrollZoom = function() {
-      if (scrollZoomTicking) return;
-      scrollZoomTicking = true;
-      window.requestAnimationFrame(function() {
-        applyScrollZoom();
-        scrollZoomTicking = false;
-      });
-    };
-    window.addEventListener("scroll", onScrollZoom, { passive: true });
-    window.addEventListener("resize", onScrollZoom);
-    applyScrollZoom();
-  }
+  applyScrollZoom();
 
-  /* Tarik section memakai scroll snap CSS (native), supaya scroll
-     sedikit menarik ke section selanjutnya sampai tampil full. */
+  /* Tarik section: scroll sedikit ke bawah langsung ke tampilan berikut,
+     scroll sedikit ke atas langsung ke tampilan sebelumnya, sampai tampil
+     full. Dipicu oleh roda mouse (wheel), bukan oleh posisi scroll, supaya
+     arah scroll yang menentukan tujuan, bukan titik terdekat. Section yang
+     panjang punya titik berhenti tiap satu layar supaya grid ikut ditarik. */
+  function sectionStops() {
+    var vh = (typeof window.innerHeight === "number" && window.innerHeight) || 0;
+    var stops = [];
+    var nodes = document.querySelectorAll(".hero, .new-arrivals, .discover, .creations, .gift, .mixmatch");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (typeof el.offsetTop !== "number") continue;
+      if (!el.offsetHeight) continue;
+      var top = docTopOf(el);
+      var h = el.offsetHeight || 0;
+      stops.push(top);
+      if (vh && h > vh * 1.5) {
+        var p = top + vh;
+        while (p < top + h - 24) {
+          stops.push(p);
+          p += vh;
+        }
+      }
+    }
+    stops.sort(function(a, b) { return a - b; });
+    var out = [];
+    for (var j = 0; j < stops.length; j++) {
+      if (!out.length || stops[j] - out[out.length - 1] > 40) out.push(stops[j]);
+    }
+    return out;
+  }
+  var wheelBusy = false;
+  var wheelAcc = 0;
+  function wheelGo(dir) {
+    if (wheelBusy) return;
+    var y = pageScrollY();
+    var stops = sectionStops();
+    if (!stops.length) return;
+    var target = null;
+    if (dir > 0) {
+      for (var i = 0; i < stops.length; i++) {
+        if (stops[i] > y + 60) { target = stops[i]; break; }
+      }
+    } else {
+      for (var j = stops.length - 1; j >= 0; j--) {
+        if (stops[j] < y - 60) { target = stops[j]; break; }
+      }
+    }
+    if (target === null) return;
+    wheelBusy = true;
+    if (typeof window.scrollTo === "function") {
+      window.scrollTo({ top: target, behavior: "smooth" });
+    }
+    setTimeout(function() {
+      wheelBusy = false;
+      applyScrollZoom();
+    }, 900);
+  }
+  if (typeof window.addEventListener === "function") {
+    window.addEventListener("wheel", function(e) {
+      var d = (e && typeof e.deltaY === "number") ? e.deltaY : 0;
+      if (!d) return;
+      var dir = d > 0 ? 1 : -1;
+      if (wheelAcc === 0 || (wheelAcc > 0) !== (dir > 0)) wheelAcc = 0;
+      wheelAcc += d;
+      if (Math.abs(wheelAcc) < 24) return;
+      wheelAcc = 0;
+      if (wheelBusy) return;
+      var y = pageScrollY();
+      var stops = sectionStops();
+      var atStop = false;
+      for (var i = 0; i < stops.length; i++) {
+        if (Math.abs(stops[i] - y) <= 60) { atStop = true; break; }
+      }
+      if (!atStop) return;
+      if (e && typeof e.preventDefault === "function") e.preventDefault();
+      wheelGo(dir);
+      applyScrollZoom();
+    }, { passive: false });
+    window.addEventListener("scroll", function() { applyScrollZoom(); }, { passive: true });
+    window.addEventListener("resize", function() { applyScrollZoom(); });
+  }
 
   render(0);
   startAuto();
