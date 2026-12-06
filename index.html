@@ -539,8 +539,16 @@
   .gift.show-results .gift-step-label { color: var(--taupe); }
   .gift.show-results .gift-sub { color: var(--taupe); }
   .gift.show-results h2 { font-size: clamp(22px, 2.6vw, 30px); margin: 12px 0 20px; }
-  /* Daftar pilihan dan deskripsi: teks biasa di atas Ivory, tanpa background card */
-  .gift-selection { margin: 0 0 16px; line-height: 1.9; }
+  /* Daftar pilihan sejajar horizontal, teks biasa di atas Ivory, tanpa background card */
+  .gift-selection {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    margin: 0 0 16px;
+    line-height: 1.6;
+  }
   .gift-selection-who { font-size: 18px; color: var(--black); }
   .gift-selection-item { font-size: 14px; color: var(--taupe); }
   .gift-dot { color: var(--gold); margin-right: 6px; }
@@ -557,16 +565,16 @@
     text-align: left;
   }
   .gift-result-card {
-    background: #fff;
-    border: 1px solid #E8DDD0;
-    border-radius: 4px;
+    background: transparent;
+    border: none;
+    border-radius: 0;
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
+    transition: transform 0.35s ease;
   }
-  .gift-result-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(17,17,17,0.12); }
+  .gift-result-card:hover { transform: translateY(-4px); }
   .gift-result-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #EDE8E0; }
-  .gift-result-body { padding: 16px 16px 18px; }
+  .gift-result-body { padding: 16px 0 18px; }
   .gift-result-body h3 { font-size: 16px; font-weight: 400; margin: 0 0 6px; }
   .gift-result-price {
     font-family: Arial, Helvetica, sans-serif;
@@ -1099,7 +1107,7 @@
     renderGiftCards(first);
     giftShown = first.length;
     giftMore.style.display = giftShown < giftRanked.length ? "block" : "none";
-    document.getElementById("giftBreadcrumb").innerHTML = "<span class=\"gift-selection-who\">" + giftAnswers.who + "</span><br><span class=\"gift-selection-item\"><span class=\"gift-dot\">●</span>" + giftAnswers.category + "</span><br><span class=\"gift-selection-item\"><span class=\"gift-dot\">●</span>" + giftAnswers.style + "</span>";
+    document.getElementById("giftBreadcrumb").innerHTML = "<span class=\"gift-selection-who\">" + giftAnswers.who + "</span><span class=\"gift-selection-item\"><span class=\"gift-dot\">●</span>" + giftAnswers.category + "</span><span class=\"gift-selection-item\"><span class=\"gift-dot\">●</span>" + giftAnswers.style + "</span>";
     document.getElementById("giftSelectionDesc").textContent = giftSelectionDesc();
     giftPanel.style.display = "none";
     giftResultsWrap.style.display = "block";
