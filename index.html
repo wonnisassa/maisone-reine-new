@@ -576,22 +576,22 @@
   }
   .gift-result-card:hover { transform: translateY(-4px); }
   .gift-result-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #EDE8E0; }
-  .gift-result-photo { position: relative; }
   /* Ikon B: plus emas dengan berlian di tengah, di atas lingkaran hitam, berputar 180 derajat saat di-hover */
   .gift-add-btn {
-    position: absolute; right: 12px; bottom: 12px;
-    width: 44px; height: 44px; border: none; border-radius: 50%;
-    background: #111111; cursor: pointer; padding: 0;
+    flex-shrink: 0;
+    width: 32px; height: 32px; border: none; border-radius: 50%;
+    background: #111111; cursor: pointer; padding: 0; margin-top: 2px;
     display: flex; align-items: center; justify-content: center;
-    box-shadow: 0 6px 18px rgba(17,17,17,0.25);
+    box-shadow: 0 4px 12px rgba(17,17,17,0.2);
     transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .gift-add-btn svg { width: 44px; height: 44px; display: block; }
+  .gift-add-btn svg { width: 32px; height: 32px; display: block; }
   .gift-add-btn:hover { transform: rotate(180deg); }
   .gift-add-btn.added { background: var(--gold); }
   .gift-add-btn.added svg path { stroke: #111111; }
   .gift-add-btn.added svg rect { fill: #111111; }
-  .gift-result-body { padding: 16px 0 18px; }
+  .gift-result-body { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 16px 0 18px; }
+  .gift-result-text { flex: 1; min-width: 0; }
   .gift-result-body h3 { font-size: 16px; font-weight: 400; margin: 0 0 6px; }
   .gift-result-price {
     font-family: Arial, Helvetica, sans-serif;
@@ -1101,6 +1101,17 @@
       var img = document.createElement("img");
       img.src = p.photo; img.alt = p.name;
       photo.appendChild(img);
+      var body = document.createElement("div");
+      body.className = "gift-result-body";
+      var textWrap = document.createElement("div");
+      textWrap.className = "gift-result-text";
+      var h = document.createElement("h3");
+      h.textContent = p.name;
+      var price = document.createElement("span");
+      price.className = "gift-result-price";
+      price.textContent = p.price;
+      textWrap.appendChild(h); textWrap.appendChild(price);
+      body.appendChild(textWrap);
       var addBtn = document.createElement("button");
       addBtn.className = "gift-add-btn";
       addBtn.type = "button";
@@ -1123,15 +1134,7 @@
         }
         try { localStorage.setItem("maison-reine-cart", JSON.stringify(cart)); } catch (err) {}
       });
-      photo.appendChild(addBtn);
-      var body = document.createElement("div");
-      body.className = "gift-result-body";
-      var h = document.createElement("h3");
-      h.textContent = p.name;
-      var price = document.createElement("span");
-      price.className = "gift-result-price";
-      price.textContent = p.price;
-      body.appendChild(h); body.appendChild(price);
+      body.appendChild(addBtn);
       card.appendChild(photo); card.appendChild(body);
       function openGiftProduct() {
         try { localStorage.setItem("maison-reine-product", p.name); } catch (e) {}
