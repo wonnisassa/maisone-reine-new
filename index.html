@@ -1451,16 +1451,23 @@
       var dir = d > 0 ? 1 : -1;
       if (wheelAcc === 0 || (wheelAcc > 0) !== (dir > 0)) wheelAcc = 0;
       wheelAcc += d;
-      if (Math.abs(wheelAcc) < 50) return;
-      wheelAcc = 0;
       if (wheelBusy) return;
       var y = pageScrollY();
       var stops = sectionStops();
       var atStop = false;
+      var atStopIdx = -1;
       for (var i = 0; i < stops.length; i++) {
-        if (Math.abs(stops[i] - y) <= 60) { atStop = true; break; }
+        if (Math.abs(stops[i] - y) <= 60) { atStop = true; atStopIdx = i; break; }
       }
       if (!atStop) return;
+      /* Urutan stops: 0 hero, 1 new-arrivals, 2 discover, 3 creations,
+         4 gift, 5 mixmatch. Meninggalkan Creations ke bawah butuh putaran
+         lebih besar (150, bukan 50) supaya user sempat melihat section ini
+         dengan jelas sebelum pindah ke Gift Finder. */
+      var need = 50;
+      if (atStopIdx === 3 && dir > 0) need = 150;
+      if (Math.abs(wheelAcc) < need) return;
+      wheelAcc = 0;
       if (e && typeof e.preventDefault === "function") e.preventDefault();
       wheelGo(dir);
       applyScrollZoom();
