@@ -1442,7 +1442,7 @@
     setTimeout(function() {
       wheelBusy = false;
       applyScrollZoom();
-    }, 1400);
+    }, 1500);
   }
   if (typeof window.addEventListener === "function") {
     window.addEventListener("wheel", function(e) {
@@ -1451,7 +1451,7 @@
       var dir = d > 0 ? 1 : -1;
       if (wheelAcc === 0 || (wheelAcc > 0) !== (dir > 0)) wheelAcc = 0;
       wheelAcc += d;
-      if (Math.abs(wheelAcc) < 120) return;
+      if (Math.abs(wheelAcc) < 50) return;
       wheelAcc = 0;
       if (wheelBusy) return;
       var y = pageScrollY();
