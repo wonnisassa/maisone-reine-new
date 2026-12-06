@@ -215,9 +215,9 @@
     .creations { min-height: 90vh; padding: 60px 16px; }
     .creations-thumb { width: 52px; height: 70px; }
     .creations-thumbs { gap: 8px; margin-top: 32px; }
-    .gift-options { grid-template-columns: 1fr; }
+    .gift { min-height: 90vh; padding: 60px 16px; }
+    .gift-option { padding: 12px 22px; font-size: 14px; }
     .gift-results { grid-template-columns: repeat(2, 1fr); }
-    .gift-panel { padding: 32px 20px; }
   }
 
   /* SECTION 5: NEW ARRIVALS - pola referensi, hanya foto dan hati di grid */
@@ -467,70 +467,81 @@
   }
   .creations-note strong { color: #fff; font-weight: 400; }
 
-  /* SECTION 7: GIFT FINDER tanpa AI - seperti Find the ideal gift di referensi, 4 langkah filter statis */
+  /* SECTION 7: GIFT FINDER tanpa AI - persis seperti screenshot referensi: satu layar penuh, foto latar, 1/4, judul besar, tombol pil */
   .gift {
-    background: var(--ivory);
-    color: var(--black);
-    padding: 80px 24px 90px;
-    border-top: 1px solid #EFE9E0;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #fff;
+    overflow: hidden;
+    padding: 80px 24px;
   }
-  .gift-inner { max-width: 900px; margin: 0 auto; text-align: center; }
-  .gift-eyebrow {
+  .gift-bg {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .gift-overlay {
+    position: absolute; inset: 0;
+    background: rgba(17,17,17,0.45);
+    z-index: 1;
+  }
+  .gift-inner { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; }
+  .gift-step-label {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
-    color: var(--gold); text-align: center;
+    font-size: 14px; letter-spacing: 0.1em;
+    color: #fff;
   }
   .gift h2 {
-    font-size: clamp(28px, 3.4vw, 44px);
-    font-weight: 400; text-align: center;
-    margin: 14px 0 12px;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400;
+    margin: 20px 0 16px;
+    line-height: 1.1;
   }
   .gift-sub {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px; color: var(--taupe);
-    text-align: center; max-width: 560px; margin: 0 auto;
+    font-size: 15px; color: rgba(255,255,255,0.9);
+    max-width: 560px; margin: 0 auto 36px;
     line-height: 1.6;
   }
-  .gift-panel {
-    background: #fff;
-    border: 1px solid #E8DDD0;
-    border-radius: 4px;
-    padding: 40px 32px;
-    margin-top: 48px;
-  }
-  .gift-step-label {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
-    color: var(--taupe);
-  }
-  .gift-question { font-size: 24px; font-weight: 400; margin: 12px 0 28px; }
   .gift-options {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
   }
   .gift-option {
-    border: 1px solid #E8DDD0;
-    background: var(--ivory);
-    padding: 20px 12px;
+    border: none;
+    background: rgba(0,0,0,0.5);
+    color: #fff;
+    padding: 14px 28px;
     cursor: pointer;
     font-family: Arial, Helvetica, sans-serif;
-    font-size: 14px; color: var(--black);
-    border-radius: 4px;
-    transition: border-color 0.3s ease, background 0.3s ease;
+    font-size: 15px;
+    border-radius: 999px;
+    transition: background 0.3s ease;
   }
-  .gift-option:hover { border-color: var(--champagne); }
-  .gift-option.selected { border-color: var(--gold); background: #F7F0E3; }
+  .gift-option:hover { background: rgba(0,0,0,0.75); }
+  .gift-option.selected { background: #000; }
   .gift-back {
-    margin-top: 24px;
+    margin-top: 28px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
-    color: var(--taupe); background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.8); background: none; border: none; cursor: pointer;
   }
+  /* Langkah 4 hasil: latar Ivory, teks hitam, seperti hasil di referensi */
+  .gift.show-results { background: var(--ivory); color: var(--black); }
+  .gift.show-results .gift-bg, .gift.show-results .gift-overlay { display: none; }
+  .gift.show-results .gift-step-label { color: var(--taupe); }
+  .gift.show-results .gift-sub { color: var(--taupe); }
   .gift-breadcrumb {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 13px; color: var(--taupe);
-    margin: 48px 0 24px;
+    margin: 0 0 24px;
   }
   .gift-breadcrumb strong { color: var(--black); font-weight: 400; }
   .gift-results {
@@ -694,17 +705,19 @@
   </section>
 
   <section class="gift" id="gift" aria-label="Find the ideal gift Maison Reine">
+    <img class="gift-bg" id="giftBg" src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Find the ideal gift">
+    <div class="gift-overlay"></div>
     <div class="gift-inner">
-      <p class="gift-eyebrow">Gift Finder</p>
-      <h2>Find the ideal gift</h2>
-      <p class="gift-sub">Jawab empat langkah cepat, tanpa AI, dan kami tunjukkan hadiah yang paling cocok.</p>
-      <div class="gift-panel" id="giftPanel">
-        <p class="gift-step-label" id="giftStepLabel">Step 1 of 4</p>
-        <h3 class="gift-question" id="giftQuestion">Who is the gift for?</h3>
+      <div id="giftPanel">
+        <p class="gift-step-label" id="giftStepLabel">1/4</p>
+        <h2 id="giftTitle">Find the ideal gift</h2>
+        <p class="gift-sub" id="giftSub">Let us help you find the perfect gift.</p>
         <div class="gift-options" id="giftOptions"></div>
         <button class="gift-back" id="giftBack" style="display:none">&larr; Back</button>
       </div>
       <div id="giftResultsWrap" style="display:none">
+        <p class="gift-step-label">4/4</p>
+        <h2>Your selection</h2>
         <p class="gift-breadcrumb" id="giftBreadcrumb"></p>
         <div class="gift-results" id="giftResults"></div>
         <span class="gift-more" id="giftMore">View more products &gt;</span>
@@ -929,22 +942,23 @@
     creationsNote.innerHTML = "Katalog lengkap dengan semua produk akan dibuka di Section 8.";
   });
 
-  // Section 7 Gift Finder tanpa AI: 4 langkah, filter statis dengan skor, hasil 4 kolom
+  // Section 7 Gift Finder tanpa AI: 4 langkah seperti screenshot referensi, filter statis dengan skor
   var giftProducts = [
-    { name: "Aurelia Pleated Gown", collection: "Atelier", category: "Dresses", style: "Elegant and refined", who: ["For Her", "For Mom"], price: "Rp1.100.000", photo: "assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" },
-    { name: "Sculpted Peplum Ensemble", collection: "Atelier", category: "Sets & Jumpsuits", style: "Elegant and refined", who: ["For Her", "For a Friend"], price: "Rp1.150.000", photo: "assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" },
-    { name: "Lumiere Cape Dress", collection: "Muse", category: "Dresses", style: "Elegant and refined", who: ["For Her", "For Mom", "For a Friend"], price: "Rp1.200.000", photo: "assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp" },
-    { name: "Celeste Asymmetric Jumpsuit", collection: "Muse", category: "Sets & Jumpsuits", style: "Casual and urban", who: ["For Her", "For a Friend"], price: "Rp1.150.000", photo: "assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" },
-    { name: "Opal Wrap Coat", collection: "Muse", category: "Outerwear", style: "Elegant and refined", who: ["For Her", "For Mom"], price: "Rp1.250.000", photo: "assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" },
-    { name: "Voyage Trench Coat", collection: "Voyage", category: "Outerwear", style: "Casual and urban", who: ["For Her", "For Mom", "For a Friend"], price: "Rp1.050.000", photo: "assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" }
+    { name: "Aurelia Pleated Gown", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.100.000", photo: "assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" },
+    { name: "Sculpted Peplum Ensemble", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.150.000", photo: "assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" },
+    { name: "Lumiere Cape Dress", collection: "Muse", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.200.000", photo: "assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp" },
+    { name: "Celeste Asymmetric Jumpsuit", collection: "Muse", category: "Ready to Wear", style: "Casual and urban", who: ["For her"], price: "Rp1.150.000", photo: "assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" },
+    { name: "Opal Wrap Coat", collection: "Muse", category: "Ready to Wear", style: "Elegant and refined", who: ["For her", "For him"], price: "Rp1.250.000", photo: "assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" },
+    { name: "Voyage Trench Coat", collection: "Voyage", category: "Lifestyle", style: "Casual and urban", who: ["For her", "For him"], price: "Rp1.050.000", photo: "assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" }
   ];
   var giftSteps = [
-    { key: "who", question: "Who is the gift for?", options: ["For Her", "For Mom", "For a Friend"] },
-    { key: "category", question: "What kind of gift?", options: ["Dresses", "Outerwear", "Sets & Jumpsuits"] },
-    { key: "style", question: "Which style fits best?", options: ["Elegant and refined", "Casual and urban", "Active and dynamic"] }
+    { key: "who", title: "Find the ideal gift", sub: "Let us help you find the perfect gift.", options: ["For her", "For him", "For the little ones"] },
+    { key: "category", title: "What are you looking for?", sub: "Choose a category.", options: ["Ready to Wear", "Knitwear Creations", "Accessories", "Fragrances", "Lifestyle"] },
+    { key: "style", title: "Which style fits best?", sub: "Choose a style.", options: ["Elegant and refined", "Casual and urban", "Active and dynamic"] }
   ];
   var giftAnswers = {};
   var giftStep = 0;
+  var giftSection = document.getElementById("gift");
   var giftPanel = document.getElementById("giftPanel");
   var giftResultsWrap = document.getElementById("giftResultsWrap");
   var giftResultsEl = document.getElementById("giftResults");
@@ -954,8 +968,9 @@
   var giftShown = 0;
   function renderGiftStep() {
     var step = giftSteps[giftStep];
-    document.getElementById("giftStepLabel").textContent = "Step " + (giftStep + 1) + " of 4";
-    document.getElementById("giftQuestion").textContent = step.question;
+    document.getElementById("giftStepLabel").textContent = (giftStep + 1) + "/4";
+    document.getElementById("giftTitle").textContent = step.title;
+    document.getElementById("giftSub").textContent = step.sub;
     var box = document.getElementById("giftOptions");
     box.innerHTML = "";
     step.options.forEach(function(opt) {
@@ -1019,6 +1034,7 @@
     document.getElementById("giftBreadcrumb").innerHTML = "Your selection: <strong>" + giftAnswers.who + " &gt; " + giftAnswers.category + " &gt; " + giftAnswers.style + "</strong>";
     giftPanel.style.display = "none";
     giftResultsWrap.style.display = "block";
+    giftSection.classList.add("show-results");
     giftNote.innerHTML = "";
   }
   giftMore.addEventListener("click", function() {
@@ -1032,6 +1048,7 @@
     giftStep = 0;
     giftResultsWrap.style.display = "none";
     giftPanel.style.display = "block";
+    giftSection.classList.remove("show-results");
     renderGiftStep();
   });
   renderGiftStep();
