@@ -218,9 +218,9 @@
     .gift { min-height: 90vh; padding: 60px 16px; }
     .gift-option { padding: 12px 22px; font-size: 14px; }
     .mixmatch-frame { aspect-ratio: 4 / 3; }
-    .mixmatch-card { bottom: 16px; padding: 14px; }
+    .mixmatch-card { bottom: 16px; padding: 12px; }
     .mixmatch-thumbs { gap: 8px; }
-    .mixmatch-thumb, .mixmatch-heart { width: 64px; height: 64px; }
+    .mixmatch-thumb, .mixmatch-heart { width: 56px; height: 56px; }
     .gift-results { grid-template-columns: repeat(2, 1fr); }
   }
 
@@ -652,22 +652,22 @@
   .mixmatch-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1); transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
   .mixmatch.visible .mixmatch-frame img { transform: scale(1.06); }
   .mixmatch-card {
-    width: min(650px, calc(100vw - 32px));
+    width: min(520px, calc(100vw - 32px));
     position: absolute; left: 50%; bottom: 24px; z-index: 2;
     background: rgba(17,17,17,0.6);
     border-radius: 24px;
-    padding: 20px;
+    padding: 16px;
     opacity: 0;
     transform: translateX(-50%) translateY(32px);
     transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .mixmatch.visible .mixmatch-card { opacity: 1; transform: translateX(-50%) translateY(0); }
-  .mixmatch-thumbs { display: flex; gap: 12px; justify-content: center; }
-  .mixmatch-thumb { width: 95px; height: 95px; border-radius: 12px; overflow: hidden; border: none; background: #fff; padding: 0; cursor: pointer; flex-shrink: 0; }
+  .mixmatch-thumbs { display: flex; gap: 10px; justify-content: center; }
+  .mixmatch-thumb { width: 76px; height: 76px; border-radius: 12px; overflow: hidden; border: none; background: #fff; padding: 0; cursor: pointer; flex-shrink: 0; }
   .mixmatch-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .mixmatch-thumb.selected { box-shadow: 0 0 0 2px var(--gold); }
-  .mixmatch-heart { width: 95px; height: 95px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.4); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .mixmatch-heart svg { width: 28px; height: 28px; display: block; }
+  .mixmatch-heart { width: 76px; height: 76px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.4); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .mixmatch-heart svg { width: 24px; height: 24px; display: block; }
   .mixmatch-heart.active svg path { fill: var(--gold); stroke: var(--gold); }
 </style>
 </head>
