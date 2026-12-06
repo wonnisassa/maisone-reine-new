@@ -1390,16 +1390,24 @@
     window.scrollTo({ top: targetTop, behavior: "smooth" });
     setTimeout(function() { snapBusy = false; }, 800);
   }
+  function snapDocTop(el) {
+    var top = 0;
+    var node = el;
+    while (node) {
+      top += node.offsetTop || 0;
+      node = node.offsetParent;
+    }
+    return top;
+  }
   function snapStops() {
     var vh = (typeof window.innerHeight === "number" && window.innerHeight) || 0;
-    var y = (typeof window.scrollY === "number") ? window.scrollY : 0;
     var stops = [];
     var nodes = document.querySelectorAll(".hero, .new-arrivals, .discover, .creations, .gift, .mixmatch");
     for (var i = 0; i < nodes.length; i++) {
-      if (!nodes[i].getBoundingClientRect) continue;
-      var r = nodes[i].getBoundingClientRect();
-      var top = r.top + y;
-      var h = r.height;
+      var el = nodes[i];
+      if (typeof el.offsetTop !== "number") continue;
+      var top = snapDocTop(el);
+      var h = el.offsetHeight || 0;
       stops.push(top);
       if (vh && h > vh * 1.5) {
         var p = top + vh;
