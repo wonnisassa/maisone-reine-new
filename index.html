@@ -218,7 +218,7 @@
     .gift { min-height: 90vh; padding: 60px 16px; }
     .gift-option { padding: 12px 22px; font-size: 14px; }
     .mixmatch-frame { aspect-ratio: 4 / 3; }
-    .mixmatch-card { margin-top: -48px; padding: 14px; }
+    .mixmatch-card { bottom: 16px; padding: 14px; }
     .mixmatch-thumbs { gap: 8px; }
     .mixmatch-thumb, .mixmatch-heart { width: 64px; height: 64px; }
     .gift-results { grid-template-columns: repeat(2, 1fr); }
@@ -647,22 +647,21 @@
   .gift-entering .gift-restart { animation: giftFadeIn 0.5s ease both; }
 
   /* SECTION MIX AND MATCH BARU: frame horizontal besar tanpa tulisan, card produk mengambang di tengah bawah */
-  .mixmatch { position: relative; background: var(--ivory); padding: 0 0 80px; }
-  .mixmatch-frame { width: 100vw; aspect-ratio: 21 / 9; overflow: hidden; background: #EDE8E0; }
+  .mixmatch { position: relative; background: var(--ivory); padding: 0; }
+  .mixmatch-frame { position: relative; width: 100vw; aspect-ratio: 21 / 9; overflow: hidden; background: #EDE8E0; }
   .mixmatch-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1); transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
   .mixmatch.visible .mixmatch-frame img { transform: scale(1.06); }
   .mixmatch-card {
     width: min(650px, calc(100vw - 32px));
-    margin: -70px auto 0;
-    position: relative; z-index: 2;
+    position: absolute; left: 50%; bottom: 24px; z-index: 2;
     background: rgba(17,17,17,0.6);
     border-radius: 24px;
     padding: 20px;
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateX(-50%) translateY(24px);
     transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .mixmatch.visible .mixmatch-card { opacity: 1; transform: translateY(0); }
+  .mixmatch.visible .mixmatch-card { opacity: 1; transform: translateX(-50%) translateY(0); }
   .mixmatch-thumbs { display: flex; gap: 12px; justify-content: center; }
   .mixmatch-thumb { width: 95px; height: 95px; border-radius: 12px; overflow: hidden; border: none; background: #fff; padding: 0; cursor: pointer; flex-shrink: 0; }
   .mixmatch-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -817,13 +816,13 @@
   <section class="mixmatch" id="mixmatch" aria-label="Mix and Match">
     <div class="mixmatch-frame">
       <img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt="">
-    </div>
-    <div class="mixmatch-card" id="mixmatchCard">
+      <div class="mixmatch-card" id="mixmatchCard">
       <div class="mixmatch-thumbs">
         <button class="mixmatch-thumb" type="button" data-product="Sculpted Peplum Ensemble" aria-label="Sculpted Peplum Ensemble"><img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt=""></button>
         <button class="mixmatch-thumb" type="button" data-product="Celeste Asymmetric Jumpsuit" aria-label="Celeste Asymmetric Jumpsuit"><img src="assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" alt=""></button>
         <button class="mixmatch-thumb" type="button" data-product="Opal Wrap Coat" aria-label="Opal Wrap Coat"><img src="assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" alt=""></button>
         <button class="mixmatch-heart" type="button" id="mixmatchHeart" aria-label="Simpan look ini ke Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+      </div>
       </div>
     </div>
   </section>
