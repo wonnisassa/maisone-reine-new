@@ -548,9 +548,11 @@
     gap: 4px;
     margin: 0 0 16px;
     line-height: 1.6;
+    font-family: Arial, Helvetica, sans-serif;
   }
-  .gift-selection-who { font-size: 14px; font-weight: 400; color: var(--black); }
-  .gift-selection-item { font-size: 14px; color: var(--taupe); }
+  .gift-selection-who { font-size: 14px; font-weight: 400; color: var(--taupe); cursor: pointer; }
+  .gift-selection-item { font-size: 14px; font-weight: 400; color: var(--taupe); cursor: pointer; }
+  .gift-selection-who:hover, .gift-selection-item:hover { color: var(--gold); }
   .gift-dot { color: var(--gold); margin-right: 4px; }
   .gift-selection-desc {
     font-family: Arial, Helvetica, sans-serif;
@@ -1107,13 +1109,32 @@
     renderGiftCards(first);
     giftShown = first.length;
     giftMore.style.display = giftShown < giftRanked.length ? "block" : "none";
-    document.getElementById("giftBreadcrumb").innerHTML = "<span class=\"gift-selection-who\">" + giftAnswers.who + "</span><span class=\"gift-selection-item\"><span class=\"gift-dot\">●</span>" + giftAnswers.category + "</span><span class=\"gift-selection-item\"><span class=\"gift-dot\">●</span>" + giftAnswers.style + "</span>";
+    document.getElementById("giftBreadcrumb").innerHTML = "<span class=\"gift-selection-who\" data-goto=\"0\" title=\"Kembali ke langkah 1\">" + giftAnswers.who + "</span><span class=\"gift-selection-item\" data-goto=\"1\" title=\"Kembali ke langkah 2\"><span class=\"gift-dot\">●</span>" + giftAnswers.category + "</span><span class=\"gift-selection-item\" data-goto=\"2\" title=\"Kembali ke langkah 3\"><span class=\"gift-dot\">●</span>" + giftAnswers.style + "</span>";
     document.getElementById("giftSelectionDesc").textContent = giftSelectionDesc();
+    document.getElementById("giftBreadcrumb").querySelectorAll("[data-goto]").forEach(function(part) {
+      part.addEventListener("click", function() {
+        giftGoToStep(parseInt(part.getAttribute("data-goto"), 10));
+      });
+    });
     giftPanel.style.display = "none";
     giftResultsWrap.style.display = "block";
     giftSection.classList.add("show-results");
     giftNote.innerHTML = "";
     giftEnter(giftResultsWrap);
+  }
+  function giftGoToStep(n) {
+    if (giftBusy) return;
+    giftBusy = true;
+    giftResultsWrap.classList.add("gift-leaving");
+    setTimeout(function() {
+      giftResultsWrap.classList.remove("gift-leaving");
+      giftStep = n;
+      giftResultsWrap.style.display = "none";
+      giftPanel.style.display = "block";
+      giftSection.classList.remove("show-results");
+      renderGiftStep();
+      giftEnter(giftPanel);
+    }, 350);
   }
   giftMore.addEventListener("click", function() {
     var rest = giftRanked.slice(giftShown);
