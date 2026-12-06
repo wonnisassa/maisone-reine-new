@@ -217,6 +217,10 @@
     .creations-thumbs { gap: 8px; margin-top: 32px; }
     .gift { min-height: 90vh; padding: 60px 16px; }
     .gift-option { padding: 12px 22px; font-size: 14px; }
+    .mixmatch-frame { aspect-ratio: 4 / 3; }
+    .mixmatch-card { margin-top: -48px; padding: 14px; }
+    .mixmatch-thumbs { gap: 8px; }
+    .mixmatch-thumb, .mixmatch-heart { width: 64px; height: 64px; }
     .gift-results { grid-template-columns: repeat(2, 1fr); }
   }
 
@@ -641,6 +645,31 @@
   .gift-entering .gift-result-card,
   .gift-entering .gift-more,
   .gift-entering .gift-restart { animation: giftFadeIn 0.5s ease both; }
+
+  /* SECTION MIX AND MATCH BARU: frame horizontal besar tanpa tulisan, card produk mengambang di tengah bawah */
+  .mixmatch { position: relative; background: var(--ivory); padding: 0 0 80px; }
+  .mixmatch-frame { width: 100vw; aspect-ratio: 21 / 9; overflow: hidden; background: #EDE8E0; }
+  .mixmatch-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1); transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .mixmatch.visible .mixmatch-frame img { transform: scale(1.06); }
+  .mixmatch-card {
+    width: min(650px, calc(100vw - 32px));
+    margin: -70px auto 0;
+    position: relative; z-index: 2;
+    background: rgba(17,17,17,0.6);
+    border-radius: 24px;
+    padding: 20px;
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mixmatch.visible .mixmatch-card { opacity: 1; transform: translateY(0); }
+  .mixmatch-thumbs { display: flex; gap: 12px; justify-content: center; }
+  .mixmatch-thumb { width: 95px; height: 95px; border-radius: 12px; overflow: hidden; border: none; background: #fff; padding: 0; cursor: pointer; flex-shrink: 0; }
+  .mixmatch-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .mixmatch-thumb.selected { box-shadow: 0 0 0 2px var(--gold); }
+  .mixmatch-heart { width: 95px; height: 95px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.4); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .mixmatch-heart svg { width: 28px; height: 28px; display: block; }
+  .mixmatch-heart.active svg path { fill: var(--gold); stroke: var(--gold); }
 </style>
 </head>
 <body>
@@ -781,6 +810,20 @@
         <span class="gift-more" id="giftMore">View more products &gt;</span>
         <p class="gift-note" id="giftNote"></p>
         <span class="gift-restart" id="giftRestart">Start over</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="mixmatch" id="mixmatch" aria-label="Mix and Match">
+    <div class="mixmatch-frame">
+      <img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt="">
+    </div>
+    <div class="mixmatch-card" id="mixmatchCard">
+      <div class="mixmatch-thumbs">
+        <button class="mixmatch-thumb" type="button" data-product="Sculpted Peplum Ensemble" aria-label="Sculpted Peplum Ensemble"><img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt=""></button>
+        <button class="mixmatch-thumb" type="button" data-product="Celeste Asymmetric Jumpsuit" aria-label="Celeste Asymmetric Jumpsuit"><img src="assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" alt=""></button>
+        <button class="mixmatch-thumb" type="button" data-product="Opal Wrap Coat" aria-label="Opal Wrap Coat"><img src="assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" alt=""></button>
+        <button class="mixmatch-heart" type="button" id="mixmatchHeart" aria-label="Simpan look ini ke Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
   </section>
@@ -1242,6 +1285,52 @@
   });
   renderGiftStep();
   giftEnter(giftPanel);
+
+  /* Mix and Match baru: card muncul saat section terlihat, foto frame zoom pelan */
+  var mixmatchSection = document.getElementById("mixmatch");
+  var mixmatchHeart = document.getElementById("mixmatchHeart");
+  var mixmatchProducts = ["Sculpted Peplum Ensemble", "Celeste Asymmetric Jumpsuit", "Opal Wrap Coat"];
+  function mixmatchWishRead() {
+    try { return JSON.parse(localStorage.getItem("maison-reine-wishlist") || "[]"); } catch (e) { return []; }
+  }
+  function mixmatchWishHasAll() {
+    var list = mixmatchWishRead();
+    return mixmatchProducts.every(function(n) { return list.indexOf(n) !== -1; });
+  }
+  if (mixmatchHeart && mixmatchWishHasAll()) mixmatchHeart.classList.add("active");
+  if (mixmatchHeart) {
+    mixmatchHeart.addEventListener("click", function() {
+      var list = mixmatchWishRead();
+      if (mixmatchWishHasAll()) {
+        list = list.filter(function(n) { return mixmatchProducts.indexOf(n) === -1; });
+        mixmatchHeart.classList.remove("active");
+      } else {
+        mixmatchProducts.forEach(function(n) { if (list.indexOf(n) === -1) list.push(n); });
+        mixmatchHeart.classList.add("active");
+      }
+      try { localStorage.setItem("maison-reine-wishlist", JSON.stringify(list)); } catch (e) {}
+    });
+  }
+  document.querySelectorAll(".mixmatch-thumb").forEach(function(thumb) {
+    thumb.addEventListener("click", function() {
+      document.querySelectorAll(".mixmatch-thumb").forEach(function(t) { t.classList.remove("selected"); });
+      thumb.classList.add("selected");
+      try { localStorage.setItem("maison-reine-product", thumb.getAttribute("data-product")); } catch (e) {}
+    });
+  });
+  if (mixmatchSection && "IntersectionObserver" in window) {
+    var mixmatchObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          mixmatchSection.classList.add("visible");
+          mixmatchObserver.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    mixmatchObserver.observe(mixmatchSection);
+  } else if (mixmatchSection) {
+    mixmatchSection.classList.add("visible");
+  }
 
   render(0);
   startAuto();
