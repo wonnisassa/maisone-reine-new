@@ -1387,7 +1387,7 @@
       section = node;
       if (!section || typeof section.offsetTop !== "number") return;
       var top = docTopOf(section);
-      var progress = (y - top + vh) / (vh * 2);
+      var progress = (y - top) / vh;
       if (progress < 0) progress = 0;
       if (progress > 1) progress = 1;
       img.style.transform = "scale(" + (1 + progress * 0.12).toFixed(3) + ")";
@@ -1404,14 +1404,13 @@
   function sectionStops() {
     var stops = [];
     var nodes = document.querySelectorAll(".hero, .new-arrivals, .discover, .creations, .gift, .mixmatch");
+    var top = 0;
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
-      if (typeof el.offsetTop !== "number") continue;
       if (!el.offsetHeight) continue;
-      var top = docTopOf(el);
       stops.push(top);
+      top += el.offsetHeight;
     }
-    stops.sort(function(a, b) { return a - b; });
     var out = [];
     for (var j = 0; j < stops.length; j++) {
       if (!out.length || stops[j] - out[out.length - 1] > 40) out.push(stops[j]);
