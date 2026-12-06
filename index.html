@@ -668,6 +668,7 @@
   .mixmatch { position: relative; z-index: 6; background: var(--ivory); padding: 0; }
   .mixmatch-frame { position: relative; width: 100vw; min-height: 100vh; min-height: 100dvh; aspect-ratio: 21 / 9; overflow: hidden; background: #EDE8E0; }
   .mixmatch-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .creations-bg, .gift-bg, .mixmatch-frame img { transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
   .mixmatch-card {
     width: min(520px, calc(100vw - 32px));
     position: absolute; left: 50%; bottom: 24px; z-index: 2;
@@ -1386,7 +1387,7 @@
       section = node;
       if (!section || typeof section.offsetTop !== "number") return;
       var top = docTopOf(section);
-      var progress = (y - top + vh) / vh;
+      var progress = (y - top + vh) / (vh * 2);
       if (progress < 0) progress = 0;
       if (progress > 1) progress = 1;
       img.style.transform = "scale(" + (1 + progress * 0.12).toFixed(3) + ")";
@@ -1394,13 +1395,13 @@
   }
   applyScrollZoom();
 
-  /* Tarik section: scroll sedikit ke bawah langsung ke tampilan berikut,
-     scroll sedikit ke atas langsung ke tampilan sebelumnya, sampai tampil
+  /* Tarik section: scroll sedikit ke bawah langsung ke section berikut,
+     scroll sedikit ke atas langsung ke section sebelumnya, sampai tampil
      full. Dipicu oleh roda mouse (wheel), bukan oleh posisi scroll, supaya
-     arah scroll yang menentukan tujuan, bukan titik terdekat. Section yang
-     panjang punya titik berhenti tiap satu layar supaya grid ikut ditarik. */
+     arah scroll yang menentukan tujuan, bukan titik terdekat. Titik
+     berhentinya hanya atas tiap section, supaya satu putaran roda langsung
+     ke section berikut tanpa berhenti di tengah grid. */
   function sectionStops() {
-    var vh = (typeof window.innerHeight === "number" && window.innerHeight) || 0;
     var stops = [];
     var nodes = document.querySelectorAll(".hero, .new-arrivals, .discover, .creations, .gift, .mixmatch");
     for (var i = 0; i < nodes.length; i++) {
@@ -1408,15 +1409,7 @@
       if (typeof el.offsetTop !== "number") continue;
       if (!el.offsetHeight) continue;
       var top = docTopOf(el);
-      var h = el.offsetHeight || 0;
       stops.push(top);
-      if (vh && h > vh * 1.5) {
-        var p = top + vh;
-        while (p < top + h - 24) {
-          stops.push(p);
-          p += vh;
-        }
-      }
     }
     stops.sort(function(a, b) { return a - b; });
     var out = [];
