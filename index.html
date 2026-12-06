@@ -294,12 +294,11 @@
     border-radius: 0;
     overflow: visible;
     cursor: pointer;
-    transition: transform 0.35s ease;
     text-align: left;
   }
-  .product-card:hover { transform: translateY(-4px); box-shadow: none; }
-  .product-photo { position: relative; background: #EDE8E0; }
-  .product-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .product-photo { position: relative; background: #EDE8E0; overflow: hidden; }
+  .product-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .product-card:hover .product-photo img { transform: scale(1.05); }
   .wishlist-btn {
     position: absolute; right: 12px; bottom: 12px;
     width: 36px; height: 36px; border-radius: 50%;
