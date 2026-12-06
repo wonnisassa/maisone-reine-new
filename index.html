@@ -576,30 +576,21 @@
   }
   .gift-result-card:hover { transform: translateY(-4px); }
   .gift-result-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #EDE8E0; }
-  /* Ikon B: plus emas dengan berlian di tengah, di atas lingkaran hitam, berputar 180 derajat saat di-hover */
+  /* Ikon B: plus emas dengan berlian di tengah, di atas lingkaran hitam. Mengikuti referensi, tombol + tidak berubah saat di-hover. */
   .gift-add-btn {
     flex-shrink: 0;
     width: 24px; height: 24px; border: none; border-radius: 50%;
     background: #111111; cursor: pointer; padding: 0;
     display: flex; align-items: center; justify-content: center;
     box-shadow: 0 4px 12px rgba(17,17,17,0.2);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .gift-add-btn svg { width: 24px; height: 24px; display: block; }
-  .gift-add-btn:hover { transform: rotate(180deg); }
   .gift-add-btn.added { background: var(--gold); }
   .gift-add-btn.added svg path { stroke: #111111; }
   .gift-add-btn.added svg rect { fill: #111111; }
   .gift-result-body { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 16px 0 18px; }
   .gift-result-text { flex: 1; min-width: 0; }
   .gift-result-body h3 { font-size: 16px; font-weight: 400; margin: 0 0 6px; line-height: 1.2; }
-  /* Animasi Text Roll Up In pada nama produk saat card di-hover: tiap huruf bergulir ke atas, huruf pengganti masuk dari bawah, dengan delay berjenjang. Harga tidak ikut beranimasi. */
-  .gift-roll-char { display: inline-block; position: relative; overflow: hidden; height: 1.2em; line-height: 1.2; vertical-align: top; }
-  .gift-roll-space { width: 0.3em; }
-  .gift-roll-enter { display: block; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1); will-change: transform; }
-  .gift-roll-exit { display: block; position: absolute; left: 0; top: 0; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1); will-change: transform; }
-  .gift-result-card:hover .gift-roll-enter { transform: translateY(-100%); }
-  .gift-result-card:hover .gift-roll-exit { transform: translateY(0); }
   .gift-result-price {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 14px; color: var(--gold);
@@ -1098,31 +1089,6 @@
     if (p.style === giftAnswers.style) s += 2;
     return s;
   }
-  function giftRollName(el, name) {
-    el.setAttribute("aria-label", name);
-    el.innerHTML = "";
-    name.split("").forEach(function(ch, i) {
-      var wrap = document.createElement("span");
-      wrap.className = "gift-roll-char";
-      wrap.setAttribute("aria-hidden", "true");
-      if (ch === " ") {
-        wrap.className += " gift-roll-space";
-        wrap.innerHTML = "&nbsp;";
-      } else {
-        var enter = document.createElement("span");
-        enter.className = "gift-roll-enter";
-        enter.textContent = ch;
-        enter.style.transitionDelay = (i * 0.05) + "s";
-        var exit = document.createElement("span");
-        exit.className = "gift-roll-exit";
-        exit.textContent = ch;
-        exit.style.transitionDelay = (i * 0.05 + 0.05) + "s";
-        wrap.appendChild(enter);
-        wrap.appendChild(exit);
-      }
-      el.appendChild(wrap);
-    });
-  }
   function renderGiftCards(list) {
     list.forEach(function(p) {
       var card = document.createElement("article");
@@ -1138,7 +1104,7 @@
       var textWrap = document.createElement("div");
       textWrap.className = "gift-result-text";
       var h = document.createElement("h3");
-      giftRollName(h, p.name);
+      h.textContent = p.name;
       var price = document.createElement("span");
       price.className = "gift-result-price";
       price.textContent = p.price;
