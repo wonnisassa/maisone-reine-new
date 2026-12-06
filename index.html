@@ -572,10 +572,10 @@
     border-radius: 0;
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.35s ease;
   }
-  .gift-result-card:hover { transform: translateY(-4px); }
-  .gift-result-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #EDE8E0; }
+  .gift-result-photo { overflow: hidden; }
+  .gift-result-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; background: #EDE8E0; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  .gift-result-card:hover img { transform: scale(1.05); }
   /* Ikon B: plus emas dengan berlian di tengah, di atas lingkaran hitam. Mengikuti referensi, tombol + tidak berubah saat di-hover. */
   .gift-add-btn {
     flex-shrink: 0;
