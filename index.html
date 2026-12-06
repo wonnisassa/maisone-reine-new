@@ -1419,6 +1419,8 @@
   }
   var wheelBusy = false;
   var wheelAcc = 0;
+  var creationsDownTurns = 0;
+  var creationsLastTurn = 0;
   function wheelGo(dir) {
     if (wheelBusy) return;
     var y = pageScrollY();
@@ -1459,13 +1461,28 @@
       for (var i = 0; i < stops.length; i++) {
         if (Math.abs(stops[i] - y) <= 60) { atStop = true; atStopIdx = i; break; }
       }
-      if (!atStop) return;
+      /* Di tengah grid (bukan di atas section) jangan kumpulkan putaran roda,
+         supaya saat tiba di atas section tidak langsung melompat karena sisa
+         putaran dari dalam grid. Scroll di grid tetap bebas seperti biasa. */
+      if (!atStop) { wheelAcc = 0; return; }
       /* Urutan stops: 0 hero, 1 new-arrivals, 2 discover, 3 creations,
-         4 gift, 5 mixmatch. Meninggalkan Creations ke bawah butuh putaran
-         lebih besar (150, bukan 50) supaya user sempat melihat section ini
-         dengan jelas sebelum pindah ke Gift Finder. */
+         4 gift, 5 mixmatch. Meninggalkan Creations ke bawah butuh 2 putaran
+         roda yang terpisah, bukan ambang angka, supaya user sempat melihat
+         section ini dengan jelas. Putaran pertama ditahan di Creations,
+         putaran kedua baru pindah ke Gift Finder. */
+      if (atStopIdx === 3 && dir > 0) {
+        var nowTurn = Date.now();
+        if (nowTurn - creationsLastTurn > 900) creationsDownTurns = 0;
+        creationsLastTurn = nowTurn;
+        creationsDownTurns++;
+        if (creationsDownTurns < 2) {
+          wheelAcc = 0;
+          if (e && typeof e.preventDefault === "function") e.preventDefault();
+          return;
+        }
+        creationsDownTurns = 0;
+      }
       var need = 50;
-      if (atStopIdx === 3 && dir > 0) need = 150;
       if (Math.abs(wheelAcc) < need) return;
       wheelAcc = 0;
       if (e && typeof e.preventDefault === "function") e.preventDefault();
