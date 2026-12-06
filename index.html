@@ -14,6 +14,7 @@
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { min-height: 100%; }
+  html { scroll-snap-type: y mandatory; }
   body {
     font-family: Georgia, 'Times New Roman', serif;
     background: #050914;
@@ -31,6 +32,7 @@
     position: sticky;
     top: 0;
     z-index: 1;
+    scroll-snap-align: start;
     width: 100%;
     height: 100vh;
     height: 100svh;
@@ -229,6 +231,7 @@
   .new-arrivals {
     position: relative;
     z-index: 2;
+    scroll-snap-align: start;
     background: var(--ivory);
     color: var(--black);
     padding: 0 24px 0;
@@ -288,6 +291,7 @@
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
     gap: 32px;
+    scroll-snap-align: start;
   }
   .new-arrivals-grid .product-card:nth-child(3) {
     grid-column: 2;
@@ -331,6 +335,7 @@
   .discover {
     position: relative;
     z-index: 3;
+    scroll-snap-align: start;
     background: var(--ivory);
     color: var(--black);
     padding: 0 24px 90px;
@@ -390,6 +395,7 @@
     grid-template-columns: 1fr 1fr;
     grid-template-rows: 1fr 1fr;
     gap: 32px;
+    scroll-snap-align: start;
   }
   .discover-grid .look-card:nth-child(1) {
     grid-column: 1;
@@ -415,6 +421,7 @@
     position: sticky;
     top: 0;
     z-index: 4;
+    scroll-snap-align: start;
     background: #EDE8E0;
     min-height: 100vh;
     display: flex;
@@ -482,6 +489,7 @@
   .gift {
     position: relative;
     z-index: 5;
+    scroll-snap-align: start;
     background: #EDE8E0;
     min-height: 100vh;
     display: flex;
@@ -578,6 +586,7 @@
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
     text-align: left;
+    scroll-snap-align: start;
   }
   .gift-result-card {
     background: transparent;
@@ -657,7 +666,7 @@
   .gift-entering .gift-restart { animation: giftFadeIn 0.5s ease both; }
 
   /* SECTION MIX AND MATCH BARU: frame horizontal besar tanpa tulisan, card produk mengambang di tengah bawah */
-  .mixmatch { position: relative; z-index: 6; background: var(--ivory); padding: 0; }
+  .mixmatch { position: relative; z-index: 6; scroll-snap-align: start; background: var(--ivory); padding: 0; }
   .mixmatch-frame { position: relative; width: 100vw; min-height: 100vh; min-height: 100dvh; aspect-ratio: 21 / 9; overflow: hidden; background: #EDE8E0; }
   .mixmatch-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .mixmatch-card {
@@ -1376,92 +1385,8 @@
     applyScrollZoom();
   }
 
-  /* Tarik section: setelah scroll berhenti, tarik halaman ke titik
-     berhenti terdekat supaya section tampil full. Setiap section punya
-     titik berhenti, dan section yang panjang (grid, hasil gift) punya
-     titik berhenti tiap satu layar supaya semua ada gaya tariknya. */
-  var snapBusy = false;
-  var snapTimer = null;
-  function snapGetY() {
-    if (typeof window.scrollY === "number" && window.scrollY) return window.scrollY;
-    var de = document.documentElement;
-    if (de && typeof de.scrollTop === "number" && de.scrollTop) return de.scrollTop;
-    var b = document.body;
-    if (b && typeof b.scrollTop === "number" && b.scrollTop) return b.scrollTop;
-    return 0;
-  }
-  var snapLastY = snapGetY();
-  var snapDir = 0;
-  function snapGoTo(targetTop) {
-    snapBusy = true;
-    window.scrollTo({ top: targetTop, behavior: "smooth" });
-    setTimeout(function() { snapBusy = false; }, 800);
-  }
-  function snapDocTop(el) {
-    var top = 0;
-    var node = el;
-    while (node) {
-      top += node.offsetTop || 0;
-      node = node.offsetParent;
-    }
-    return top;
-  }
-  function snapStops() {
-    var vh = (typeof window.innerHeight === "number" && window.innerHeight) || 0;
-    var stops = [];
-    var nodes = document.querySelectorAll(".hero, .new-arrivals, .discover, .creations, .gift, .mixmatch");
-    for (var i = 0; i < nodes.length; i++) {
-      var el = nodes[i];
-      if (typeof el.offsetTop !== "number") continue;
-      var top = snapDocTop(el);
-      var h = el.offsetHeight || 0;
-      stops.push(top);
-      if (vh && h > vh * 1.5) {
-        var p = top + vh;
-        while (p < top + h - 24) {
-          stops.push(p);
-          p += vh;
-        }
-      }
-    }
-    stops.sort(function(a, b) { return a - b; });
-    return stops;
-  }
-  function snapAssist() {
-    if (snapBusy) return;
-    var y = snapGetY();
-    var dir = snapDir;
-    if (dir === 0) return;
-    var stops = snapStops();
-    if (!stops.length) return;
-    if (dir > 0) {
-      var prev = null;
-      var next = null;
-      for (var i = 0; i < stops.length; i++) {
-        if (stops[i] <= y) prev = stops[i];
-        if (stops[i] > y && next === null) next = stops[i];
-      }
-      if (prev !== null && next !== null && y - prev > 50) snapGoTo(next);
-    } else {
-      var prevUp = null;
-      var nextUp = null;
-      for (var j = 0; j < stops.length; j++) {
-        if (stops[j] < y) prevUp = stops[j];
-        if (stops[j] >= y && nextUp === null) nextUp = stops[j];
-      }
-      if (prevUp !== null && nextUp !== null && nextUp - y > 50) snapGoTo(prevUp);
-    }
-  }
-  if (typeof window.addEventListener === "function") {
-    window.addEventListener("scroll", function() {
-      var y = snapGetY();
-      if (y > snapLastY) snapDir = 1;
-      else if (y < snapLastY) snapDir = -1;
-      snapLastY = y;
-      clearTimeout(snapTimer);
-      snapTimer = setTimeout(snapAssist, 120);
-    }, { passive: true });
-  }
+  /* Tarik section memakai scroll snap CSS (native), supaya scroll
+     sedikit menarik ke section selanjutnya sampai tampil full. */
 
   render(0);
   startAuto();
