@@ -1377,9 +1377,10 @@
     applyScrollZoom();
   }
 
-  /* Tarik section: setelah scroll berhenti, tarik halaman ke section
-     terdekat supaya section tampil full. Scroll snap CSS tidak dipakai
-     lagi karena ia menarik balik ke atas saat masuk ke grid yang panjang. */
+  /* Tarik section: setelah scroll berhenti, tarik halaman ke titik
+     berhenti terdekat supaya section tampil full. Setiap section punya
+     titik berhenti, dan section yang panjang (grid, hasil gift) punya
+     titik berhenti tiap satu layar supaya semua ada gaya tariknya. */
   var snapBusy = false;
   var snapTimer = null;
   var snapLastY = (typeof window.scrollY === "number") ? window.scrollY : 0;
@@ -1389,43 +1390,51 @@
     window.scrollTo({ top: targetTop, behavior: "smooth" });
     setTimeout(function() { snapBusy = false; }, 800);
   }
-  function snapAssist() {
-    if (snapBusy) return;
+  function snapStops() {
     var vh = (typeof window.innerHeight === "number" && window.innerHeight) || 0;
     var y = (typeof window.scrollY === "number") ? window.scrollY : 0;
-    if (!vh) return;
-    var dir = snapDir;
-    if (dir === 0) return;
+    var stops = [];
     var nodes = document.querySelectorAll(".hero, .new-arrivals, .discover, .creations, .gift, .mixmatch");
-    var secs = [];
     for (var i = 0; i < nodes.length; i++) {
       if (!nodes[i].getBoundingClientRect) continue;
       var r = nodes[i].getBoundingClientRect();
-      secs.push({ top: r.top + y, h: r.height });
-    }
-    if (!secs.length) return;
-    var curIdx = -1;
-    var cur = null;
-    for (var j = 0; j < secs.length; j++) {
-      if (y >= secs[j].top - 2 && y < secs[j].top + secs[j].h) { cur = secs[j]; curIdx = j; }
-    }
-    if (!cur) return;
-    var full = cur.h <= vh + 24;
-    if (dir > 0) {
-      if (full) {
-        if (y - cur.top > 50 && secs[curIdx + 1]) snapGoTo(secs[curIdx + 1].top);
-      } else {
-        var nxt = secs[curIdx + 1];
-        if (nxt) {
-          var rel = nxt.top - y;
-          if (rel >= 0 && rel < vh * 0.4) snapGoTo(nxt.top);
+      var top = r.top + y;
+      var h = r.height;
+      stops.push(top);
+      if (vh && h > vh * 1.5) {
+        var p = top + vh;
+        while (p < top + h - 24) {
+          stops.push(p);
+          p += vh;
         }
       }
-    } else {
-      if (y - cur.top > 2) {
-        if (full) snapGoTo(cur.top);
-        else if (y - cur.top < vh * 0.4) snapGoTo(cur.top);
+    }
+    stops.sort(function(a, b) { return a - b; });
+    return stops;
+  }
+  function snapAssist() {
+    if (snapBusy) return;
+    var y = (typeof window.scrollY === "number") ? window.scrollY : 0;
+    var dir = snapDir;
+    if (dir === 0) return;
+    var stops = snapStops();
+    if (!stops.length) return;
+    if (dir > 0) {
+      var prev = null;
+      var next = null;
+      for (var i = 0; i < stops.length; i++) {
+        if (stops[i] <= y) prev = stops[i];
+        if (stops[i] > y && next === null) next = stops[i];
       }
+      if (prev !== null && next !== null && y - prev > 50) snapGoTo(next);
+    } else {
+      var prevUp = null;
+      var nextUp = null;
+      for (var j = 0; j < stops.length; j++) {
+        if (stops[j] < y) prevUp = stops[j];
+        if (stops[j] >= y && nextUp === null) nextUp = stops[j];
+      }
+      if (prevUp !== null && nextUp !== null && nextUp - y > 50) snapGoTo(prevUp);
     }
   }
   if (typeof window.addEventListener === "function") {
