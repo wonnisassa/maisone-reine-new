@@ -648,7 +648,7 @@
 
   /* SECTION MIX AND MATCH BARU: frame horizontal besar tanpa tulisan, card produk mengambang di tengah bawah */
   .mixmatch { position: relative; background: var(--ivory); padding: 0; }
-  .mixmatch-frame { position: relative; width: 100vw; aspect-ratio: 21 / 9; overflow: hidden; background: #EDE8E0; }
+  .mixmatch-frame { position: relative; width: 100vw; min-height: 100vh; min-height: 100dvh; aspect-ratio: 21 / 9; overflow: hidden; background: #EDE8E0; }
   .mixmatch-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1); transition: transform 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
   .mixmatch.visible .mixmatch-frame img { transform: scale(1.06); }
   .mixmatch-card {
