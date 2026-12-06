@@ -593,12 +593,12 @@
   .gift-result-body { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 16px 0 18px; }
   .gift-result-text { flex: 1; min-width: 0; }
   .gift-result-body h3 { font-size: 16px; font-weight: 400; margin: 0 0 6px; line-height: 1.2; }
-  /* Animasi Text Roll pada nama produk saat card di-hover: tiap huruf bergulir ke bawah, huruf pengganti masuk dari atas, dengan delay berjenjang. Harga tidak ikut beranimasi. */
+  /* Animasi Text Roll Up In pada nama produk saat card di-hover: tiap huruf bergulir ke atas, huruf pengganti masuk dari bawah, dengan delay berjenjang. Harga tidak ikut beranimasi. */
   .gift-roll-char { display: inline-block; position: relative; overflow: hidden; height: 1.2em; line-height: 1.2; vertical-align: top; }
   .gift-roll-space { width: 0.3em; }
   .gift-roll-enter { display: block; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1); will-change: transform; }
-  .gift-roll-exit { display: block; position: absolute; left: 0; top: 0; transform: translateY(-100%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1); will-change: transform; }
-  .gift-result-card:hover .gift-roll-enter { transform: translateY(100%); }
+  .gift-roll-exit { display: block; position: absolute; left: 0; top: 0; transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1); will-change: transform; }
+  .gift-result-card:hover .gift-roll-enter { transform: translateY(-100%); }
   .gift-result-card:hover .gift-roll-exit { transform: translateY(0); }
   .gift-result-price {
     font-family: Arial, Helvetica, sans-serif;
