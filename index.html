@@ -1417,78 +1417,15 @@
     }
     return out;
   }
-  var wheelBusy = false;
-  var wheelAcc = 0;
-  var creationsDownTurns = 0;
-  var creationsLastTurn = 0;
-  function wheelGo(dir) {
-    if (wheelBusy) return;
-    var y = pageScrollY();
-    var stops = sectionStops();
-    if (!stops.length) return;
-    var target = null;
-    if (dir > 0) {
-      for (var i = 0; i < stops.length; i++) {
-        if (stops[i] > y + 60) { target = stops[i]; break; }
-      }
-    } else {
-      for (var j = stops.length - 1; j >= 0; j--) {
-        if (stops[j] < y - 60) { target = stops[j]; break; }
-      }
-    }
-    if (target === null) return;
-    wheelBusy = true;
-    if (typeof window.scrollTo === "function") {
-      window.scrollTo({ top: target, behavior: "smooth" });
-    }
-    setTimeout(function() {
-      wheelBusy = false;
-      applyScrollZoom();
-    }, 1500);
-  }
+  /* Tarikan antar section lewat roda mouse dinonaktifkan: kode tarikan
+     buatan sendiri tidak stabil di perangkat Anisa (kadang melompat,
+     kadang tidak jalan ke atas, grid meluncur kencang). Halaman sekarang
+     memakai scroll asli browser, jadi naik turun bebas dan stabil.
+     Efek cover (section berikut naik menutupi sebelumnya) dan zoom foto
+     tetap jalan karena keduanya digerakkan oleh posisi scroll, bukan roda.
+     Kalau Anisa tetap mau satu putaran roda sama dengan satu section,
+     langkah berikut adalah memakai pustaka fullPage.js yang asli. */
   if (typeof window.addEventListener === "function") {
-    window.addEventListener("wheel", function(e) {
-      var d = (e && typeof e.deltaY === "number") ? e.deltaY : 0;
-      if (!d) return;
-      var dir = d > 0 ? 1 : -1;
-      if (wheelAcc === 0 || (wheelAcc > 0) !== (dir > 0)) wheelAcc = 0;
-      wheelAcc += d;
-      if (wheelBusy) return;
-      var y = pageScrollY();
-      var stops = sectionStops();
-      var atStop = false;
-      var atStopIdx = -1;
-      for (var i = 0; i < stops.length; i++) {
-        if (Math.abs(stops[i] - y) <= 60) { atStop = true; atStopIdx = i; break; }
-      }
-      /* Di tengah grid (bukan di atas section) jangan kumpulkan putaran roda,
-         supaya saat tiba di atas section tidak langsung melompat karena sisa
-         putaran dari dalam grid. Scroll di grid tetap bebas seperti biasa. */
-      if (!atStop) { wheelAcc = 0; return; }
-      /* Urutan stops: 0 hero, 1 new-arrivals, 2 discover, 3 creations,
-         4 gift, 5 mixmatch. Meninggalkan Creations ke bawah butuh 2 putaran
-         roda yang terpisah, bukan ambang angka, supaya user sempat melihat
-         section ini dengan jelas. Putaran pertama ditahan di Creations,
-         putaran kedua baru pindah ke Gift Finder. */
-      if (atStopIdx === 3 && dir > 0) {
-        var nowTurn = Date.now();
-        if (nowTurn - creationsLastTurn > 900) creationsDownTurns = 0;
-        creationsLastTurn = nowTurn;
-        creationsDownTurns++;
-        if (creationsDownTurns < 2) {
-          wheelAcc = 0;
-          if (e && typeof e.preventDefault === "function") e.preventDefault();
-          return;
-        }
-        creationsDownTurns = 0;
-      }
-      var need = 50;
-      if (Math.abs(wheelAcc) < need) return;
-      wheelAcc = 0;
-      if (e && typeof e.preventDefault === "function") e.preventDefault();
-      wheelGo(dir);
-      applyScrollZoom();
-    }, { passive: false });
     window.addEventListener("scroll", function() { applyScrollZoom(); }, { passive: true });
     window.addEventListener("resize", function() { applyScrollZoom(); });
   }
