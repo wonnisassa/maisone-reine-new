@@ -584,6 +584,23 @@
     text-align: center; margin-top: 20px; min-height: 18px;
   }
   .gift-note strong { color: var(--black); font-weight: 400; }
+
+  /* Transisi Gift Finder: keluar fade out, masuk tombol dan gambar fade in, teks fade in up */
+  @keyframes giftFadeOut { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes giftFadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes giftFadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .gift-leaving { animation: giftFadeOut 0.35s ease forwards; }
+  .gift-entering .gift-step-label,
+  .gift-entering h2,
+  .gift-entering .gift-sub,
+  .gift-entering .gift-breadcrumb { animation: giftFadeInUp 0.5s ease both; }
+  .gift-entering .gift-options,
+  .gift-entering .gift-option,
+  .gift-entering .gift-back,
+  .gift-entering .gift-results,
+  .gift-entering .gift-result-card,
+  .gift-entering .gift-more,
+  .gift-entering .gift-restart { animation: giftFadeIn 0.5s ease both; }
 </style>
 </head>
 <body>
@@ -958,6 +975,7 @@
   ];
   var giftAnswers = {};
   var giftStep = 0;
+  var giftBusy = false;
   var giftSection = document.getElementById("gift");
   var giftPanel = document.getElementById("giftPanel");
   var giftResultsWrap = document.getElementById("giftResultsWrap");
@@ -966,6 +984,10 @@
   var giftMore = document.getElementById("giftMore");
   var giftRanked = [];
   var giftShown = 0;
+  function giftEnter(el) {
+    el.classList.add("gift-entering");
+    setTimeout(function() { el.classList.remove("gift-entering"); giftBusy = false; }, 550);
+  }
   function renderGiftStep() {
     var step = giftSteps[giftStep];
     document.getElementById("giftStepLabel").textContent = (giftStep + 1) + "/4";
@@ -980,16 +1002,35 @@
       btn.textContent = opt;
       if (giftAnswers[step.key] === opt) btn.classList.add("selected");
       btn.addEventListener("click", function() {
+        if (giftBusy) return;
+        giftBusy = true;
         giftAnswers[step.key] = opt;
-        if (giftStep < giftSteps.length - 1) { giftStep++; renderGiftStep(); }
-        else { showGiftResults(); }
+        giftPanel.classList.add("gift-leaving");
+        setTimeout(function() {
+          giftPanel.classList.remove("gift-leaving");
+          if (giftStep < giftSteps.length - 1) {
+            giftStep++;
+            renderGiftStep();
+            giftEnter(giftPanel);
+          } else {
+            showGiftResults();
+          }
+        }, 350);
       });
       box.appendChild(btn);
     });
     document.getElementById("giftBack").style.display = giftStep === 0 ? "none" : "inline-block";
   }
   document.getElementById("giftBack").addEventListener("click", function() {
-    if (giftStep > 0) { giftStep--; renderGiftStep(); }
+    if (giftBusy || giftStep === 0) return;
+    giftBusy = true;
+    giftPanel.classList.add("gift-leaving");
+    setTimeout(function() {
+      giftPanel.classList.remove("gift-leaving");
+      giftStep--;
+      renderGiftStep();
+      giftEnter(giftPanel);
+    }, 350);
   });
   function giftScore(p) {
     var s = 0;
@@ -1036,6 +1077,7 @@
     giftResultsWrap.style.display = "block";
     giftSection.classList.add("show-results");
     giftNote.innerHTML = "";
+    giftEnter(giftResultsWrap);
   }
   giftMore.addEventListener("click", function() {
     var rest = giftRanked.slice(giftShown);
@@ -1044,14 +1086,22 @@
     giftMore.style.display = "none";
   });
   document.getElementById("giftRestart").addEventListener("click", function() {
-    giftAnswers = {};
-    giftStep = 0;
-    giftResultsWrap.style.display = "none";
-    giftPanel.style.display = "block";
-    giftSection.classList.remove("show-results");
-    renderGiftStep();
+    if (giftBusy) return;
+    giftBusy = true;
+    giftResultsWrap.classList.add("gift-leaving");
+    setTimeout(function() {
+      giftResultsWrap.classList.remove("gift-leaving");
+      giftAnswers = {};
+      giftStep = 0;
+      giftResultsWrap.style.display = "none";
+      giftPanel.style.display = "block";
+      giftSection.classList.remove("show-results");
+      renderGiftStep();
+      giftEnter(giftPanel);
+    }, 350);
   });
   renderGiftStep();
+  giftEnter(giftPanel);
 
   render(0);
   startAuto();
