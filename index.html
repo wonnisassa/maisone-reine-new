@@ -229,7 +229,7 @@
     .ring-look { width: 150px; bottom: 56px; }
     .ring-look img { height: 300px; }
     .ring-look-name { font-size: 13px; }
-    .ring-floor { bottom: 44px; height: 44px; }
+    .ring-floor { bottom: 78px; height: 38px; }
   }
 
   /* SECTION 5: NEW ARRIVALS - pola referensi, hanya foto dan hati di grid */
@@ -453,6 +453,8 @@
      Latar foto ruang model: gorden sutra ivory dan champagne diikat tali emas
      di kanan dan kiri, ruang tengah kosong menjadi tempat model berdiri,
      dengan lapisan ivory tipis di atas foto supaya teks tetap terbaca.
+     Piringan turntable elips di bawah model: permukaan taupe hangat dengan rim emas tipis,
+     bayangan lembut di bawah piringan, dan bayangan kontak di bawah tiap kaki supaya model menapak.
      Bayangan lantai elips halus. Tanpa garis cincin emas dan tanpa dot tengah. */
   .ring {
     position: relative;
@@ -493,15 +495,52 @@
     touch-action: pan-y;
   }
   .ring-stage.dragging { cursor: grabbing; }
-  .ring-floor {
+  .ring-disc {
     position: absolute;
-    left: 50%; bottom: 56px;
+    left: 50%; bottom: 92px;
     width: min(860px, 94%);
-    height: 56px;
+    height: 176px;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, rgba(17,17,17,0.18), rgba(17,17,17,0.06) 55%, transparent 75%);
+    border-radius: 50%;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 24%, rgba(17,17,17,0) 64%, rgba(17,17,17,0.22) 100%),
+      radial-gradient(ellipse at 50% 30%, #D9CEBE 0%, #B7A88F 42%, #96876F 74%, #7A6D5C 100%);
+    border: 1px solid rgba(185,151,91,0.60);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.30),
+      inset 0 -16px 26px rgba(17,17,17,0.16),
+      0 16px 28px rgba(17,17,17,0.26);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .ring-disc::before {
+    content: "";
+    position: absolute;
+    inset: 15px 24px;
+    border: 1px solid rgba(255,255,255,0.16);
     border-radius: 50%;
     pointer-events: none;
+  }
+  .ring-floor {
+    position: absolute;
+    left: 50%; bottom: 78px;
+    width: min(920px, 97%);
+    height: 40px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(17,17,17,0.17), rgba(17,17,17,0.06) 55%, transparent 75%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .ring-look-shadow {
+    position: absolute;
+    left: 50%; bottom: 38px;
+    width: 62%; height: 12px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(17,17,17,0.34), rgba(17,17,17,0.10) 55%, transparent 75%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
   }
   .ring-look {
     position: absolute;
@@ -973,6 +1012,7 @@
       <h2>Turn the Ring</h2>
       <p class="ring-sub">Putar cincin untuk menjelajah lima look, ketuk model untuk belanja tiap look.</p>
       <div class="ring-stage" id="ringStage">
+        <div class="ring-disc" aria-hidden="true"></div>
         <div class="ring-floor" aria-hidden="true"></div>
       </div>
       <div class="ring-controls">
@@ -1303,6 +1343,9 @@
     img.src = look.cutout;
     img.alt = look.name;
     img.draggable = false;
+    var sh = document.createElement("span");
+    sh.className = "ring-look-shadow";
+    sh.setAttribute("aria-hidden", "true");
     var nm = document.createElement("span");
     nm.className = "ring-look-name";
     nm.textContent = look.name;
@@ -1310,6 +1353,7 @@
     pr.className = "ring-look-price";
     pr.textContent = look.price;
     btn.appendChild(img);
+    btn.appendChild(sh);
     btn.appendChild(nm);
     btn.appendChild(pr);
     btn.addEventListener("click", function() {
