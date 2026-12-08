@@ -228,7 +228,7 @@
     .ring-stage { height: 470px; }
     .ring-look { width: 150px; bottom: -1px; }
     .ring-look img { height: 300px; }
-    .ring-look-shadow { top: 291px; height: 14px; }
+    .ring-look-shadow { top: 290px; height: 15px; }
     .ring-look-name { font-size: 13px; }
     .ring-floor { bottom: 6px; height: 48px; }
   }
@@ -455,8 +455,8 @@
      di kanan dan kiri, ruang tengah kosong menjadi tempat model berdiri,
      dengan lapisan ivory tipis di atas foto supaya teks tetap terbaca.
      Piringan turntable elips di bawah model: permukaan taupe hangat dengan rim emas tipis,
-     bayangan lembut di bawah piringan, dan bayangan kontak yang intinya duduk tepat di
-     telapak kaki yang terlihat supaya model menapak di semua posisi putaran.
+     bayangan lembut di bawah piringan, dan bayangan kontak dengan inti gelap yang keras
+     dan duduk tepat di telapak kaki putih supaya model menapak di semua posisi putaran.
      Piringan diturunkan sampai tepi depannya berada di area lantai foto, dan foto latar
      diperbesar 118 persen dengan posisi bawah supaya garis lantai sejajar dengan dasar piringan.
      Kaki model mengikuti elips piringan supaya selalu menapak di permukaannya.
@@ -539,10 +539,10 @@
   }
   .ring-look-shadow {
     position: absolute;
-    left: 50%; top: 428px;
-    width: 68%; height: 18px;
+    left: 50%; top: 425px;
+    width: 68%; height: 20px;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, rgba(17,17,17,0.80), rgba(17,17,17,0.28) 55%, transparent 75%);
+    background: radial-gradient(ellipse at center, rgba(17,17,17,0.90), rgba(17,17,17,0.78) 30%, rgba(17,17,17,0.38) 55%, transparent 78%);
     border-radius: 50%;
     pointer-events: none;
     z-index: -1;
@@ -1301,9 +1301,10 @@
   // lebih pudar, kakinya lebih tinggi, dan lewat di belakang model depan saat berputar.
   // Piringan duduk di lantai foto dan kaki mengikuti elips piringan dengan inset kecil,
   // supaya telapak selalu menapak di permukaan piringan dan tidak menembus rimnya.
-  // Bayangan kontak: intinya duduk tepat di telapak kaki yang terlihat (3px di atas
-  // ujung bawah gambar, karena ujung jari kaki ada sedikit di atas ujung gambar),
-  // dan opasitasnya dikompensasi supaya bayangan belakang yang dipudarkan tetap tegas.
+  // Bayangan kontak: intinya keras dan duduk tepat di telapak kaki putih yang terlihat
+  // (pusat bayangan di ujung bawah kaki putih, bukan di ujung bawah gambar, karena
+  // 2-3 px terbawah gambar adalah sol gelap), dan opasitasnya dikompensasi supaya
+  // bayangan belakang yang dipudarkan tetap tegas.
   // Nama dan harga hanya tampil pada look di paling depan, dengan fade halus.
   // Drag sensitivitas rendah, maksimal satu look per geseran.
   var ringLooks = [
@@ -1404,8 +1405,8 @@
       el.style.bottom = (ringBase + lift).toFixed(1) + "px";
       el.style.opacity = op.toFixed(3);
       // Bayangan ikut memudar bersama tombol, jadi opasitasnya dikompensasi supaya
-      // inti bayangan tetap tegas: efektif sekitar 0.42 di depan dan 0.28 di belakang.
-      var shOp = Math.min(1, 0.42 / (op * 0.80));
+      // inti bayangan tetap tegas: efektif sekitar 0.42 di depan dan 0.32 di belakang.
+      var shOp = Math.min(1, 0.42 / (op * 0.90));
       ringShadowEls[i].style.opacity = shOp.toFixed(3);
       el.style.zIndex = String(10 + Math.round(depth * 90));
       el.style.pointerEvents = Math.abs(steps) > 1.5 ? "none" : "auto";
