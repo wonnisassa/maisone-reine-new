@@ -447,8 +447,9 @@
   .discover-note strong { color: var(--black); font-weight: 400; }
 
   /* SECTION RING: cincin look 2D seperti Stillroom, sesudah Discover, sebelum Creations.
-     Model manekin berdiri melengkung seperti busur, tengah paling depan dan besar,
-     samping makin kecil dan pudar, latar abu-abu muda polos, bayangan lantai elips halus. */
+     Lima model mengelilingi elips penuh, depan besar dan jelas, belakang jauh lebih kecil,
+     lebih pudar, kakinya lebih tinggi, dan lewat di belakang model depan saat berputar.
+     Latar abu-abu muda polos, bayangan lantai elips halus. */
   .ring {
     position: relative;
     z-index: 3;
@@ -1243,8 +1244,9 @@
   });
 
   // Section Ring: cincin look 2D seperti Stillroom, sesudah Discover, sebelum Creations.
-  // Lima look manekin berdiri melengkung, tengah paling depan dan besar, samping makin
-  // kecil dan pudar. Drag sensitivitas rendah, maksimal satu look per geseran.
+  // Lima look mengelilingi elips penuh: depan besar dan jelas, belakang jauh lebih kecil,
+  // lebih pudar, kakinya lebih tinggi, dan lewat di belakang model depan saat berputar.
+  // Drag sensitivitas rendah, maksimal satu look per geseran.
   var ringLooks = [
     { name: "Voyage Trench Coat", price: "Rp1.050.000", cutout: "assets/ring/voyage-cutout.webp", photo: "assets/ring/voyage-front.webp", desc: "Trench coat panjang dengan detail klasik, potongan rapi untuk tampilan voyage yang elegan." },
     { name: "Aurelia Pleated Gown", price: "Rp1.100.000", cutout: "assets/ring/aurelia-cutout.webp", photo: "assets/ring/aurelia-front.webp", desc: "Gaun pleats mengalir dengan siluet anggun, pilihan utama untuk acara istimewa." },
@@ -1317,21 +1319,25 @@
   }
   function ringRender() {
     var stageW = ringStage.clientWidth || 800;
-    var spacing = Math.max(85, Math.min(190, stageW * 0.16));
+    var rx = Math.max(85, Math.min(190, stageW * 0.16));
+    var ry = 80;
     var centerIdx = ((Math.round(ringAngle / RING_STEP) % 5) + 5) % 5;
     for (var i = 0; i < ringLookEls.length; i++) {
       var rel = ringWrap(i * RING_STEP - ringAngle);
+      var rad = rel * Math.PI / 180;
+      var sinT = Math.sin(rad);
+      var cosT = Math.cos(rad);
+      var depth = (1 + cosT) / 2;
       var steps = rel / RING_STEP;
-      var a = Math.min(Math.abs(steps), 2.5);
-      var x = steps * spacing;
-      var scale = 1 - 0.17 * a;
-      var op = 1 - 0.20 * a;
-      var lift = 30 * a;
+      var x = rx * sinT;
+      var scale = 0.5 + 0.5 * depth;
+      var op = 0.35 + 0.65 * depth;
+      var lift = ry * (1 - cosT);
       var el = ringLookEls[i];
       el.style.transform = "translateX(-50%) translateX(" + x.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
       el.style.bottom = (68 + lift).toFixed(1) + "px";
       el.style.opacity = op.toFixed(3);
-      el.style.zIndex = String(100 - Math.round(a * 10));
+      el.style.zIndex = String(10 + Math.round(depth * 90));
       el.style.pointerEvents = Math.abs(steps) > 1.5 ? "none" : "auto";
     }
     var label = "0" + (centerIdx + 1) + " / 05";
