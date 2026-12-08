@@ -224,6 +224,12 @@
     .mixmatch-thumbs { gap: 8px; }
     .mixmatch-thumb, .mixmatch-heart { width: 56px; height: 56px; }
     .gift-results { grid-template-columns: repeat(2, 1fr); }
+    .ring { padding: 56px 16px 64px; }
+    .ring-stage { height: 470px; }
+    .ring-look { width: 150px; bottom: 56px; }
+    .ring-look img { height: 300px; }
+    .ring-look-name { font-size: 13px; }
+    .ring-floor { bottom: 44px; height: 44px; }
   }
 
   /* SECTION 5: NEW ARRIVALS - pola referensi, hanya foto dan hati di grid */
@@ -261,6 +267,7 @@
   html.js-reveal .new-arrivals-grid,
   html.js-reveal .discover-frame,
   html.js-reveal .discover-grid,
+  html.js-reveal .ring-inner,
   html.js-reveal .creations-inner,
   html.js-reveal .gift {
     opacity: 0;
@@ -271,6 +278,7 @@
   html.js-reveal .new-arrivals-grid.visible,
   html.js-reveal .discover-frame.visible,
   html.js-reveal .discover-grid.visible,
+  html.js-reveal .ring-inner.visible,
   html.js-reveal .creations-inner.visible,
   html.js-reveal .gift.visible {
     opacity: 1;
@@ -437,6 +445,144 @@
     text-align: center; margin-top: 20px; min-height: 18px;
   }
   .discover-note strong { color: var(--black); font-weight: 400; }
+
+  /* SECTION RING: cincin look 2D seperti Stillroom, sesudah Discover, sebelum Creations.
+     Model manekin berdiri melengkung seperti busur, tengah paling depan dan besar,
+     samping makin kecil dan pudar, latar abu-abu muda polos, bayangan lantai elips halus. */
+  .ring {
+    position: relative;
+    z-index: 3;
+    background: #E9E7E2;
+    color: var(--black);
+    padding: 72px 24px 84px;
+    border-top: 1px solid #EFE9E0;
+    overflow: hidden;
+  }
+  .ring-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+  .ring-eyebrow {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--gold); text-align: center;
+  }
+  .ring h2 {
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 400; text-align: center;
+    margin: 14px 0 12px;
+  }
+  .ring-sub {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px; color: var(--taupe);
+    text-align: center; max-width: 560px; margin: 0 auto;
+    line-height: 1.6;
+  }
+  .ring-stage {
+    position: relative;
+    height: 600px;
+    margin-top: 24px;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: pan-y;
+  }
+  .ring-stage.dragging { cursor: grabbing; }
+  .ring-floor {
+    position: absolute;
+    left: 50%; bottom: 56px;
+    width: min(860px, 94%);
+    height: 56px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(17,17,17,0.18), rgba(17,17,17,0.06) 55%, transparent 75%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .ring-look {
+    position: absolute;
+    left: 50%;
+    bottom: 68px;
+    width: 220px;
+    transform: translateX(-50%);
+    transform-origin: 50% 100%;
+    text-align: center;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    color: inherit;
+    will-change: transform, opacity;
+  }
+  .ring-look img {
+    height: 440px; width: auto; max-width: 100%;
+    margin: 0 auto; display: block;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .ring-look-name { display: block; font-size: 15px; font-weight: 400; margin-top: 10px; }
+  .ring-look-price { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--gold); margin-top: 4px; }
+  .ring-controls {
+    display: flex; align-items: center; justify-content: center; gap: 16px;
+    margin-top: 28px;
+  }
+  .ring-nav {
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid var(--taupe); background: transparent; color: var(--black);
+    font-size: 20px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ring-nav:hover { border-color: var(--gold); color: var(--gold); }
+  .ring-index {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px; letter-spacing: 0.2em; color: var(--taupe);
+    min-width: 64px;
+  }
+  .ring-pause {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    background: none; border: none; color: var(--taupe); cursor: pointer;
+    padding: 8px 4px;
+  }
+  .ring-pause:hover { color: var(--gold); }
+  .ring-note {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px; color: var(--taupe);
+    text-align: center; margin-top: 16px; min-height: 18px;
+  }
+  .ring-note strong { color: var(--black); font-weight: 400; }
+  .ring-panel-backdrop {
+    position: fixed; inset: 0; z-index: 50;
+    background: rgba(17,17,17,0.55);
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .ring-panel-backdrop[hidden] { display: none; }
+  .ring-panel {
+    position: relative;
+    width: min(420px, 100%);
+    background: var(--ivory);
+    color: var(--black);
+    padding: 28px 28px 24px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(17,17,17,0.35);
+  }
+  .ring-panel-close {
+    position: absolute; top: 10px; right: 14px;
+    background: none; border: none; font-size: 26px; line-height: 1;
+    color: var(--taupe); cursor: pointer;
+  }
+  .ring-panel-close:hover { color: var(--black); }
+  .ring-panel-photo { width: 100%; max-height: 300px; object-fit: cover; object-position: center 20%; display: block; background: #EDE8E0; }
+  .ring-panel h3 { font-size: 22px; font-weight: 400; margin: 18px 0 6px; }
+  .ring-panel-price { font-family: Arial, Helvetica, sans-serif; font-size: 15px; color: var(--gold); }
+  .ring-panel-desc { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); line-height: 1.6; margin-top: 10px; }
+  .ring-panel-actions { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
+  .ring-panel-detail, .ring-panel-add {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px; padding: 12px 20px; cursor: pointer; border-radius: 999px;
+  }
+  .ring-panel-detail { background: transparent; border: 1px solid var(--black); color: var(--black); }
+  .ring-panel-add { background: var(--black); border: 1px solid var(--black); color: #fff; }
+  .ring-panel-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-top: 14px; min-height: 18px; }
+  .ring-panel-note strong { color: var(--black); font-weight: 400; }
 
   /* CREATIONS FOR THE HOLIDAYS - seperti screenshot referensi: satu layar penuh, foto besar, judul di tengah, Discover more, 5 thumbnail */
   .creations {
@@ -812,6 +958,24 @@
     </div>
   </section>
 
+  <section class="ring" id="ring" aria-label="Shop the Look Maison Reine">
+    <div class="ring-inner">
+      <p class="ring-eyebrow">Shop the Look</p>
+      <h2>Turn the Ring</h2>
+      <p class="ring-sub">Putar cincin untuk menjelajah lima look, ketuk model untuk belanja tiap look.</p>
+      <div class="ring-stage" id="ringStage">
+        <div class="ring-floor" aria-hidden="true"></div>
+      </div>
+      <div class="ring-controls">
+        <button class="ring-nav" id="ringPrev" type="button" aria-label="Look sebelumnya">&#8249;</button>
+        <span class="ring-index" id="ringIndex">01 / 05</span>
+        <button class="ring-nav" id="ringNext" type="button" aria-label="Look berikutnya">&#8250;</button>
+        <button class="ring-pause" id="ringPause" type="button">Jeda putaran</button>
+      </div>
+      <p class="ring-note" id="ringNote"></p>
+    </div>
+  </section>
+
   <section class="creations" id="creations" aria-label="Creations for the Holidays Maison Reine">
     <img class="creations-bg" id="creationsBg" src="assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" alt="Creations for the Holidays, Voyage Trench Coat">
     <div class="creations-overlay"></div>
@@ -867,6 +1031,21 @@
       </div>
     </div>
   </section>
+
+  <div class="ring-panel-backdrop" id="ringPanelBackdrop" hidden>
+    <div class="ring-panel" role="dialog" aria-modal="true" aria-labelledby="ringPanelName">
+      <button class="ring-panel-close" id="ringPanelClose" type="button" aria-label="Tutup">&times;</button>
+      <img class="ring-panel-photo" id="ringPanelPhoto" src="" alt="">
+      <h3 id="ringPanelName"></h3>
+      <p class="ring-panel-price" id="ringPanelPrice"></p>
+      <p class="ring-panel-desc" id="ringPanelDesc"></p>
+      <div class="ring-panel-actions">
+        <button class="ring-panel-detail" id="ringPanelDetail" type="button">Lihat detail</button>
+        <button class="ring-panel-add" id="ringPanelAdd" type="button">Tambah ke Tas</button>
+      </div>
+      <p class="ring-panel-note" id="ringPanelNote"></p>
+    </div>
+  </div>
 
 <script>
   var looks = [
@@ -1061,6 +1240,272 @@
   });
   document.getElementById("discoverMore").addEventListener("click", function() {
     discoverNote.innerHTML = "Artikel Mix and Match lengkap akan ditambahkan di sini.";
+  });
+
+  // Section Ring: cincin look 2D seperti Stillroom, sesudah Discover, sebelum Creations.
+  // Lima look manekin berdiri melengkung, tengah paling depan dan besar, samping makin
+  // kecil dan pudar. Drag sensitivitas rendah, maksimal satu look per geseran.
+  var ringLooks = [
+    { name: "Voyage Trench Coat", price: "Rp1.050.000", cutout: "assets/ring/voyage-cutout.webp", photo: "assets/ring/voyage-front.webp", desc: "Trench coat panjang dengan detail klasik, potongan rapi untuk tampilan voyage yang elegan." },
+    { name: "Aurelia Pleated Gown", price: "Rp1.100.000", cutout: "assets/ring/aurelia-cutout.webp", photo: "assets/ring/aurelia-front.webp", desc: "Gaun pleats mengalir dengan siluet anggun, pilihan utama untuk acara istimewa." },
+    { name: "Lumiere Cape Dress", price: "Rp1.200.000", cutout: "assets/ring/lumiere-cutout.webp", photo: "assets/ring/lumiere-front.webp", desc: "Gaun dengan cape lembut yang memberi kesan ringan dan bercahaya." },
+    { name: "Sculpted Peplum Ensemble", price: "Rp1.150.000", cutout: "assets/ring/sculpted-cutout.webp", photo: "assets/ring/sculpted-front.webp", desc: "Setelan peplum terstruktur dengan garis tegas dan potongan modern." },
+    { name: "Celeste Asymmetric Jumpsuit", price: "Rp1.150.000", cutout: "assets/ring/celeste-cutout.webp", photo: "assets/ring/celeste-front.webp", desc: "Jumpsuit asimetris dengan draperi lembut, nyaman dan berkarakter." }
+  ];
+  var ringStage = document.getElementById("ringStage");
+  var ringIndexEl = document.getElementById("ringIndex");
+  var ringNote = document.getElementById("ringNote");
+  var ringPauseBtn = document.getElementById("ringPause");
+  var ringPanelBackdrop = document.getElementById("ringPanelBackdrop");
+  var ringPanelPhoto = document.getElementById("ringPanelPhoto");
+  var ringPanelName = document.getElementById("ringPanelName");
+  var ringPanelPrice = document.getElementById("ringPanelPrice");
+  var ringPanelDesc = document.getElementById("ringPanelDesc");
+  var ringPanelDetail = document.getElementById("ringPanelDetail");
+  var ringPanelAdd = document.getElementById("ringPanelAdd");
+  var ringPanelNote = document.getElementById("ringPanelNote");
+  var RING_STEP = 72;
+  var RING_DRAG = 0.16;
+  var ringAngle = 0;
+  var ringVel = 0;
+  var ringTarget = null;
+  var ringDragging = false;
+  var ringDragStartX = 0;
+  var ringDragStartAngle = 0;
+  var ringDragMoved = 0;
+  var ringSuppressClick = false;
+  var ringLastMoveT = 0;
+  var ringPrevAngle = 0;
+  var ringAutoOn = true;
+  var ringAutoTimer = null;
+  var ringResumeTimer = null;
+  var ringOpenIdx = 0;
+
+  var ringLookEls = [];
+  ringLooks.forEach(function(look, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ring-look";
+    btn.setAttribute("data-index", String(i));
+    btn.setAttribute("aria-label", look.name + ", " + look.price);
+    var img = document.createElement("img");
+    img.src = look.cutout;
+    img.alt = look.name;
+    img.draggable = false;
+    var nm = document.createElement("span");
+    nm.className = "ring-look-name";
+    nm.textContent = look.name;
+    var pr = document.createElement("span");
+    pr.className = "ring-look-price";
+    pr.textContent = look.price;
+    btn.appendChild(img);
+    btn.appendChild(nm);
+    btn.appendChild(pr);
+    btn.addEventListener("click", function() {
+      if (ringSuppressClick) { ringSuppressClick = false; return; }
+      openRingPanel(i);
+    });
+    ringStage.appendChild(btn);
+    ringLookEls.push(btn);
+  });
+
+  function ringWrap(a) {
+    a = a % 360;
+    if (a > 180) a -= 360;
+    if (a < -180) a += 360;
+    return a;
+  }
+  function ringRender() {
+    var stageW = ringStage.clientWidth || 800;
+    var spacing = Math.max(85, Math.min(190, stageW * 0.16));
+    var centerIdx = ((Math.round(ringAngle / RING_STEP) % 5) + 5) % 5;
+    for (var i = 0; i < ringLookEls.length; i++) {
+      var rel = ringWrap(i * RING_STEP - ringAngle);
+      var steps = rel / RING_STEP;
+      var a = Math.min(Math.abs(steps), 2.5);
+      var x = steps * spacing;
+      var scale = 1 - 0.17 * a;
+      var op = 1 - 0.20 * a;
+      var lift = 30 * a;
+      var el = ringLookEls[i];
+      el.style.transform = "translateX(-50%) translateX(" + x.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
+      el.style.bottom = (68 + lift).toFixed(1) + "px";
+      el.style.opacity = op.toFixed(3);
+      el.style.zIndex = String(100 - Math.round(a * 10));
+      el.style.pointerEvents = Math.abs(steps) > 1.5 ? "none" : "auto";
+    }
+    var label = "0" + (centerIdx + 1) + " / 05";
+    if (ringIndexEl.textContent !== label) ringIndexEl.textContent = label;
+  }
+  var ringLastT = 0;
+  function ringTick(now) {
+    var dt = 0.016;
+    if (ringLastT) dt = Math.min(0.05, (now - ringLastT) / 1000);
+    ringLastT = now;
+    if (!ringDragging) {
+      if (Math.abs(ringVel) > 1) {
+        ringAngle += ringVel * dt;
+        ringVel *= Math.pow(0.03, dt);
+        if (Math.abs(ringVel) <= 1) {
+          ringVel = 0;
+          ringTarget = Math.round(ringAngle / RING_STEP) * RING_STEP;
+        }
+      } else if (ringTarget !== null) {
+        var diff = ringTarget - ringAngle;
+        if (Math.abs(diff) < 0.2) {
+          ringAngle = ringTarget;
+          ringTarget = null;
+        } else {
+          ringAngle += diff * Math.min(1, dt * 10);
+        }
+      }
+    }
+    ringRender();
+    requestAnimationFrame(ringTick);
+  }
+  requestAnimationFrame(ringTick);
+
+  function ringPauseAutoTemp() {
+    if (ringAutoTimer) { clearInterval(ringAutoTimer); ringAutoTimer = null; }
+    if (ringResumeTimer) clearTimeout(ringResumeTimer);
+    ringResumeTimer = setTimeout(function() { if (ringAutoOn) ringStartAuto(); }, 8000);
+  }
+  function ringStartAuto() {
+    if (ringAutoTimer) clearInterval(ringAutoTimer);
+    ringAutoTimer = setInterval(function() {
+      if (ringDragging) return;
+      if (ringPanelBackdrop && !ringPanelBackdrop.hidden) return;
+      ringTarget = (Math.round(ringAngle / RING_STEP) + 1) * RING_STEP;
+    }, 4500);
+  }
+  ringStage.addEventListener("pointerdown", function(e) {
+    ringDragging = true;
+    ringDragStartX = e.clientX;
+    ringDragStartAngle = ringAngle;
+    ringDragMoved = 0;
+    ringVel = 0;
+    ringTarget = null;
+    ringPrevAngle = ringAngle;
+    ringLastMoveT = Date.now();
+    ringStage.classList.add("dragging");
+    ringPauseAutoTemp();
+    function onMove(ev) {
+      var dx = ev.clientX - ringDragStartX;
+      ringDragMoved = Math.max(ringDragMoved, Math.abs(dx));
+      var delta = -dx * RING_DRAG;
+      var s = delta >= 0 ? 1 : -1;
+      if (Math.abs(delta) > RING_STEP) {
+        delta = RING_STEP * s + (delta - RING_STEP * s) * 0.2;
+      }
+      var now = Date.now();
+      var dt = Math.max(1, now - ringLastMoveT) / 1000;
+      var cur = ringDragStartAngle + delta;
+      var inst = (cur - ringPrevAngle) / dt;
+      ringVel = ringVel * 0.6 + inst * 0.4;
+      ringPrevAngle = cur;
+      ringLastMoveT = now;
+      ringAngle = cur;
+    }
+    function onUp() {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      ringDragging = false;
+      ringStage.classList.remove("dragging");
+      if (ringDragMoved > 8) {
+        ringSuppressClick = true;
+        setTimeout(function() { ringSuppressClick = false; }, 350);
+      }
+      if (Date.now() - ringLastMoveT > 90) ringVel = 0;
+      if (ringVel > 120) ringVel = 120;
+      if (ringVel < -120) ringVel = -120;
+      if (Math.abs(ringVel) <= 1) {
+        ringTarget = Math.round(ringAngle / RING_STEP) * RING_STEP;
+      }
+      ringPauseAutoTemp();
+    }
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+  });
+  document.getElementById("ringPrev").addEventListener("click", function() {
+    ringVel = 0;
+    ringTarget = (Math.round(ringAngle / RING_STEP) - 1) * RING_STEP;
+    ringPauseAutoTemp();
+  });
+  document.getElementById("ringNext").addEventListener("click", function() {
+    ringVel = 0;
+    ringTarget = (Math.round(ringAngle / RING_STEP) + 1) * RING_STEP;
+    ringPauseAutoTemp();
+  });
+  ringPauseBtn.addEventListener("click", function() {
+    ringAutoOn = !ringAutoOn;
+    ringPauseBtn.textContent = ringAutoOn ? "Jeda putaran" : "Lanjutkan putaran";
+    if (ringAutoOn) {
+      ringStartAuto();
+    } else if (ringAutoTimer) {
+      clearInterval(ringAutoTimer);
+      ringAutoTimer = null;
+    }
+  });
+  ringStartAuto();
+
+  function ringGetCart() {
+    try {
+      var raw = localStorage.getItem("maison-reine-cart");
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function ringSaveCart(arr) {
+    try { localStorage.setItem("maison-reine-cart", JSON.stringify(arr)); } catch (e) {}
+  }
+  function openRingPanel(i) {
+    ringOpenIdx = i;
+    var look = ringLooks[i];
+    ringPanelPhoto.src = look.photo;
+    ringPanelPhoto.alt = look.name;
+    ringPanelName.textContent = look.name;
+    ringPanelPrice.textContent = look.price;
+    ringPanelDesc.textContent = look.desc;
+    var cart = ringGetCart();
+    ringPanelAdd.textContent = cart.indexOf(look.name) >= 0 ? "Sudah di Tas" : "Tambah ke Tas";
+    ringPanelNote.textContent = "";
+    ringPanelBackdrop.hidden = false;
+  }
+  function closeRingPanel() {
+    ringPanelBackdrop.hidden = true;
+  }
+  document.getElementById("ringPanelClose").addEventListener("click", closeRingPanel);
+  ringPanelBackdrop.addEventListener("click", function(e) {
+    if (e.target === ringPanelBackdrop) closeRingPanel();
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && ringPanelBackdrop && !ringPanelBackdrop.hidden) closeRingPanel();
+  });
+  ringPanelDetail.addEventListener("click", function() {
+    var look = ringLooks[ringOpenIdx];
+    try { localStorage.setItem("maison-reine-product", look.name); } catch (e) {}
+    ringPanelNote.innerHTML = "<strong>" + look.name + "</strong> dipilih. Detail produk akan dibuka di Section 8.";
+    ringNote.innerHTML = "<strong>" + look.name + "</strong> dipilih. Detail produk akan dibuka di Section 8.";
+  });
+  ringPanelAdd.addEventListener("click", function() {
+    var look = ringLooks[ringOpenIdx];
+    var cart = ringGetCart();
+    var idx = cart.indexOf(look.name);
+    if (idx >= 0) {
+      cart.splice(idx, 1);
+      ringSaveCart(cart);
+      ringPanelAdd.textContent = "Tambah ke Tas";
+      ringPanelNote.innerHTML = "<strong>" + look.name + "</strong> dihapus dari Tas.";
+      ringNote.innerHTML = "<strong>" + look.name + "</strong> dihapus dari Tas.";
+    } else {
+      cart.push(look.name);
+      ringSaveCart(cart);
+      ringPanelAdd.textContent = "Sudah di Tas";
+      ringPanelNote.innerHTML = "<strong>" + look.name + "</strong> ditambahkan ke Tas.";
+      ringNote.innerHTML = "<strong>" + look.name + "</strong> ditambahkan ke Tas.";
+    }
   });
 
   // Creations for the Holidays: klik thumbnail mengganti foto latar, tengah aktif berbingkai putih
@@ -1384,11 +1829,11 @@
         }
       });
     }, { threshold: 0.15 });
-    document.querySelectorAll(".new-arrivals-frame, .new-arrivals-grid, .discover-frame, .discover-grid, .creations-inner, .gift").forEach(function(el) {
+    document.querySelectorAll(".new-arrivals-frame, .new-arrivals-grid, .discover-frame, .discover-grid, .ring-inner, .creations-inner, .gift").forEach(function(el) {
       revealObserver.observe(el);
     });
   } else {
-    document.querySelectorAll(".new-arrivals-frame, .new-arrivals-grid, .discover-frame, .discover-grid, .creations-inner, .gift").forEach(function(el) {
+    document.querySelectorAll(".new-arrivals-frame, .new-arrivals-grid, .discover-frame, .discover-grid, .ring-inner, .creations-inner, .gift").forEach(function(el) {
       el.classList.add("visible");
     });
   }
@@ -1447,7 +1892,7 @@
      ke section berikut tanpa berhenti di tengah grid. */
   function sectionStops() {
     var stops = [];
-    var nodes = document.querySelectorAll(".hero, .new-arrivals, .discover, .creations, .gift, .mixmatch");
+    var nodes = document.querySelectorAll(".hero, .new-arrivals, .discover, .ring, .creations, .gift, .mixmatch");
     var top = 0;
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
