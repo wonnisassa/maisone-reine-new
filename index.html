@@ -1353,20 +1353,20 @@
     if (ringLastT) dt = Math.min(0.05, (now - ringLastT) / 1000);
     ringLastT = now;
     if (!ringDragging) {
-      if (Math.abs(ringVel) > 1) {
+      if (Math.abs(ringVel) > 5) {
         ringAngle += ringVel * dt;
-        ringVel *= Math.pow(0.03, dt);
-        if (Math.abs(ringVel) <= 1) {
+        ringVel *= Math.pow(0.0005, dt);
+        if (Math.abs(ringVel) <= 5) {
           ringVel = 0;
           ringTarget = Math.round(ringAngle / RING_STEP) * RING_STEP;
         }
       } else if (ringTarget !== null) {
         var diff = ringTarget - ringAngle;
-        if (Math.abs(diff) < 0.2) {
+        if (Math.abs(diff) < 0.5) {
           ringAngle = ringTarget;
           ringTarget = null;
         } else {
-          ringAngle += diff * Math.min(1, dt * 10);
+          ringAngle += diff * Math.min(1, dt * 20);
         }
       }
     }
@@ -1378,7 +1378,7 @@
   function ringPauseAutoTemp() {
     if (ringAutoTimer) { clearInterval(ringAutoTimer); ringAutoTimer = null; }
     if (ringResumeTimer) clearTimeout(ringResumeTimer);
-    ringResumeTimer = setTimeout(function() { if (ringAutoOn) ringStartAuto(); }, 8000);
+    ringResumeTimer = setTimeout(function() { if (ringAutoOn) ringStartAuto(); }, 5000);
   }
   function ringStartAuto() {
     if (ringAutoTimer) clearInterval(ringAutoTimer);
