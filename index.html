@@ -226,10 +226,11 @@
     .gift-results { grid-template-columns: repeat(2, 1fr); }
     .ring { padding: 56px 16px 64px; }
     .ring-stage { height: 470px; }
-    .ring-look { width: 150px; bottom: 56px; }
+    .ring-look { width: 150px; bottom: -1px; }
     .ring-look img { height: 300px; }
+    .ring-look-shadow { top: 293px; }
     .ring-look-name { font-size: 13px; }
-    .ring-floor { bottom: 78px; height: 38px; }
+    .ring-floor { bottom: 6px; height: 48px; }
   }
 
   /* SECTION 5: NEW ARRIVALS - pola referensi, hanya foto dan hati di grid */
@@ -455,13 +456,16 @@
      dengan lapisan ivory tipis di atas foto supaya teks tetap terbaca.
      Piringan turntable elips di bawah model: permukaan taupe hangat dengan rim emas tipis,
      bayangan lembut di bawah piringan, dan bayangan kontak di bawah tiap kaki supaya model menapak.
+     Piringan diturunkan sampai tepi depannya berada di area lantai foto, dan foto latar
+     diperbesar 118 persen dengan posisi bawah supaya garis lantai sejajar dengan dasar piringan.
+     Kaki model mengikuti elips piringan supaya selalu menapak di permukaannya.
      Bayangan lantai elips halus. Tanpa garis cincin emas dan tanpa dot tengah. */
   .ring {
     position: relative;
     z-index: 3;
     background:
       linear-gradient(rgba(250,247,242,0.40), rgba(250,247,242,0.40)),
-      url("assets/ring/ring-bg-model-room.webp") center / cover no-repeat;
+      url("assets/ring/ring-bg-model-room.webp") center bottom / auto 118% no-repeat;
     background-color: #F4E9D2;
     color: var(--black);
     padding: 72px 24px 84px;
@@ -497,7 +501,7 @@
   .ring-stage.dragging { cursor: grabbing; }
   .ring-disc {
     position: absolute;
-    left: 50%; bottom: 92px;
+    left: 50%; bottom: 36px;
     width: min(860px, 94%);
     height: 176px;
     transform: translateX(-50%);
@@ -509,7 +513,7 @@
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,0.30),
       inset 0 -16px 26px rgba(17,17,17,0.16),
-      0 16px 28px rgba(17,17,17,0.26);
+      0 22px 36px rgba(17,17,17,0.34);
     pointer-events: none;
     z-index: 1;
   }
@@ -523,21 +527,21 @@
   }
   .ring-floor {
     position: absolute;
-    left: 50%; bottom: 78px;
-    width: min(920px, 97%);
-    height: 40px;
+    left: 50%; bottom: 6px;
+    width: min(960px, 98%);
+    height: 52px;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, rgba(17,17,17,0.17), rgba(17,17,17,0.06) 55%, transparent 75%);
+    background: radial-gradient(ellipse at center, rgba(17,17,17,0.30), rgba(17,17,17,0.12) 55%, transparent 75%);
     border-radius: 50%;
     pointer-events: none;
     z-index: 0;
   }
   .ring-look-shadow {
     position: absolute;
-    left: 50%; bottom: 38px;
-    width: 62%; height: 12px;
+    left: 50%; top: 433px;
+    width: 68%; height: 14px;
     transform: translateX(-50%);
-    background: radial-gradient(ellipse at center, rgba(17,17,17,0.34), rgba(17,17,17,0.10) 55%, transparent 75%);
+    background: radial-gradient(ellipse at center, rgba(17,17,17,0.42), rgba(17,17,17,0.14) 55%, transparent 75%);
     border-radius: 50%;
     pointer-events: none;
     z-index: -1;
@@ -545,7 +549,7 @@
   .ring-look {
     position: absolute;
     left: 50%;
-    bottom: 68px;
+    bottom: -5px;
     width: 220px;
     transform: translateX(-50%);
     transform-origin: 50% 100%;
@@ -1294,6 +1298,9 @@
   // Section Ring: cincin look 2D seperti Stillroom, sesudah Discover, sebelum Creations.
   // Lima look mengelilingi elips penuh yang lebar: depan besar dan jelas, belakang jauh lebih kecil,
   // lebih pudar, kakinya lebih tinggi, dan lewat di belakang model depan saat berputar.
+  // Piringan duduk di lantai foto dan kaki mengikuti elips piringan dengan inset kecil,
+  // supaya telapak selalu menapak di permukaan piringan dan tidak menembus rimnya.
+  // Bayangan kontak diposisikan tepat di ujung bawah gambar, menyentuh telapak kaki.
   // Nama dan harga hanya tampil pada look di paling depan, dengan fade halus.
   // Drag sensitivitas rendah, maksimal satu look per geseran.
   var ringLooks = [
@@ -1373,7 +1380,8 @@
   function ringRender() {
     var stageW = ringStage.clientWidth || 800;
     var rx = Math.max(100, Math.min(330, stageW * 0.28));
-    var ry = 80;
+    var ry = 94;
+    var ringBase = stageW <= 720 ? -1 : -5;
     var centerIdx = ((Math.round(ringAngle / RING_STEP) % 5) + 5) % 5;
     for (var i = 0; i < ringLookEls.length; i++) {
       var rel = ringWrap(i * RING_STEP - ringAngle);
@@ -1388,7 +1396,7 @@
       var lift = ry * (1 - cosT);
       var el = ringLookEls[i];
       el.style.transform = "translateX(-50%) translateX(" + x.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
-      el.style.bottom = (68 + lift).toFixed(1) + "px";
+      el.style.bottom = (ringBase + lift).toFixed(1) + "px";
       el.style.opacity = op.toFixed(3);
       el.style.zIndex = String(10 + Math.round(depth * 90));
       el.style.pointerEvents = Math.abs(steps) > 1.5 ? "none" : "auto";
