@@ -226,7 +226,7 @@
     .gift-results { grid-template-columns: repeat(2, 1fr); }
     .ring { padding: 56px 16px 64px; }
     .ring-stage { height: 470px; }
-    .ring-look { width: 150px; bottom: -1px; }
+    .ring-look { width: 150px; bottom: -7px; }
     .ring-look img { height: 300px; }
     .ring-look-shadow { top: 290px; height: 15px; }
     .ring-look-name { font-size: 13px; }
@@ -454,12 +454,14 @@
      Latar foto ruang model: gorden sutra ivory dan champagne diikat tali emas
      di kanan dan kiri, ruang tengah kosong menjadi tempat model berdiri,
      dengan lapisan ivory tipis di atas foto supaya teks tetap terbaca.
-     Piringan turntable elips di bawah model: permukaan taupe hangat dengan rim emas tipis,
-     bayangan lembut di bawah piringan, dan bayangan kontak dengan inti gelap yang keras
-     dan duduk tepat di telapak kaki putih supaya model menapak di semua posisi putaran.
-     Piringan diturunkan sampai tepi depannya berada di area lantai foto, dan foto latar
-     diperbesar 118 persen dengan posisi bawah supaya garis lantai sejajar dengan dasar piringan.
-     Kaki model mengikuti elips piringan supaya selalu menapak di permukaannya.
+     Piringan turntable bundar di bawah model: permukaan champagne hangat yang terang
+     dan menyatu dengan ruangan ivory, rim emas tipis, bayangan lembut di bawah piringan,
+     dan bayangan kontak dengan inti gelap yang keras dan duduk tepat di telapak kaki
+     putih supaya model menapak di semua posisi putaran. Piringan dibuat jauh lebih
+     kecil dari lebar section dan berbentuk elips sekitar 3 banding 1 supaya terbaca
+     sebagai piringan bundar dalam perspektif, bukan karpet. Piringan duduk di lantai
+     foto, garis lantai sejajar dengan dasar piringan. Kaki model mengikuti elips
+     piringan supaya selalu menapak di permukaannya.
      Bayangan lantai elips halus. Tanpa garis cincin emas dan tanpa dot tengah. */
   .ring {
     position: relative;
@@ -503,33 +505,33 @@
   .ring-disc {
     position: absolute;
     left: 50%; bottom: 36px;
-    width: min(860px, 94%);
-    height: 176px;
+    width: min(700px, 94%);
+    aspect-ratio: 700 / 220;
     transform: translateX(-50%);
     border-radius: 50%;
     background:
-      linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 24%, rgba(17,17,17,0) 64%, rgba(17,17,17,0.22) 100%),
-      radial-gradient(ellipse at 50% 30%, #D9CEBE 0%, #B7A88F 42%, #96876F 74%, #7A6D5C 100%);
-    border: 1px solid rgba(185,151,91,0.60);
+      linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0) 24%, rgba(17,17,17,0) 64%, rgba(17,17,17,0.14) 100%),
+      radial-gradient(ellipse at 50% 30%, #F2E7D2 0%, #E2CFAC 42%, #C8AC7C 74%, #A68C5B 100%);
+    border: 1px solid rgba(185,151,91,0.70);
     box-shadow:
-      inset 0 1px 0 rgba(255,255,255,0.30),
-      inset 0 -16px 26px rgba(17,17,17,0.16),
-      0 22px 36px rgba(17,17,17,0.34);
+      inset 0 1px 0 rgba(255,255,255,0.35),
+      inset 0 -14px 24px rgba(17,17,17,0.12),
+      0 16px 28px rgba(17,17,17,0.26);
     pointer-events: none;
     z-index: 1;
   }
   .ring-disc::before {
     content: "";
     position: absolute;
-    inset: 15px 24px;
-    border: 1px solid rgba(255,255,255,0.16);
+    inset: 9% 3%;
+    border: 1px solid rgba(255,255,255,0.20);
     border-radius: 50%;
     pointer-events: none;
   }
   .ring-floor {
     position: absolute;
     left: 50%; bottom: 6px;
-    width: min(960px, 98%);
+    width: min(780px, 96%);
     height: 52px;
     transform: translateX(-50%);
     background: radial-gradient(ellipse at center, rgba(17,17,17,0.30), rgba(17,17,17,0.12) 55%, transparent 75%);
@@ -550,7 +552,7 @@
   .ring-look {
     position: absolute;
     left: 50%;
-    bottom: -5px;
+    bottom: -8px;
     width: 220px;
     transform: translateX(-50%);
     transform-origin: 50% 100%;
@@ -1385,9 +1387,22 @@
   }
   function ringRender() {
     var stageW = ringStage.clientWidth || 800;
-    var rx = Math.max(100, Math.min(330, stageW * 0.28));
-    var ry = 94;
-    var ringBase = stageW <= 720 ? -1 : -5;
+    // Piringan bundar: lebar min(700px, 94%), rasio 700/220, dasar 36px dari alas stage.
+    // Kaki mengikuti elips piringan dengan inset 8px dari rim, dihitung dari ukuran
+    // piringan yang sebenarnya supaya tetap menapak di semua lebar layar.
+    var discW = Math.min(700, stageW * 0.94);
+    var discH = discW * 220 / 700;
+    var discCenter = 36 + discH / 2;
+    var footR = discH / 2 - 8;
+    // Jarak telapak putih ke alas tombol, diukur dari posisi bayangan kontak.
+    var sole = 52.5;
+    if (ringShadowEls[0] && ringLookEls[0]) {
+      sole = ringLookEls[0].offsetHeight - (ringShadowEls[0].offsetTop + ringShadowEls[0].offsetHeight / 2);
+    }
+    var modelHalf = stageW <= 720 ? 75 : 110;
+    var rx = Math.max(90, Math.min(discW / 2 - modelHalf, stageW * 0.28));
+    var ry = footR + 0.25 * sole;
+    var ringBase = discCenter - ry - 0.75 * sole;
     var centerIdx = ((Math.round(ringAngle / RING_STEP) % 5) + 5) % 5;
     for (var i = 0; i < ringLookEls.length; i++) {
       var rel = ringWrap(i * RING_STEP - ringAngle);
