@@ -447,8 +447,9 @@
   .discover-note strong { color: var(--black); font-weight: 400; }
 
   /* SECTION RING: cincin look 2D seperti Stillroom, sesudah Discover, sebelum Creations.
-     Lima model mengelilingi elips penuh, depan besar dan jelas, belakang jauh lebih kecil,
+     Lima model mengelilingi elips penuh yang lebar, depan besar dan jelas, belakang jauh lebih kecil,
      lebih pudar, kakinya lebih tinggi, dan lewat di belakang model depan saat berputar.
+     Nama dan harga hanya tampil pada look di paling depan, dengan fade halus.
      Latar abu-abu muda polos, bayangan lantai elips halus. */
   .ring {
     position: relative;
@@ -518,8 +519,9 @@
     pointer-events: none;
     -webkit-user-drag: none;
   }
-  .ring-look-name { display: block; font-size: 15px; font-weight: 400; margin-top: 10px; }
-  .ring-look-price { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--gold); margin-top: 4px; }
+  .ring-look-name { display: block; font-size: 15px; font-weight: 400; margin-top: 10px; opacity: 0; transition: opacity 0.45s ease; }
+  .ring-look-price { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--gold); margin-top: 4px; opacity: 0; transition: opacity 0.45s ease; }
+  .ring-look.is-front .ring-look-name, .ring-look.is-front .ring-look-price { opacity: 1; }
   .ring-controls {
     display: flex; align-items: center; justify-content: center; gap: 16px;
     margin-top: 28px;
@@ -1244,8 +1246,9 @@
   });
 
   // Section Ring: cincin look 2D seperti Stillroom, sesudah Discover, sebelum Creations.
-  // Lima look mengelilingi elips penuh: depan besar dan jelas, belakang jauh lebih kecil,
+  // Lima look mengelilingi elips penuh yang lebar: depan besar dan jelas, belakang jauh lebih kecil,
   // lebih pudar, kakinya lebih tinggi, dan lewat di belakang model depan saat berputar.
+  // Nama dan harga hanya tampil pada look di paling depan, dengan fade halus.
   // Drag sensitivitas rendah, maksimal satu look per geseran.
   var ringLooks = [
     { name: "Voyage Trench Coat", price: "Rp1.050.000", cutout: "assets/ring/voyage-cutout.webp", photo: "assets/ring/voyage-front.webp", desc: "Trench coat panjang dengan detail klasik, potongan rapi untuk tampilan voyage yang elegan." },
@@ -1319,7 +1322,7 @@
   }
   function ringRender() {
     var stageW = ringStage.clientWidth || 800;
-    var rx = Math.max(85, Math.min(190, stageW * 0.16));
+    var rx = Math.max(100, Math.min(330, stageW * 0.28));
     var ry = 80;
     var centerIdx = ((Math.round(ringAngle / RING_STEP) % 5) + 5) % 5;
     for (var i = 0; i < ringLookEls.length; i++) {
@@ -1339,6 +1342,7 @@
       el.style.opacity = op.toFixed(3);
       el.style.zIndex = String(10 + Math.round(depth * 90));
       el.style.pointerEvents = Math.abs(steps) > 1.5 ? "none" : "auto";
+      el.classList.toggle("is-front", i === centerIdx);
     }
     var label = "0" + (centerIdx + 1) + " / 05";
     if (ringIndexEl.textContent !== label) ringIndexEl.textContent = label;
