@@ -478,40 +478,31 @@
       url("assets/ring/ring-bg-model-room-deep-floor.webp") center bottom / auto 135% no-repeat;
     background-color: #F4E9D2;
     color: var(--black);
-    --ring-scale: 1;
-    padding: calc(30px * var(--ring-scale)) calc(18px * var(--ring-scale)) calc(36px * var(--ring-scale));
+    padding: 30px 18px 36px;
     border-top: 1px solid #EFE9E0;
     overflow: hidden;
   }
-  /* Skala cincin mengikuti tinggi viewport: section penuh 778 px hanya muat
-     di layar tinggi. Di layar pendek, seluruh section mengecil seragam
-     supaya satu look utuh tetap muat dalam satu layar. */
-  @media (max-height: 790px) { .ring { --ring-scale: 0.88; } }
-  @media (max-height: 695px) { .ring { --ring-scale: 0.78; } }
-  @media (max-height: 617px) { .ring { --ring-scale: 0.72; } }
-  @media (max-height: 570px) { .ring { --ring-scale: 0.65; } }
-  @media (max-height: 516px) { .ring { --ring-scale: 0.58; } }
   .ring-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
   .ring-eyebrow {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: calc(8px * var(--ring-scale)); letter-spacing: 0.3em; text-transform: uppercase;
+    font-size: 8px; letter-spacing: 0.3em; text-transform: uppercase;
     color: var(--gold); text-align: center;
   }
   .ring h2 {
-    font-size: clamp(calc(21px * var(--ring-scale)), calc(2.55vw * var(--ring-scale)), calc(33px * var(--ring-scale)));
+    font-size: clamp(21px, 2.55vw, 33px);
     font-weight: 400; text-align: center;
-    margin: calc(8px * var(--ring-scale)) 0 calc(7px * var(--ring-scale));
+    margin: 8px 0 7px;
   }
   .ring-sub {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: calc(10.5px * var(--ring-scale)); color: var(--taupe);
-    text-align: center; max-width: calc(420px * var(--ring-scale)); margin: 0 auto;
+    font-size: 10.5px; color: var(--taupe);
+    text-align: center; max-width: 420px; margin: 0 auto;
     line-height: 1.6;
   }
   .ring-stage {
     position: relative;
-    height: calc(550px * var(--ring-scale));
-    margin-top: calc(14px * var(--ring-scale));
+    height: 550px;
+    margin-top: 14px;
     cursor: grab;
     user-select: none;
     -webkit-user-select: none;
@@ -520,8 +511,8 @@
   .ring-stage.dragging { cursor: grabbing; }
   .ring-disc {
     position: absolute;
-    left: 50%; bottom: calc(64px * var(--ring-scale));
-    width: min(calc(713px * var(--ring-scale)), 94%);
+    left: 50%; bottom: 64px;
+    width: min(713px, 94%);
     aspect-ratio: 950 / 300;
     transform: translateX(-50%);
     border-radius: 50%;
@@ -545,8 +536,8 @@
   }
   .ring-disc-side {
     position: absolute;
-    left: 50%; bottom: calc(37px * var(--ring-scale));
-    width: min(calc(713px * var(--ring-scale)), 94%);
+    left: 50%; bottom: 37px;
+    width: min(713px, 94%);
     aspect-ratio: 950 / 300;
     transform: translateX(-50%);
     border-radius: 50%;
@@ -558,9 +549,9 @@
   }
   .ring-floor {
     position: absolute;
-    left: 50%; bottom: calc(5px * var(--ring-scale));
-    width: min(calc(795px * var(--ring-scale)), 96%);
-    height: calc(53px * var(--ring-scale));
+    left: 50%; bottom: 5px;
+    width: min(795px, 96%);
+    height: 53px;
     transform: translateX(-50%);
     background: radial-gradient(ellipse at center, rgba(17,17,17,0.30), rgba(17,17,17,0.12) 55%, transparent 75%);
     border-radius: 50%;
@@ -569,8 +560,8 @@
   }
   .ring-look-shadow {
     position: absolute;
-    left: 50%; top: calc(436px * var(--ring-scale));
-    width: 68%; height: calc(20px * var(--ring-scale));
+    left: 50%; top: 436px;
+    width: 68%; height: 20px;
     transform: translateX(-50%);
     background: radial-gradient(ellipse at center, rgba(17,17,17,0.90), rgba(17,17,17,0.78) 30%, rgba(17,17,17,0.38) 55%, transparent 78%);
     border-radius: 50%;
@@ -580,8 +571,8 @@
   .ring-look {
     position: absolute;
     left: 50%;
-    bottom: calc(-6px * var(--ring-scale));
-    width: calc(200px * var(--ring-scale));
+    bottom: -6px;
+    width: 200px;
     transform: translateX(-50%);
     transform-origin: 50% 100%;
     text-align: center;
@@ -594,42 +585,42 @@
     will-change: transform, opacity;
   }
   .ring-look img {
-    height: calc(450px * var(--ring-scale)); width: auto; max-width: 100%;
+    height: 450px; width: auto; max-width: 100%;
     margin: 0 auto; display: block;
     pointer-events: none;
     -webkit-user-drag: none;
   }
-  .ring-look-label { display: inline-block; background: rgba(250,247,242,0.95); border: 1px solid rgba(185,151,91,0.55); border-radius: 999px; padding: calc(6px * var(--ring-scale)) calc(15px * var(--ring-scale)) calc(7px * var(--ring-scale)); margin-top: calc(8px * var(--ring-scale)); opacity: 0; transition: opacity 0.45s ease; box-shadow: 0 5px 14px rgba(17,17,17,0.12); }
-  .ring-look-name { display: block; font-size: calc(11px * var(--ring-scale)); font-weight: 400; }
-  .ring-look-price { display: block; font-family: Arial, Helvetica, sans-serif; font-size: calc(10px * var(--ring-scale)); color: #6B4A26; margin-top: calc(3px * var(--ring-scale)); }
+  .ring-look-label { display: inline-block; background: rgba(250,247,242,0.95); border: 1px solid rgba(185,151,91,0.55); border-radius: 999px; padding: 6px 15px 7px; margin-top: 8px; opacity: 0; transition: opacity 0.45s ease; box-shadow: 0 5px 14px rgba(17,17,17,0.12); }
+  .ring-look-name { display: block; font-size: 11px; font-weight: 400; }
+  .ring-look-price { display: block; font-family: Arial, Helvetica, sans-serif; font-size: 10px; color: #6B4A26; margin-top: 3px; }
   .ring-look.is-front .ring-look-label { opacity: 1; }
   .ring-controls {
-    display: flex; align-items: center; justify-content: center; gap: calc(12px * var(--ring-scale));
-    margin-top: calc(16px * var(--ring-scale));
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin-top: 16px;
   }
   .ring-nav {
-    width: calc(30px * var(--ring-scale)); height: calc(30px * var(--ring-scale)); border-radius: 50%;
+    width: 30px; height: 30px; border-radius: 50%;
     border: 1px solid var(--taupe); background: transparent; color: var(--black);
-    font-size: calc(15px * var(--ring-scale)); line-height: 1; cursor: pointer;
+    font-size: 15px; line-height: 1; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
   }
   .ring-nav:hover { border-color: var(--gold); color: var(--gold); }
   .ring-index {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: calc(10px * var(--ring-scale)); letter-spacing: 0.2em; color: var(--taupe);
-    min-width: calc(48px * var(--ring-scale));
+    font-size: 10px; letter-spacing: 0.2em; color: var(--taupe);
+    min-width: 48px;
   }
   .ring-pause {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: calc(9px * var(--ring-scale)); letter-spacing: 0.15em; text-transform: uppercase;
+    font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
     background: none; border: none; color: var(--taupe); cursor: pointer;
-    padding: calc(6px * var(--ring-scale)) calc(3px * var(--ring-scale));
+    padding: 6px 3px;
   }
   .ring-pause:hover { color: var(--gold); }
   .ring-note {
     font-family: Arial, Helvetica, sans-serif;
-    font-size: calc(10px * var(--ring-scale)); color: var(--taupe);
-    text-align: center; margin-top: calc(8px * var(--ring-scale)); min-height: calc(14px * var(--ring-scale));
+    font-size: 10px; color: var(--taupe);
+    text-align: center; margin-top: 8px; min-height: 14px;
   }
   .ring-note strong { color: var(--black); font-weight: 400; }
   .ring-panel-backdrop {
@@ -1420,30 +1411,22 @@
   }
   function ringRender() {
     var stageW = ringStage.clientWidth || 800;
-    // Skala cincin mengikuti tinggi viewport (variabel CSS --ring-scale di .ring):
-    // di layar pendek seluruh section mengecil seragam supaya satu look utuh
-    // tetap muat dalam satu layar. Semua ukuran geometri dikali skala ini.
-    var ringScale = 1;
-    try {
-      var rs = getComputedStyle(ringStage).getPropertyValue("--ring-scale");
-      if (rs) { var rv = parseFloat(rs); if (isFinite(rv) && rv > 0) ringScale = rv; }
-    } catch (e) {}
-    // Piringan bundar: lebar min(713px, 94%) kali skala, rasio 950/300. Permukaan atas piringan
-    // berada 64px dari alas stage (desktop) atau 51px (mobile), dikali skala, dengan sisi piringan
+    // Piringan bundar: lebar min(713px, 94%), rasio 950/300. Permukaan atas piringan
+    // berada 64px dari alas stage (desktop) atau 51px (mobile), dengan sisi piringan
     // setebal 27px (desktop) atau 14px (mobile) di bawahnya. Kaki mengikuti elips
-    // permukaan atas dengan inset 29px dari rim, dikali skala, dihitung dari ukuran piringan yang
+    // permukaan atas dengan inset 29px dari rim, dihitung dari ukuran piringan yang
     // sebenarnya supaya kaki depan yang melangkah tetap menapak di semua lebar layar.
-    var discW = Math.min(713 * ringScale, stageW * 0.94);
+    var discW = Math.min(713, stageW * 0.94);
     var discH = discW * 300 / 950;
-    var discBottom = (stageW <= 720 ? 51 : 64) * ringScale;
+    var discBottom = stageW <= 720 ? 51 : 64;
     var discCenter = discBottom + discH / 2;
-    var footR = discH / 2 - 29 * ringScale;
+    var footR = discH / 2 - 29;
     // Jarak telapak putih ke alas tombol, diukur dari posisi bayangan kontak.
     var sole = 52;
     if (ringShadowEls[0] && ringLookEls[0]) {
       sole = ringLookEls[0].offsetHeight - (ringShadowEls[0].offsetTop + ringShadowEls[0].offsetHeight / 2);
     }
-    var modelHalf = (stageW <= 720 ? 77 : 100) * ringScale;
+    var modelHalf = stageW <= 720 ? 77 : 100;
     var rx = Math.max(90, Math.min(discW / 2 - modelHalf, stageW * 0.28));
     var ry = footR + 0.25 * sole;
     var ringBase = discCenter - ry - 0.75 * sole;
