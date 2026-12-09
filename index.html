@@ -1354,6 +1354,24 @@
   var ringAngle = 0;
   var ringVel = 0;
   var ringTarget = null;
+  var ringTween = null;
+  function ringEaseInOutCubic(p) {
+    return p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  }
+  // Perpindahan antar look yang halus seperti digeser dengan tangan: tween
+  // berdurasi tetap dengan ease-in-out, mulai dan berhenti dengan kecepatan
+  // nol. fullDur adalah durasi untuk satu langkah penuh (72 derajat); jarak
+  // yang lebih pendek memakai durasi sebanding, minimal 0.3 detik.
+  function ringAnimateTo(targetAngle, fullDur) {
+    ringVel = 0;
+    ringTarget = null;
+    var dist = Math.abs(targetAngle - ringAngle);
+    if (dist < 0.5) { ringAngle = targetAngle; ringTween = null; return; }
+    var dur = fullDur * (dist / RING_STEP);
+    if (dur < 0.3) dur = 0.3;
+    if (dur > fullDur) dur = fullDur;
+    ringTween = { from: ringAngle, to: targetAngle, t: 0, dur: dur };
+  }
   var ringDragging = false;
   var ringDragStartX = 0;
   var ringDragStartAngle = 0;
@@ -1463,20 +1481,17 @@
     if (ringLastT) dt = Math.min(0.05, (now - ringLastT) / 1000);
     ringLastT = now;
     if (!ringDragging) {
-      if (Math.abs(ringVel) > 5) {
+      if (ringTween) {
+        ringTween.t += dt;
+        var tp = Math.min(1, ringTween.t / ringTween.dur);
+        ringAngle = ringTween.from + (ringTween.to - ringTween.from) * ringEaseInOutCubic(tp);
+        if (tp >= 1) { ringAngle = ringTween.to; ringTween = null; }
+      } else if (Math.abs(ringVel) > 5) {
         ringAngle += ringVel * dt;
         ringVel *= Math.pow(0.0005, dt);
         if (Math.abs(ringVel) <= 5) {
           ringVel = 0;
-          ringTarget = Math.round(ringAngle / RING_STEP) * RING_STEP;
-        }
-      } else if (ringTarget !== null) {
-        var diff = ringTarget - ringAngle;
-        if (Math.abs(diff) < 0.5) {
-          ringAngle = ringTarget;
-          ringTarget = null;
-        } else {
-          ringAngle += diff * Math.min(1, dt * 20);
+          ringAnimateTo(Math.round(ringAngle / RING_STEP) * RING_STEP, 0.7);
         }
       }
     }
@@ -1495,7 +1510,8 @@
     ringAutoTimer = setInterval(function() {
       if (ringDragging) return;
       if (ringPanelBackdrop && !ringPanelBackdrop.hidden) return;
-      ringTarget = (Math.round(ringAngle / RING_STEP) + 1) * RING_STEP;
+      if (ringTween) return;
+      ringAnimateTo((Math.round(ringAngle / RING_STEP) + 1) * RING_STEP, 0.95);
     }, 4500);
   }
   ringStage.addEventListener("pointerdown", function(e) {
@@ -1505,6 +1521,7 @@
     ringDragMoved = 0;
     ringVel = 0;
     ringTarget = null;
+    ringTween = null;
     ringPrevAngle = ringAngle;
     ringLastMoveT = Date.now();
     ringStage.classList.add("dragging");
@@ -1540,7 +1557,7 @@
       if (ringVel > 120) ringVel = 120;
       if (ringVel < -120) ringVel = -120;
       if (Math.abs(ringVel) <= 1) {
-        ringTarget = Math.round(ringAngle / RING_STEP) * RING_STEP;
+        ringAnimateTo(Math.round(ringAngle / RING_STEP) * RING_STEP, 0.7);
       }
       ringPauseAutoTemp();
     }
@@ -1549,13 +1566,11 @@
     window.addEventListener("pointercancel", onUp);
   });
   document.getElementById("ringPrev").addEventListener("click", function() {
-    ringVel = 0;
-    ringTarget = (Math.round(ringAngle / RING_STEP) - 1) * RING_STEP;
+    ringAnimateTo((Math.round(ringAngle / RING_STEP) - 1) * RING_STEP, 0.95);
     ringPauseAutoTemp();
   });
   document.getElementById("ringNext").addEventListener("click", function() {
-    ringVel = 0;
-    ringTarget = (Math.round(ringAngle / RING_STEP) + 1) * RING_STEP;
+    ringAnimateTo((Math.round(ringAngle / RING_STEP) + 1) * RING_STEP, 0.95);
     ringPauseAutoTemp();
   });
   ringPauseBtn.addEventListener("click", function() {
