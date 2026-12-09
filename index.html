@@ -215,6 +215,7 @@
     .discover-frame { aspect-ratio: 4 / 3; }
     .new-arrivals-frame { aspect-ratio: 4 / 3; }
     .creations { min-height: 90vh; padding: 60px 16px; }
+    .creations-dwell { height: 180vh; }
     .creations-thumb { width: 52px; height: 70px; }
     .creations-thumbs { gap: 8px; margin-top: 32px; }
     .gift { min-height: 90vh; padding: 60px 16px; }
@@ -660,6 +661,10 @@
   .ring-panel-note strong { color: var(--black); font-weight: 400; }
 
   /* CREATIONS FOR THE HOLIDAYS - seperti screenshot referensi: satu layar penuh, foto besar, judul di tengah, Discover more, 5 thumbnail */
+  /* Wadah dwell: 200vh supaya scene Creations menempel 100vh lebih lama
+     sebelum Gift Finder mulai menutupinya. Section di dalamnya tetap
+     sticky top 0 setinggi 100vh. */
+  .creations-dwell { height: 200vh; }
   .creations {
     position: sticky;
     top: 0;
@@ -1053,6 +1058,7 @@
     </div>
   </section>
 
+  <div class="creations-dwell">
   <section class="creations" id="creations" aria-label="Creations for the Holidays Maison Reine">
     <img class="creations-bg" id="creationsBg" src="assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" alt="Creations for the Holidays, Voyage Trench Coat">
     <div class="creations-overlay"></div>
@@ -1070,6 +1076,7 @@
       <p class="creations-note" id="creationsNote"></p>
     </div>
   </section>
+  </div>
 
   <section class="gift" id="gift" aria-label="Find the ideal gift Maison Reine">
     <img class="gift-bg" id="giftBg" src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Find the ideal gift">
