@@ -628,41 +628,6 @@
     text-align: center; margin-top: 8px; min-height: 14px;
   }
   .ring-note strong { color: var(--black); font-weight: 400; }
-  .ring-panel-backdrop {
-    position: fixed; inset: 0; z-index: 50;
-    background: rgba(17,17,17,0.55);
-    display: flex; align-items: center; justify-content: center;
-    padding: 24px;
-  }
-  .ring-panel-backdrop[hidden] { display: none; }
-  .ring-panel {
-    position: relative;
-    width: min(420px, 100%);
-    background: var(--ivory);
-    color: var(--black);
-    padding: 28px 28px 24px;
-    text-align: center;
-    box-shadow: 0 24px 60px rgba(17,17,17,0.35);
-  }
-  .ring-panel-close {
-    position: absolute; top: 10px; right: 14px;
-    background: none; border: none; font-size: 26px; line-height: 1;
-    color: var(--taupe); cursor: pointer;
-  }
-  .ring-panel-close:hover { color: var(--black); }
-  .ring-panel-photo { width: 100%; max-height: 300px; object-fit: cover; object-position: center 20%; display: block; background: #EDE8E0; }
-  .ring-panel h3 { font-size: 22px; font-weight: 400; margin: 18px 0 6px; }
-  .ring-panel-price { font-family: Arial, Helvetica, sans-serif; font-size: 15px; color: var(--gold); }
-  .ring-panel-desc { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); line-height: 1.6; margin-top: 10px; }
-  .ring-panel-actions { display: flex; gap: 12px; justify-content: center; margin-top: 20px; }
-  .ring-panel-detail, .ring-panel-add {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 13px; padding: 12px 20px; cursor: pointer; border-radius: 999px;
-  }
-  .ring-panel-detail { background: transparent; border: 1px solid var(--black); color: var(--black); }
-  .ring-panel-add { background: var(--black); border: 1px solid var(--black); color: #fff; }
-  .ring-panel-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-top: 14px; min-height: 18px; }
-  .ring-panel-note strong { color: var(--black); font-weight: 400; }
 
   /* CREATIONS FOR THE HOLIDAYS - seperti screenshot referensi: satu layar penuh, foto besar, judul di tengah, Discover more, 5 thumbnail */
   /* Wadah dwell: 200vh supaya scene Creations menempel 100vh lebih lama
@@ -1039,9 +1004,11 @@
   .shop-placeholder-mark { width: 14px; height: 14px; background: var(--champagne); transform: rotate(45deg); display: block; flex-shrink: 0; }
   .shop-placeholder-name { font-size: 15px; line-height: 1.35; color: var(--black); }
   .shop-placeholder-soon { font-family: Arial, Helvetica, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); }
-  /* Overlay detail produk Section 8: satu placeholder besar dan kartu mengambang.
-     Tanpa foto produk, tanpa bahan, tanpa warna. Accordion MATERIALS jujur
-     menyatakan bahan belum tersedia. HOW TO STYLE hanya memakai kategori dan gaya. */
+  /* Overlay detail produk Section 8: foto besar dan kartu mengambang.
+     Produk ring menampilkan foto aslinya; 6 produk utama tetap memakai placeholder
+     karena foto produk tidak dipakai di Section 8. Tanpa bahan dan tanpa warna yang
+     dikarang. Accordion MATERIALS jujur menyatakan bahan belum tersedia.
+     HOW TO STYLE hanya memakai kategori dan gaya. */
   .shop-detail-backdrop {
     position: fixed; inset: 0; z-index: 60;
     background: rgba(17,17,17,0.6);
@@ -1063,6 +1030,7 @@
   }
   .shop-detail-close:hover { color: var(--black); }
   .shop-detail-photo {
+    position: relative; overflow: hidden;
     width: min(420px, 100%); margin: 0 auto;
     aspect-ratio: 3 / 4;
     background: #F4EFE8;
@@ -1070,6 +1038,10 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
     padding: 20px; text-align: center;
   }
+  .shop-detail-photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+  .shop-detail-photo-img[hidden] { display: none; }
+  .shop-detail-photo-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  .shop-detail-photo-placeholder[hidden] { display: none; }
   .shop-detail-photo .shop-placeholder-mark { width: 16px; height: 16px; }
   .shop-detail-photo-name { font-size: 19px; line-height: 1.35; }
   .shop-detail-card {
@@ -1335,9 +1307,12 @@
     <div class="shop-detail" role="dialog" aria-modal="true" aria-labelledby="shopDetailName">
       <button class="shop-detail-close" id="shopDetailClose" type="button" aria-label="Tutup">&times;</button>
       <div class="shop-detail-photo">
-        <span class="shop-placeholder-mark" aria-hidden="true"></span>
-        <span class="shop-detail-photo-name" id="shopDetailPhotoName"></span>
-        <span class="shop-placeholder-soon">Foto segera hadir</span>
+        <img class="shop-detail-photo-img" id="shopDetailPhotoImg" src="" alt="" hidden>
+        <span class="shop-detail-photo-placeholder" id="shopDetailPhotoPlaceholder">
+          <span class="shop-placeholder-mark" aria-hidden="true"></span>
+          <span class="shop-detail-photo-name" id="shopDetailPhotoName"></span>
+          <span class="shop-placeholder-soon">Foto segera hadir</span>
+        </span>
       </div>
       <div class="shop-detail-card">
         <h3 id="shopDetailName"></h3>
@@ -1376,21 +1351,6 @@
     <button class="menu-drawer-item" type="button" data-menu="client-care">Client Care</button>
     <p class="menu-drawer-note" id="menuDrawerNote"></p>
   </nav>
-
-  <div class="ring-panel-backdrop" id="ringPanelBackdrop" hidden>
-    <div class="ring-panel" role="dialog" aria-modal="true" aria-labelledby="ringPanelName">
-      <button class="ring-panel-close" id="ringPanelClose" type="button" aria-label="Tutup">&times;</button>
-      <img class="ring-panel-photo" id="ringPanelPhoto" src="" alt="">
-      <h3 id="ringPanelName"></h3>
-      <p class="ring-panel-price" id="ringPanelPrice"></p>
-      <p class="ring-panel-desc" id="ringPanelDesc"></p>
-      <div class="ring-panel-actions">
-        <button class="ring-panel-detail" id="ringPanelDetail" type="button">Lihat detail</button>
-        <button class="ring-panel-add" id="ringPanelAdd" type="button">Tambah ke Tas</button>
-      </div>
-      <p class="ring-panel-note" id="ringPanelNote"></p>
-    </div>
-  </div>
 
 <script>
   var looks = [
@@ -1614,14 +1574,6 @@
   var ringIndexEl = document.getElementById("ringIndex");
   var ringNote = document.getElementById("ringNote");
   var ringPauseBtn = document.getElementById("ringPause");
-  var ringPanelBackdrop = document.getElementById("ringPanelBackdrop");
-  var ringPanelPhoto = document.getElementById("ringPanelPhoto");
-  var ringPanelName = document.getElementById("ringPanelName");
-  var ringPanelPrice = document.getElementById("ringPanelPrice");
-  var ringPanelDesc = document.getElementById("ringPanelDesc");
-  var ringPanelDetail = document.getElementById("ringPanelDetail");
-  var ringPanelAdd = document.getElementById("ringPanelAdd");
-  var ringPanelNote = document.getElementById("ringPanelNote");
   var RING_STEP = 72;
   var RING_DRAG = 0.16;
   var ringAngle = 0;
@@ -1657,7 +1609,6 @@
   var ringAutoOn = true;
   var ringAutoTimer = null;
   var ringResumeTimer = null;
-  var ringOpenIdx = 0;
 
   var ringLookEls = [];
   var ringShadowEls = [];
@@ -1689,7 +1640,8 @@
     btn.appendChild(lb);
     btn.addEventListener("click", function() {
       if (ringSuppressClick) { ringSuppressClick = false; return; }
-      openRingPanel(i);
+      ringNote.innerHTML = "<strong>" + look.name + "</strong> dipilih.";
+      openShopDetail(look.name);
     });
     ringStage.appendChild(btn);
     ringLookEls.push(btn);
@@ -1784,7 +1736,7 @@
     if (ringAutoTimer) clearInterval(ringAutoTimer);
     ringAutoTimer = setInterval(function() {
       if (ringDragging) return;
-      if (ringPanelBackdrop && !ringPanelBackdrop.hidden) return;
+      if (typeof shopDetailBackdrop !== "undefined" && shopDetailBackdrop && !shopDetailBackdrop.hidden) return;
       if (ringTween) return;
       ringAnimateTo((Math.round(ringAngle / RING_STEP) + 1) * RING_STEP, 1.4);
     }, 4500);
@@ -1859,65 +1811,6 @@
     }
   });
   ringStartAuto();
-
-  function ringGetCart() {
-    try {
-      var raw = localStorage.getItem("maison-reine-cart");
-      var arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) { return []; }
-  }
-  function ringSaveCart(arr) {
-    try { localStorage.setItem("maison-reine-cart", JSON.stringify(arr)); } catch (e) {}
-  }
-  function openRingPanel(i) {
-    ringOpenIdx = i;
-    var look = ringLooks[i];
-    ringPanelPhoto.src = look.photo;
-    ringPanelPhoto.alt = look.name;
-    ringPanelName.textContent = look.name;
-    ringPanelPrice.textContent = look.price;
-    ringPanelDesc.textContent = look.desc;
-    var cart = ringGetCart();
-    ringPanelAdd.textContent = cart.indexOf(look.name) >= 0 ? "Sudah di Tas" : "Tambah ke Tas";
-    ringPanelNote.textContent = "";
-    ringPanelBackdrop.hidden = false;
-  }
-  function closeRingPanel() {
-    ringPanelBackdrop.hidden = true;
-  }
-  document.getElementById("ringPanelClose").addEventListener("click", closeRingPanel);
-  ringPanelBackdrop.addEventListener("click", function(e) {
-    if (e.target === ringPanelBackdrop) closeRingPanel();
-  });
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape" && ringPanelBackdrop && !ringPanelBackdrop.hidden) closeRingPanel();
-  });
-  ringPanelDetail.addEventListener("click", function() {
-    var look = ringLooks[ringOpenIdx];
-    try { localStorage.setItem("maison-reine-product", look.name); } catch (e) {}
-    ringNote.innerHTML = "<strong>" + look.name + "</strong> dipilih.";
-    closeRingPanel();
-    openShopDetail(look.name);
-  });
-  ringPanelAdd.addEventListener("click", function() {
-    var look = ringLooks[ringOpenIdx];
-    var cart = ringGetCart();
-    var idx = cart.indexOf(look.name);
-    if (idx >= 0) {
-      cart.splice(idx, 1);
-      ringSaveCart(cart);
-      ringPanelAdd.textContent = "Tambah ke Tas";
-      ringPanelNote.innerHTML = "<strong>" + look.name + "</strong> dihapus dari Tas.";
-      ringNote.innerHTML = "<strong>" + look.name + "</strong> dihapus dari Tas.";
-    } else {
-      cart.push(look.name);
-      ringSaveCart(cart);
-      ringPanelAdd.textContent = "Sudah di Tas";
-      ringPanelNote.innerHTML = "<strong>" + look.name + "</strong> ditambahkan ke Tas.";
-      ringNote.innerHTML = "<strong>" + look.name + "</strong> ditambahkan ke Tas.";
-    }
-  });
 
   // Creations for the Holidays: klik thumbnail mengganti foto latar, tengah aktif berbingkai putih
   var creationsBg = document.getElementById("creationsBg");
@@ -2234,18 +2127,32 @@
   }
 
   // Section 8 Katalog Belanja dan Detail Produk: pilihan A, 6 produk baru saja.
-  // Tanpa foto produk: grid dan detail memakai placeholder. Filter hanya koleksi.
-  // Filter bahan dan warna, detail 3 foto, dan data MATERIALS ditunda karena datanya tidak ada.
+  // Grid memakai placeholder, tanpa foto produk. Detail menampilkan foto asli
+  // untuk produk ring (Voyage digabung datanya supaya koleksi dan gayanya tetap
+  // ada), placeholder untuk 6 produk utama. Filter bahan dan warna, detail
+  // 3 foto, dan data MATERIALS ditunda karena datanya tidak ada.
   var shopSection = document.getElementById("shop");
   var shopGrid = document.getElementById("shopGrid");
   function shopFindProduct(name) {
+    var base = null;
     for (var i = 0; i < giftProducts.length; i++) {
-      if (giftProducts[i].name === name) return giftProducts[i];
+      if (giftProducts[i].name === name) { base = giftProducts[i]; break; }
     }
+    var ring = null;
     for (var j = 0; j < ringLooks.length; j++) {
-      if (ringLooks[j].name === name) return { name: ringLooks[j].name, price: ringLooks[j].price, desc: ringLooks[j].desc };
+      if (ringLooks[j].name === name) { ring = ringLooks[j]; break; }
     }
-    return null;
+    if (!base && !ring) return null;
+    return {
+      name: name,
+      price: base ? base.price : ring.price,
+      collection: base ? base.collection : undefined,
+      category: base ? base.category : undefined,
+      style: base ? base.style : undefined,
+      who: base ? base.who : undefined,
+      desc: ring ? ring.desc : undefined,
+      photo: ring ? ring.photo : undefined
+    };
   }
   function shopPlaceholderHTML(name) {
     return "<div class=\"shop-placeholder\"><span class=\"shop-placeholder-mark\" aria-hidden=\"true\"></span><span class=\"shop-placeholder-name\">" + name + "</span><span class=\"shop-placeholder-soon\">Foto segera hadir</span></div>";
@@ -2291,6 +2198,8 @@
     });
   }
   var shopDetailBackdrop = document.getElementById("shopDetailBackdrop");
+  var shopDetailPhotoImg = document.getElementById("shopDetailPhotoImg");
+  var shopDetailPhotoPlaceholder = document.getElementById("shopDetailPhotoPlaceholder");
   var shopDetailPhotoName = document.getElementById("shopDetailPhotoName");
   var shopDetailName = document.getElementById("shopDetailName");
   var shopDetailPrice = document.getElementById("shopDetailPrice");
@@ -2352,6 +2261,15 @@
     if (!p) return;
     shopCurrentName = p.name;
     try { localStorage.setItem("maison-reine-product", p.name); } catch (e) {}
+    if (p.photo) {
+      shopDetailPhotoImg.src = p.photo;
+      shopDetailPhotoImg.alt = p.name;
+      shopDetailPhotoImg.hidden = false;
+      shopDetailPhotoPlaceholder.hidden = true;
+    } else {
+      shopDetailPhotoImg.hidden = true;
+      shopDetailPhotoPlaceholder.hidden = false;
+    }
     shopDetailPhotoName.textContent = p.name;
     shopDetailName.textContent = p.name;
     shopDetailPrice.textContent = p.price;
