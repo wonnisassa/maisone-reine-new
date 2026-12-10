@@ -1115,6 +1115,58 @@
     .shop-grid.mosaic { gap: 16px; min-height: 300px; }
     .shop-grid.mosaic .shop-placeholder { gap: 8px; padding: 10px; }
   }
+
+  /* Tombol Wishlist dan Tas di header: tampil seperti teks sekarang, tapi bisa diklik
+     untuk menggulir ke Section 9. */
+  .header-icon-btn { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+
+  /* Section 9 Wishlist dan Keranjang: dua daftar bertumpuk di bawah Section 8.
+     Keadaan kosong memakai foto editorial dan kutipan merek, bukan teks kosong polos. */
+  .bag { position: relative; z-index: 8; background: var(--ivory); color: var(--black); padding: 72px 24px 88px; border-top: 1px solid #EFE9E0; box-sizing: border-box; }
+  .bag-inner { max-width: 1100px; margin: 0 auto; }
+  .bag-eyebrow { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--taupe); text-align: center; margin: 0 0 12px; }
+  .bag-title { font-size: 34px; font-weight: 400; text-align: center; margin: 0 0 48px; }
+  .bag-part { margin-bottom: 56px; }
+  .bag-part:last-child { margin-bottom: 0; }
+  .bag-part-title { font-size: 24px; font-weight: 400; margin: 0 0 8px; text-align: left; }
+  .bag-list { text-align: left; }
+  .bag-item { display: flex; align-items: center; gap: 20px; padding: 20px 0; border-top: 1px solid rgba(185,151,91,0.35); cursor: pointer; }
+  .bag-item:last-child { border-bottom: 1px solid rgba(185,151,91,0.35); }
+  .bag-item-photo { width: 96px; aspect-ratio: 3 / 4; flex-shrink: 0; overflow: hidden; background: #F4EFE8; border: 1px solid rgba(185,151,91,0.55); }
+  .bag-item-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+  .bag-item-photo .shop-placeholder { width: 100%; height: 100%; aspect-ratio: auto; border: none; padding: 8px; gap: 6px; }
+  .bag-item-photo .shop-placeholder-mark { width: 10px; height: 10px; }
+  .bag-item-photo .shop-placeholder-name { font-size: 12px; }
+  .bag-item-photo .shop-placeholder-soon { font-size: 8px; }
+  .bag-item:hover .bag-item-photo { border-color: var(--gold); }
+  .bag-item-info { flex: 1; min-width: 0; }
+  .bag-item-name { font-size: 18px; font-weight: 400; line-height: 1.3; margin: 0 0 6px; }
+  .bag-item-price { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--gold); margin: 0; }
+  .bag-item-collection { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); margin: 6px 0 0; }
+  .bag-item-actions { display: flex; gap: 10px; flex-shrink: 0; }
+  .bag-btn { font-family: Arial, Helvetica, sans-serif; font-size: 13px; padding: 11px 18px; cursor: pointer; border-radius: 999px; background: var(--black); border: 1px solid var(--black); color: #fff; white-space: nowrap; }
+  .bag-btn-ghost { background: transparent; color: var(--black); }
+  .bag-btn.added { background: var(--gold); border-color: var(--gold); color: var(--black); }
+  .bag-cart-total { display: flex; justify-content: space-between; align-items: center; padding: 20px 0 4px; font-size: 20px; }
+  .bag-cart-total[hidden] { display: none; }
+  .bag-cart-total strong { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: 400; color: var(--gold); }
+  .bag-empty { text-align: center; padding: 24px 0 8px; }
+  .bag-empty-photo { width: min(420px, 100%); aspect-ratio: 3 / 4; margin: 0 auto 24px; overflow: hidden; background: #EDE8E0; }
+  .bag-empty-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+  .bag-empty-quote { font-size: 24px; font-weight: 400; line-height: 1.4; margin: 0 0 10px; }
+  .bag-empty-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin: 0 0 20px; }
+  .bag-explore { font-family: Arial, Helvetica, sans-serif; font-size: 13px; padding: 12px 24px; cursor: pointer; border-radius: 999px; background: var(--black); border: 1px solid var(--black); color: #fff; }
+
+  @media (max-width: 768px) {
+    .bag { padding: 48px 16px 64px; }
+    .bag-title { font-size: 28px; margin-bottom: 32px; }
+    .bag-part-title { font-size: 20px; }
+    .bag-item { flex-wrap: wrap; gap: 12px; }
+    .bag-item-photo { width: 76px; }
+    .bag-item-actions { width: 100%; }
+    .bag-btn { flex: 1; }
+    .bag-empty-quote { font-size: 20px; }
+  }
 </style>
 </head>
 <body>
@@ -1126,7 +1178,7 @@
         <div class="logo-mark">MR</div>
         <div class="logo-text">MAISON REINE</div>
       </div>
-      <div class="header-icons"><span>Wishlist</span><span>Tas</span></div>
+      <div class="header-icons"><button class="header-icon-btn" id="headerWishBtn" type="button">Wishlist</button><button class="header-icon-btn" id="headerCartBtn" type="button">Tas</button></div>
     </header>
 
     <div class="carousel" id="carousel">
@@ -1300,6 +1352,36 @@
   <section class="shop" id="shop" aria-label="Katalog Belanja Maison Reine">
     <div class="shop-inner">
       <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </section>
+
+  <section class="bag" id="bag" aria-label="Wishlist dan Keranjang Maison Reine">
+    <div class="bag-inner">
+      <p class="bag-eyebrow">Maison Reine</p>
+      <h2 class="bag-title">Wishlist dan Keranjang</h2>
+
+      <div class="bag-part" id="bagWishlistPart">
+        <h3 class="bag-part-title">Wishlist (<span id="bagWishCount">0</span>)</h3>
+        <div class="bag-list" id="bagWishList"></div>
+        <div class="bag-empty" id="bagWishEmpty" hidden>
+          <div class="bag-empty-photo"><img src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Aurelia Pleated Gown"></div>
+          <p class="bag-empty-quote">Where ideas become endless possibilities</p>
+          <p class="bag-empty-note">Wishlist kamu masih kosong.</p>
+          <button class="bag-explore" type="button" data-bag-explore>Jelajahi Koleksi</button>
+        </div>
+      </div>
+
+      <div class="bag-part" id="bagCartPart">
+        <h3 class="bag-part-title">Keranjang (<span id="bagCartCount">0</span>)</h3>
+        <div class="bag-list" id="bagCartList"></div>
+        <div class="bag-cart-total" id="bagCartTotal" hidden>Total <strong id="bagCartTotalValue">Rp0</strong></div>
+        <div class="bag-empty" id="bagCartEmpty" hidden>
+          <div class="bag-empty-photo"><img src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Aurelia Pleated Gown"></div>
+          <p class="bag-empty-quote">Where ideas become endless possibilities</p>
+          <p class="bag-empty-note">Keranjang kamu masih kosong.</p>
+          <button class="bag-explore" type="button" data-bag-explore>Jelajahi Koleksi</button>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1514,6 +1596,7 @@
       if (i === -1) { list.push(name); btn.classList.add("active"); btn.innerHTML = "&#9829;"; noteEl.innerHTML = "<strong>" + name + "</strong> ditambahkan ke Wishlist."; }
       else { list.splice(i, 1); btn.classList.remove("active"); btn.innerHTML = "&#9825;"; noteEl.innerHTML = "<strong>" + name + "</strong> dihapus dari Wishlist."; }
       saveWishlist(list);
+      renderWishlistCart();
     });
   });
   document.querySelectorAll(".product-card:not(.look-card)").forEach(function(card) {
@@ -1996,6 +2079,7 @@
           giftNote.innerHTML = "<strong>" + p.name + "</strong> dikeluarkan dari Tas.";
         }
         try { localStorage.setItem("maison-reine-cart", JSON.stringify(cart)); } catch (err) {}
+        renderWishlistCart();
       });
       function openGiftProduct() {
         try { localStorage.setItem("maison-reine-product", p.name); } catch (e) {}
@@ -2101,6 +2185,7 @@
         mixmatchHeart.classList.add("active");
       }
       try { localStorage.setItem("maison-reine-wishlist", JSON.stringify(list)); } catch (e) {}
+      renderWishlistCart();
     });
   }
   document.querySelectorAll(".mixmatch-thumb").forEach(function(thumb) {
@@ -2189,6 +2274,7 @@
         saveWishlist(list);
         shopLoveSync(love, p.name);
         shopSyncWishBtns(p.name);
+        renderWishlistCart();
       });
       card.appendChild(love);
       function openCard() { openShopDetail(p.name); }
@@ -2312,6 +2398,7 @@
   }
   function closeShopDetail() {
     shopDetailBackdrop.hidden = true;
+    renderWishlistCart();
   }
   document.getElementById("shopDetailClose").addEventListener("click", closeShopDetail);
   shopDetailBackdrop.addEventListener("click", function(e) {
@@ -2333,6 +2420,7 @@
       shopDetailAdd.classList.add("added");
       shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> ditambahkan ke Tas.";
     }
+    renderWishlistCart();
   });
   shopDetailWish.addEventListener("click", function() {
     var list = getWishlist();
@@ -2351,6 +2439,7 @@
       shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> ditambahkan ke Wishlist.";
     }
     shopSyncWishBtns(shopCurrentName);
+    renderWishlistCart();
   });
   document.querySelectorAll(".shop-acc-head").forEach(function(head) {
     head.addEventListener("click", function() {
@@ -2366,6 +2455,140 @@
     if (e.key === "Escape" && shopDetailBackdrop && !shopDetailBackdrop.hidden) closeShopDetail();
   });
   renderShopGrid();
+
+  // Section 9 Wishlist dan Keranjang: dua daftar bertumpuk di bawah Section 8.
+  // Daftar selalu dirender ulang dari localStorage supaya tampilannya selalu
+  // sama dengan isi wishlist dan keranjang yang sebenarnya. Foto item memakai
+  // foto asli bila ada (produk ring, termasuk Voyage) dan placeholder bila
+  // tidak (produk utama lain), sama seperti overlay detail. Keadaan kosong
+  // memakai foto editorial dan kutipan merek, bukan teks kosong polos.
+  var bagSection = document.getElementById("bag");
+  var bagWishList = document.getElementById("bagWishList");
+  var bagCartList = document.getElementById("bagCartList");
+  var bagWishEmpty = document.getElementById("bagWishEmpty");
+  var bagCartEmpty = document.getElementById("bagCartEmpty");
+  var bagWishCount = document.getElementById("bagWishCount");
+  var bagCartCount = document.getElementById("bagCartCount");
+  var bagCartTotal = document.getElementById("bagCartTotal");
+  var bagCartTotalValue = document.getElementById("bagCartTotalValue");
+  function bagPriceValue(priceText) {
+    var digits = String(priceText || "").replace(/[^0-9]/g, "");
+    var n = parseInt(digits, 10);
+    return isNaN(n) ? 0 : n;
+  }
+  function bagFormatRp(n) {
+    return "Rp" + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  }
+  function bagItemPhotoHTML(p) {
+    if (p.photo) return "<div class=\"bag-item-photo\"><img src=\"" + p.photo + "\" alt=\"" + p.name + "\"></div>";
+    return "<div class=\"bag-item-photo\">" + shopPlaceholderHTML(p.name) + "</div>";
+  }
+  function bagMakeItem(p, withAddBtn) {
+    var item = document.createElement("article");
+    item.className = "bag-item";
+    item.tabIndex = 0;
+    item.setAttribute("aria-label", p.name + ", " + p.price);
+    var cart = shopGetCart();
+    var inCart = cart.indexOf(p.name) !== -1;
+    var html = bagItemPhotoHTML(p) +
+      "<div class=\"bag-item-info\"><h4 class=\"bag-item-name\">" + p.name + "</h4>" +
+      "<p class=\"bag-item-price\">" + p.price + "</p>" +
+      (p.collection ? "<p class=\"bag-item-collection\">" + p.collection + "</p>" : "") + "</div>" +
+      "<div class=\"bag-item-actions\">";
+    if (withAddBtn) {
+      html += "<button class=\"bag-btn bag-btn-add" + (inCart ? " added" : "") + "\" type=\"button\">" + (inCart ? "Sudah di Tas" : "Tambah ke Tas") + "</button>";
+    }
+    html += "<button class=\"bag-btn bag-btn-ghost bag-btn-remove\" type=\"button\">Hapus</button></div>";
+    item.innerHTML = html;
+    var addBtn = item.querySelector(".bag-btn-add");
+    if (addBtn) {
+      addBtn.addEventListener("click", function(e) {
+        e.stopPropagation();
+        var c = shopGetCart();
+        var i = c.indexOf(p.name);
+        if (i >= 0) c.splice(i, 1); else c.push(p.name);
+        shopSaveCart(c);
+        renderWishlistCart();
+      });
+    }
+    var removeBtn = item.querySelector(".bag-btn-remove");
+    removeBtn.addEventListener("click", function(e) {
+      e.stopPropagation();
+      if (withAddBtn) {
+        var list = getWishlist();
+        var i = list.indexOf(p.name);
+        if (i >= 0) list.splice(i, 1);
+        saveWishlist(list);
+        shopSyncWishBtns(p.name);
+      } else {
+        var c2 = shopGetCart();
+        var j = c2.indexOf(p.name);
+        if (j >= 0) c2.splice(j, 1);
+        shopSaveCart(c2);
+      }
+      renderWishlistCart();
+    });
+    function openItem() { openShopDetail(p.name); }
+    item.addEventListener("click", openItem);
+    item.addEventListener("keydown", function(e) { if (e.key === "Enter") openItem(); });
+    return item;
+  }
+  function renderWishlistCart() {
+    if (!bagSection) return;
+    var wish = getWishlist();
+    var cart = shopGetCart();
+    bagWishCount.textContent = String(wish.length);
+    bagCartCount.textContent = String(cart.length);
+    bagWishList.innerHTML = "";
+    wish.forEach(function(name) {
+      var p = shopFindProduct(name);
+      if (!p) return;
+      bagWishList.appendChild(bagMakeItem(p, true));
+    });
+    bagWishEmpty.hidden = wish.length > 0;
+    bagCartList.innerHTML = "";
+    var total = 0;
+    cart.forEach(function(name) {
+      var p = shopFindProduct(name);
+      if (!p) return;
+      total += bagPriceValue(p.price);
+      bagCartList.appendChild(bagMakeItem(p, false));
+    });
+    bagCartTotalValue.textContent = bagFormatRp(total);
+    bagCartTotal.hidden = cart.length === 0;
+    bagCartEmpty.hidden = cart.length > 0;
+  }
+  renderWishlistCart();
+  if (bagSection && "IntersectionObserver" in window) {
+    var bagObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) renderWishlistCart();
+      });
+    }, { threshold: 0.05 });
+    bagObserver.observe(bagSection);
+  }
+  document.querySelectorAll("[data-bag-explore]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var shopEl = document.getElementById("shop");
+      if (shopEl) shopEl.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+  var headerWishBtn = document.getElementById("headerWishBtn");
+  var headerCartBtn = document.getElementById("headerCartBtn");
+  if (headerWishBtn) {
+    headerWishBtn.addEventListener("click", function() {
+      renderWishlistCart();
+      var part = document.getElementById("bagWishlistPart");
+      if (part) part.scrollIntoView({ behavior: "smooth" });
+    });
+  }
+  if (headerCartBtn) {
+    headerCartBtn.addEventListener("click", function() {
+      renderWishlistCart();
+      var part = document.getElementById("bagCartPart");
+      if (part) part.scrollIntoView({ behavior: "smooth" });
+    });
+  }
 
   // Menu drawer header: Belanja menggulir ke Section 8, Home ke atas.
   // Artikel, Our Story, dan Client Care belum dibangun (Section 10 dan 11),
