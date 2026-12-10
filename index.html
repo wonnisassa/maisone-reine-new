@@ -984,37 +984,21 @@
     z-index: 7;
     background: var(--ivory);
     color: var(--black);
-    padding: 40px 24px 48px;
+    padding: 24px;
     border-top: 1px solid #EFE9E0;
     min-height: 100vh;
     display: flex;
     box-sizing: border-box;
   }
   .shop-inner { flex: 1; max-width: 1100px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; min-height: 0; }
-  .shop-eyebrow {
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
-    color: var(--taupe);
-  }
-  .shop h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 400; margin: 12px 0 10px; }
-  .shop-sub { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--taupe); line-height: 1.6; max-width: 520px; margin: 0 auto 20px; }
-  .shop-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
-  .shop-filter {
-    font-family: Arial, Helvetica, sans-serif; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
-    padding: 10px 20px; cursor: pointer; border-radius: 999px;
-    background: transparent; border: 1px solid var(--champagne); color: var(--black);
-  }
-  .shop-filter:hover { border-color: var(--gold); }
-  .shop-filter.active { background: var(--black); border-color: var(--black); color: var(--ivory); }
-  .shop-count { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-bottom: 20px; }
   .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; text-align: left; }
 
   /* Grid mosaik Section 8 seperti referensi Brunello Cucinelli: kiri besar Aurelia,
      tengah 2x2 (Sculpted, Lumiere, Celeste, Opal), kanan besar Voyage. Kartu besar
-     tingginya dua baris kartu kecil. Mosaik hanya dipakai saat 6 produk tampil
-     (filter Semua); hasil filter memakai grid rata. Grid mosaik mengisi sisa layar
-     (flex 1, dua baris 1fr) supaya seluruh grid muat dalam satu layar 100vh tanpa
-     menggulir; placeholder mengikuti tinggi baris, bukan aspect-ratio. */
+     tingginya dua baris kartu kecil. Grid mosaik mengisi seluruh section (flex 1,
+     dua baris 1fr) supaya seluruh grid muat dalam satu layar 100vh tanpa menggulir;
+     placeholder mengikuti tinggi baris, bukan aspect-ratio. Tanpa judul, filter,
+     atau caption, hanya grid dan tombol love di pojok tiap kartu. */
   .shop-grid.mosaic {
     grid-template-columns: 1.35fr 1fr 1fr 1.35fr;
     grid-template-areas: "a b c f" "a d e f";
@@ -1033,8 +1017,18 @@
   .shop-grid.mosaic .mosaic-f { grid-area: f; }
   .shop-grid.mosaic .mosaic-a .shop-placeholder-name,
   .shop-grid.mosaic .mosaic-f .shop-placeholder-name { font-size: 17px; }
-  .shop-card { background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
+  .shop-card { position: relative; background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
   .shop-card:hover .shop-placeholder { border-color: var(--gold); }
+  /* Tombol love di pojok kanan bawah tiap kartu, seperti referensi: lingkaran kecil
+     abu-abu dengan hati putih. Aktif: hati emas terisi, seperti hati wishlist lain. */
+  .shop-love {
+    position: absolute; right: 12px; bottom: 12px; z-index: 2;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: none; background: rgba(17,17,17,0.35); color: #fff;
+    font-size: 18px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .shop-love.active { color: var(--gold); }
   .shop-placeholder {
     aspect-ratio: 3 / 4;
     background: #F4EFE8;
@@ -1045,12 +1039,6 @@
   .shop-placeholder-mark { width: 14px; height: 14px; background: var(--champagne); transform: rotate(45deg); display: block; flex-shrink: 0; }
   .shop-placeholder-name { font-size: 15px; line-height: 1.35; color: var(--black); }
   .shop-placeholder-soon { font-family: Arial, Helvetica, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); }
-  .shop-card-body { padding: 16px 0 0; }
-  .shop-card-name { font-size: 16px; font-weight: 400; line-height: 1.25; }
-  .shop-card-price { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--gold); margin-top: 6px; }
-  .shop-card-collection { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); margin-top: 6px; }
-  .shop-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-top: 16px; min-height: 18px; }
-
   /* Overlay detail produk Section 8: satu placeholder besar dan kartu mengambang.
      Tanpa foto produk, tanpa bahan, tanpa warna. Accordion MATERIALS jujur
      menyatakan bahan belum tersedia. HOW TO STYLE hanya memakai kategori dan gaya. */
@@ -1130,7 +1118,7 @@
      menang atas aturan dasar di atasnya (blok media query lama di awal file kalah
      karena aturan dasar section ditulis sesudahnya dengan spesifisitas yang sama). */
   @media (max-width: 768px) {
-    .shop { padding: 60px 16px 70px; }
+    .shop { padding: 24px 16px 32px; }
     .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
     /* Mobile mosaik: semua kartu menumpuk satu kolom sesuai urutan, tanpa overflow.
        grid-area tiap kartu harus direset ke auto, karena grid-template-areas: none
@@ -1149,21 +1137,10 @@
     .shop-suggest-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
-  /* Layar pendek: rapatkan Section 8 supaya grid mosaik tetap muat satu layar.
-     Subjudul dan catatan disembunyikan sementara (isinya sudah tercermin di teks
-     penghitung dan tulisan Foto segera hadir pada placeholder). */
+  /* Layar pendek: rapatkan Section 8 supaya grid mosaik tetap muat satu layar. */
   @media (max-height: 700px) {
-    .shop { padding: 24px 24px 28px; }
-    .shop h2 { font-size: 24px; margin: 8px 0 6px; }
-    .shop-sub { display: none; }
-    .shop-filters { margin-bottom: 8px; }
-    .shop-count { margin-bottom: 14px; }
-    .shop-note { display: none; }
+    .shop { padding: 16px 24px; }
     .shop-grid.mosaic { gap: 16px; min-height: 300px; }
-    .shop-card-body { padding-top: 10px; }
-    .shop-card-name { font-size: 14px; }
-    .shop-card-price { font-size: 13px; margin-top: 4px; }
-    .shop-card-collection { margin-top: 4px; }
     .shop-grid.mosaic .shop-placeholder { gap: 8px; padding: 10px; }
   }
 </style>
@@ -1350,18 +1327,7 @@
 
   <section class="shop" id="shop" aria-label="Katalog Belanja Maison Reine">
     <div class="shop-inner">
-      <p class="shop-eyebrow">Belanja</p>
-      <h2>Katalog Belanja</h2>
-      <p class="shop-sub">Enam produk dari tiga koleksi. Foto produk segera hadir.</p>
-      <div class="shop-filters" role="group" aria-label="Filter koleksi">
-        <button class="shop-filter active" type="button" data-collection="Semua">Semua</button>
-        <button class="shop-filter" type="button" data-collection="Atelier">Atelier</button>
-        <button class="shop-filter" type="button" data-collection="Muse">Muse</button>
-        <button class="shop-filter" type="button" data-collection="Voyage">Voyage</button>
-      </div>
-      <p class="shop-count" id="shopCount">Menampilkan 6 produk</p>
       <div class="shop-grid" id="shopGrid"></div>
-      <p class="shop-note" id="shopNote"></p>
     </div>
   </section>
 
@@ -2272,9 +2238,6 @@
   // Filter bahan dan warna, detail 3 foto, dan data MATERIALS ditunda karena datanya tidak ada.
   var shopSection = document.getElementById("shop");
   var shopGrid = document.getElementById("shopGrid");
-  var shopCount = document.getElementById("shopCount");
-  var shopNote = document.getElementById("shopNote");
-  var shopFilter = "Semua";
   function shopFindProduct(name) {
     for (var i = 0; i < giftProducts.length; i++) {
       if (giftProducts[i].name === name) return giftProducts[i];
@@ -2288,39 +2251,45 @@
     return "<div class=\"shop-placeholder\"><span class=\"shop-placeholder-mark\" aria-hidden=\"true\"></span><span class=\"shop-placeholder-name\">" + name + "</span><span class=\"shop-placeholder-soon\">Foto segera hadir</span></div>";
   }
   var mosaicAreas = ["mosaic-a", "mosaic-b", "mosaic-c", "mosaic-d", "mosaic-e", "mosaic-f"];
+  function shopLoveSync(btn, name) {
+    var on = getWishlist().indexOf(name) !== -1;
+    if (on) { btn.classList.add("active"); btn.innerHTML = "&#9829;"; }
+    else { btn.classList.remove("active"); btn.innerHTML = "&#9825;"; }
+  }
   function renderShopGrid() {
     shopGrid.innerHTML = "";
-    var list = giftProducts.filter(function(p) { return shopFilter === "Semua" || p.collection === shopFilter; });
-    /* Mosaik 1+4+1 hanya untuk 6 produk lengkap (filter Semua, urutan giftProducts:
-       Aurelia kiri besar, Sculpted, Lumiere, Celeste, Opal tengah 2x2, Voyage kanan
-       besar). Hasil filter (1 sampai 3 produk) memakai grid rata supaya tidak ada
-       kartu kosong atau ruang kosong aneh. */
-    var isMosaic = shopFilter === "Semua" && list.length === 6;
-    shopGrid.classList.toggle("mosaic", isMosaic);
-    list.forEach(function(p, i) {
+    /* Tanpa filter dan tanpa caption, seperti referensi: hanya grid mosaik 6 produk
+       (urutan giftProducts: Aurelia kiri besar, Sculpted, Lumiere, Celeste, Opal
+       tengah 2x2, Voyage kanan besar) dengan tombol love di pojok tiap kartu. */
+    shopGrid.classList.add("mosaic");
+    giftProducts.forEach(function(p, i) {
       var card = document.createElement("article");
-      card.className = "shop-card" + (isMosaic ? " " + mosaicAreas[i] : "");
+      card.className = "shop-card " + mosaicAreas[i];
       card.tabIndex = 0;
       card.setAttribute("aria-label", p.name + ", " + p.price);
-      card.innerHTML = shopPlaceholderHTML(p.name) +
-        "<div class=\"shop-card-body\"><h3 class=\"shop-card-name\">" + p.name + "</h3>" +
-        "<p class=\"shop-card-price\">" + p.price + "</p>" +
-        "<p class=\"shop-card-collection\">" + p.collection + "</p></div>";
+      card.innerHTML = shopPlaceholderHTML(p.name);
+      var love = document.createElement("button");
+      love.className = "shop-love";
+      love.type = "button";
+      love.setAttribute("data-product", p.name);
+      love.setAttribute("aria-label", "Simpan " + p.name + " ke Wishlist");
+      shopLoveSync(love, p.name);
+      love.addEventListener("click", function(e) {
+        e.stopPropagation();
+        var list = getWishlist();
+        var idx = list.indexOf(p.name);
+        if (idx === -1) { list.push(p.name); } else { list.splice(idx, 1); }
+        saveWishlist(list);
+        shopLoveSync(love, p.name);
+        shopSyncWishBtns(p.name);
+      });
+      card.appendChild(love);
       function openCard() { openShopDetail(p.name); }
       card.addEventListener("click", openCard);
       card.addEventListener("keydown", function(e) { if (e.key === "Enter") openCard(); });
       shopGrid.appendChild(card);
     });
-    shopCount.textContent = "Menampilkan " + list.length + " produk";
   }
-  document.querySelectorAll(".shop-filter").forEach(function(btn) {
-    btn.addEventListener("click", function() {
-      document.querySelectorAll(".shop-filter").forEach(function(b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-      shopFilter = btn.getAttribute("data-collection");
-      renderShopGrid();
-    });
-  });
   var shopDetailBackdrop = document.getElementById("shopDetailBackdrop");
   var shopDetailPhotoName = document.getElementById("shopDetailPhotoName");
   var shopDetailName = document.getElementById("shopDetailName");
@@ -2347,6 +2316,12 @@
     var list = getWishlist();
     var on = list.indexOf(name) !== -1;
     document.querySelectorAll(".wishlist-btn").forEach(function(btn) {
+      if (btn.getAttribute("data-product") === name) {
+        if (on) { btn.classList.add("active"); btn.innerHTML = "&#9829;"; }
+        else { btn.classList.remove("active"); btn.innerHTML = "&#9825;"; }
+      }
+    });
+    document.querySelectorAll(".shop-love").forEach(function(btn) {
       if (btn.getAttribute("data-product") === name) {
         if (on) { btn.classList.add("active"); btn.innerHTML = "&#9829;"; }
         else { btn.classList.remove("active"); btn.innerHTML = "&#9825;"; }
