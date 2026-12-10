@@ -940,13 +940,183 @@
   .mixmatch-heart { width: 76px; height: 76px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.4); background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .mixmatch-heart svg { width: 24px; height: 24px; display: block; }
   .mixmatch-heart.active svg path { fill: var(--gold); stroke: var(--gold); }
+
+  /* MENU DRAWER - dibuka dari tombol Menu di header: Home, Belanja, Artikel, Our Story, Client Care.
+     Belanja menggulir ke Section 8. Artikel, Our Story, dan Client Care belum dibangun
+     (Section 10 dan 11), jadi kliknya menampilkan catatan jujur di dalam drawer. */
+  .menu { cursor: pointer; }
+  .menu-backdrop {
+    position: fixed; inset: 0; z-index: 70;
+    background: rgba(17,17,17,0.5);
+  }
+  .menu-backdrop[hidden] { display: none; }
+  .menu-drawer {
+    position: fixed; top: 0; left: 0; bottom: 0; z-index: 71;
+    width: min(340px, 85vw);
+    background: var(--ivory); color: var(--black);
+    padding: 28px 28px 24px;
+    transform: translateX(-102%);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-y: auto;
+  }
+  .menu-drawer.open { transform: translateX(0); }
+  .menu-drawer-close {
+    position: absolute; top: 12px; right: 16px;
+    background: none; border: none; font-size: 26px; line-height: 1;
+    color: var(--taupe); cursor: pointer;
+  }
+  .menu-drawer-close:hover { color: var(--black); }
+  .menu-drawer-title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--taupe); margin: 8px 0 20px; }
+  .menu-drawer-item {
+    display: block; width: 100%; text-align: left;
+    background: none; border: none; border-bottom: 1px solid rgba(185,151,91,0.35);
+    font-family: Georgia, 'Times New Roman', serif; font-size: 24px; color: var(--black);
+    padding: 14px 0; cursor: pointer;
+  }
+  .menu-drawer-item:hover { color: var(--gold); }
+  .menu-drawer-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); line-height: 1.6; margin-top: 18px; min-height: 18px; }
+
+  /* SECTION 8: KATALOG BELANJA DAN DETAIL PRODUK - pilihan A: 6 produk baru saja.
+     Tanpa foto produk: grid dan detail memakai placeholder ivory berbingkai emas.
+     Filter hanya koleksi (data yang memang ada). Filter bahan dan warna ditunda. */
+  .shop {
+    position: relative;
+    z-index: 7;
+    background: var(--ivory);
+    color: var(--black);
+    padding: 80px 24px 90px;
+    border-top: 1px solid #EFE9E0;
+  }
+  .shop-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+  .shop-eyebrow {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--taupe);
+  }
+  .shop h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 400; margin: 12px 0 10px; }
+  .shop-sub { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--taupe); line-height: 1.6; max-width: 520px; margin: 0 auto 28px; }
+  .shop-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  .shop-filter {
+    font-family: Arial, Helvetica, sans-serif; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
+    padding: 10px 20px; cursor: pointer; border-radius: 999px;
+    background: transparent; border: 1px solid var(--champagne); color: var(--black);
+  }
+  .shop-filter:hover { border-color: var(--gold); }
+  .shop-filter.active { background: var(--black); border-color: var(--black); color: var(--ivory); }
+  .shop-count { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-bottom: 28px; }
+  .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; text-align: left; }
+  .shop-card { background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
+  .shop-card:hover .shop-placeholder { border-color: var(--gold); }
+  .shop-placeholder {
+    aspect-ratio: 3 / 4;
+    background: #F4EFE8;
+    border: 1px solid rgba(185,151,91,0.55);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    padding: 16px; text-align: center;
+  }
+  .shop-placeholder-mark { width: 14px; height: 14px; background: var(--champagne); transform: rotate(45deg); display: block; flex-shrink: 0; }
+  .shop-placeholder-name { font-size: 15px; line-height: 1.35; color: var(--black); }
+  .shop-placeholder-soon { font-family: Arial, Helvetica, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); }
+  .shop-card-body { padding: 16px 0 0; }
+  .shop-card-name { font-size: 16px; font-weight: 400; line-height: 1.25; }
+  .shop-card-price { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--gold); margin-top: 6px; }
+  .shop-card-collection { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); margin-top: 6px; }
+  .shop-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-top: 28px; min-height: 18px; }
+
+  /* Overlay detail produk Section 8: satu placeholder besar dan kartu mengambang.
+     Tanpa foto produk, tanpa bahan, tanpa warna. Accordion MATERIALS jujur
+     menyatakan bahan belum tersedia. HOW TO STYLE hanya memakai kategori dan gaya. */
+  .shop-detail-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(17,17,17,0.6);
+    overflow-y: auto; padding: 32px 16px;
+  }
+  .shop-detail-backdrop[hidden] { display: none; }
+  .shop-detail {
+    position: relative;
+    width: min(640px, 100%);
+    margin: 0 auto;
+    background: var(--ivory); color: var(--black);
+    padding: 28px 28px 24px;
+    box-shadow: 0 24px 60px rgba(17,17,17,0.35);
+  }
+  .shop-detail-close {
+    position: absolute; top: 10px; right: 14px; z-index: 2;
+    background: none; border: none; font-size: 26px; line-height: 1;
+    color: var(--taupe); cursor: pointer;
+  }
+  .shop-detail-close:hover { color: var(--black); }
+  .shop-detail-photo {
+    width: min(420px, 100%); margin: 0 auto;
+    aspect-ratio: 3 / 4;
+    background: #F4EFE8;
+    border: 1px solid rgba(185,151,91,0.55);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    padding: 20px; text-align: center;
+  }
+  .shop-detail-photo .shop-placeholder-mark { width: 16px; height: 16px; }
+  .shop-detail-photo-name { font-size: 19px; line-height: 1.35; }
+  .shop-detail-card {
+    position: relative; z-index: 2;
+    background: var(--ivory);
+    border: 1px solid rgba(185,151,91,0.55);
+    box-shadow: 0 12px 32px rgba(17,17,17,0.15);
+    margin: -56px 8px 0; padding: 24px 24px 20px;
+    text-align: center;
+  }
+  .shop-detail-card h3 { font-size: 22px; font-weight: 400; line-height: 1.25; }
+  .shop-detail-price { font-family: Arial, Helvetica, sans-serif; font-size: 15px; color: var(--gold); margin-top: 8px; }
+  .shop-detail-collection { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); margin-top: 8px; }
+  .shop-detail-desc { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); line-height: 1.6; margin-top: 12px; }
+  .shop-detail-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+  .shop-detail-add, .shop-detail-wish {
+    font-family: Arial, Helvetica, sans-serif; font-size: 13px;
+    padding: 12px 20px; cursor: pointer; border-radius: 999px;
+  }
+  .shop-detail-add { background: var(--black); border: 1px solid var(--black); color: #fff; }
+  .shop-detail-wish { background: transparent; border: 1px solid var(--black); color: var(--black); }
+  .shop-detail-add.added { background: var(--gold); border-color: var(--gold); color: var(--black); }
+  .shop-detail-wish.added { background: var(--gold); border-color: var(--gold); color: var(--black); }
+  .shop-detail-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-top: 14px; min-height: 18px; }
+  .shop-accordion { margin-top: 8px; text-align: left; }
+  .shop-acc-item { border-top: 1px solid rgba(185,151,91,0.35); }
+  .shop-acc-item:last-child { border-bottom: 1px solid rgba(185,151,91,0.35); }
+  .shop-acc-head {
+    display: flex; justify-content: space-between; align-items: center; width: 100%;
+    background: none; border: none; cursor: pointer;
+    font-family: Georgia, 'Times New Roman', serif; font-size: 16px; color: var(--black);
+    padding: 14px 0; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .shop-acc-head span { font-family: Arial, Helvetica, sans-serif; font-size: 18px; color: var(--gold); }
+  .shop-acc-body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--taupe); line-height: 1.6; padding: 0 0 16px; }
+  .shop-acc-body[hidden] { display: none; }
+  .shop-suggest-title { font-size: 18px; font-weight: 400; margin: 24px 0 16px; text-align: left; }
+  .shop-suggest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
+  .shop-suggest-card { background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
+  .shop-suggest-card:hover .shop-placeholder { border-color: var(--gold); }
+  .shop-suggest-card .shop-placeholder-name { font-size: 13px; }
+  .shop-suggest-name { font-size: 14px; font-weight: 400; line-height: 1.25; margin-top: 10px; }
+  .shop-suggest-price { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--gold); margin-top: 4px; }
+
+  /* Mobile Section 8: blok media query terpisah di akhir stylesheet, supaya aturan ini
+     menang atas aturan dasar di atasnya (blok media query lama di awal file kalah
+     karena aturan dasar section ditulis sesudahnya dengan spesifisitas yang sama). */
+  @media (max-width: 768px) {
+    .shop { padding: 60px 16px 70px; }
+    .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+    .shop-detail { padding: 20px 16px; }
+    .shop-detail-card { margin: -40px 0 0; padding: 20px 16px 16px; }
+    .shop-detail-actions { flex-direction: column; }
+    .shop-detail-add, .shop-detail-wish { width: 100%; }
+    .shop-suggest-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
   <div class="hero-dwell">
   <section class="hero" aria-label="Hero Maison Reine">
     <header class="header">
-      <div class="menu"><span class="burger"><span></span><span></span><span></span></span><span>Menu</span></div>
+      <div class="menu" tabindex="0" role="button" aria-label="Buka menu"><span class="burger"><span></span><span></span><span></span></span><span>Menu</span></div>
       <div class="logo">
         <div class="logo-mark">MR</div>
         <div class="logo-text">MAISON REINE</div>
@@ -1121,6 +1291,69 @@
       </div>
     </div>
   </section>
+
+  <section class="shop" id="shop" aria-label="Katalog Belanja Maison Reine">
+    <div class="shop-inner">
+      <p class="shop-eyebrow">Belanja</p>
+      <h2>Katalog Belanja</h2>
+      <p class="shop-sub">Enam produk dari tiga koleksi. Foto produk segera hadir.</p>
+      <div class="shop-filters" role="group" aria-label="Filter koleksi">
+        <button class="shop-filter active" type="button" data-collection="Semua">Semua</button>
+        <button class="shop-filter" type="button" data-collection="Atelier">Atelier</button>
+        <button class="shop-filter" type="button" data-collection="Muse">Muse</button>
+        <button class="shop-filter" type="button" data-collection="Voyage">Voyage</button>
+      </div>
+      <p class="shop-count" id="shopCount">Menampilkan 6 produk</p>
+      <div class="shop-grid" id="shopGrid"></div>
+      <p class="shop-note" id="shopNote"></p>
+    </div>
+  </section>
+
+  <div class="shop-detail-backdrop" id="shopDetailBackdrop" hidden>
+    <div class="shop-detail" role="dialog" aria-modal="true" aria-labelledby="shopDetailName">
+      <button class="shop-detail-close" id="shopDetailClose" type="button" aria-label="Tutup">&times;</button>
+      <div class="shop-detail-photo">
+        <span class="shop-placeholder-mark" aria-hidden="true"></span>
+        <span class="shop-detail-photo-name" id="shopDetailPhotoName"></span>
+        <span class="shop-placeholder-soon">Foto segera hadir</span>
+      </div>
+      <div class="shop-detail-card">
+        <h3 id="shopDetailName"></h3>
+        <p class="shop-detail-price" id="shopDetailPrice"></p>
+        <p class="shop-detail-collection" id="shopDetailCollection"></p>
+        <p class="shop-detail-desc" id="shopDetailDesc" hidden></p>
+        <div class="shop-detail-actions">
+          <button class="shop-detail-add" id="shopDetailAdd" type="button">Tambah ke Tas</button>
+          <button class="shop-detail-wish" id="shopDetailWish" type="button">Simpan ke Wishlist</button>
+        </div>
+        <p class="shop-detail-note" id="shopDetailNote"></p>
+        <div class="shop-accordion">
+          <div class="shop-acc-item">
+            <button class="shop-acc-head" type="button" aria-expanded="false">Materials <span>+</span></button>
+            <div class="shop-acc-body" hidden>Informasi bahan belum tersedia untuk produk ini.</div>
+          </div>
+          <div class="shop-acc-item">
+            <button class="shop-acc-head" type="button" aria-expanded="false">How to Style <span>+</span></button>
+            <div class="shop-acc-body" id="shopStyleBody" hidden></div>
+          </div>
+        </div>
+        <h4 class="shop-suggest-title">Other Suggestions</h4>
+        <div class="shop-suggest-grid" id="shopSuggestGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+  <nav class="menu-drawer" id="menuDrawer" aria-label="Menu Maison Reine">
+    <button class="menu-drawer-close" id="menuDrawerClose" type="button" aria-label="Tutup menu">&times;</button>
+    <p class="menu-drawer-title">Maison Reine</p>
+    <button class="menu-drawer-item" type="button" data-menu="home">Home</button>
+    <button class="menu-drawer-item" type="button" data-menu="belanja">Belanja</button>
+    <button class="menu-drawer-item" type="button" data-menu="artikel">Artikel</button>
+    <button class="menu-drawer-item" type="button" data-menu="our-story">Our Story</button>
+    <button class="menu-drawer-item" type="button" data-menu="client-care">Client Care</button>
+    <p class="menu-drawer-note" id="menuDrawerNote"></p>
+  </nav>
 
   <div class="ring-panel-backdrop" id="ringPanelBackdrop" hidden>
     <div class="ring-panel" role="dialog" aria-modal="true" aria-labelledby="ringPanelName">
@@ -1306,14 +1539,16 @@
       var name = card.getAttribute("data-product");
       var price = card.getAttribute("data-price");
       try { localStorage.setItem("maison-reine-product", name); } catch (e) {}
-      newArrivalsNote.innerHTML = "<strong>" + name + "</strong>, " + price + ". Detail produk akan dibuka di Section 8.";
+      newArrivalsNote.innerHTML = "<strong>" + name + "</strong>, " + price + ".";
+      openShopDetail(name);
     }
     card.addEventListener("click", openProduct);
     card.addEventListener("keydown", function(e) { if (e.key === "Enter") openProduct(); });
   });
   document.getElementById("newArrivalsMore").addEventListener("click", function(e) {
     e.stopPropagation();
-    newArrivalsNote.innerHTML = "Katalog lengkap dengan semua produk akan dibuka di Section 8.";
+    var shopEl = document.getElementById("shop");
+    if (shopEl) shopEl.scrollIntoView({ behavior: "smooth" });
   });
 
   // Section 6 Discover the Look: klik look menampilkan Shop the Look
@@ -1323,13 +1558,16 @@
       var name = card.getAttribute("data-look");
       var items = card.getAttribute("data-items");
       try { localStorage.setItem("maison-reine-look", name); } catch (e) {}
+      try { localStorage.setItem("maison-reine-product", name); } catch (e) {}
       discoverNote.innerHTML = "Look <strong>" + name + "</strong>. Shop the Look: " + items + ".";
+      openShopDetail(name);
     }
     card.addEventListener("click", openLook);
     card.addEventListener("keydown", function(e) { if (e.key === "Enter") openLook(); });
   });
   document.getElementById("discoverMore").addEventListener("click", function() {
-    discoverNote.innerHTML = "Artikel Mix and Match lengkap akan ditambahkan di sini.";
+    var shopEl = document.getElementById("shop");
+    if (shopEl) shopEl.scrollIntoView({ behavior: "smooth" });
   });
 
   // Section Ring: cincin look 2D seperti Stillroom, sesudah Discover, sebelum Creations.
@@ -1636,8 +1874,9 @@
   ringPanelDetail.addEventListener("click", function() {
     var look = ringLooks[ringOpenIdx];
     try { localStorage.setItem("maison-reine-product", look.name); } catch (e) {}
-    ringPanelNote.innerHTML = "<strong>" + look.name + "</strong> dipilih. Detail produk akan dibuka di Section 8.";
-    ringNote.innerHTML = "<strong>" + look.name + "</strong> dipilih. Detail produk akan dibuka di Section 8.";
+    ringNote.innerHTML = "<strong>" + look.name + "</strong> dipilih.";
+    closeRingPanel();
+    openShopDetail(look.name);
   });
   ringPanelAdd.addEventListener("click", function() {
     var look = ringLooks[ringOpenIdx];
@@ -1669,13 +1908,15 @@
       var name = thumb.getAttribute("data-product");
       creationsBg.alt = "Creations for the Holidays, " + name;
       try { localStorage.setItem("maison-reine-product", name); } catch (e) {}
-      creationsNote.innerHTML = "<strong>" + name + "</strong> dipilih. Detail produk akan dibuka di Section 8.";
+      creationsNote.innerHTML = "<strong>" + name + "</strong> dipilih.";
+      openShopDetail(name);
     }
     thumb.addEventListener("click", selectCreation);
     thumb.addEventListener("keydown", function(e) { if (e.key === "Enter") selectCreation(); });
   });
   document.getElementById("creationsDiscover").addEventListener("click", function() {
-    creationsNote.innerHTML = "Katalog lengkap dengan semua produk akan dibuka di Section 8.";
+    var shopEl = document.getElementById("shop");
+    if (shopEl) shopEl.scrollIntoView({ behavior: "smooth" });
   });
 
   // Section 7 Gift Finder tanpa AI: 4 langkah seperti screenshot referensi, filter statis dengan skor
@@ -1843,7 +2084,8 @@
       });
       function openGiftProduct() {
         try { localStorage.setItem("maison-reine-product", p.name); } catch (e) {}
-        giftNote.innerHTML = "<strong>" + p.name + "</strong>, " + p.price + ". Detail produk akan dibuka di Section 8.";
+        giftNote.innerHTML = "<strong>" + p.name + "</strong>, " + p.price + ".";
+        openShopDetail(p.name);
       }
       var actions = document.createElement("div");
       actions.className = "gift-result-actions";
@@ -1950,7 +2192,9 @@
     thumb.addEventListener("click", function() {
       document.querySelectorAll(".mixmatch-thumb").forEach(function(t) { t.classList.remove("selected"); });
       thumb.classList.add("selected");
-      try { localStorage.setItem("maison-reine-product", thumb.getAttribute("data-product")); } catch (e) {}
+      var mmName = thumb.getAttribute("data-product");
+      try { localStorage.setItem("maison-reine-product", mmName); } catch (e) {}
+      openShopDetail(mmName);
     });
   });
   if (mixmatchSection && "IntersectionObserver" in window) {
@@ -1967,6 +2211,250 @@
     mixmatchSection.classList.add("visible");
   }
 
+  // Section 8 Katalog Belanja dan Detail Produk: pilihan A, 6 produk baru saja.
+  // Tanpa foto produk: grid dan detail memakai placeholder. Filter hanya koleksi.
+  // Filter bahan dan warna, detail 3 foto, dan data MATERIALS ditunda karena datanya tidak ada.
+  var shopSection = document.getElementById("shop");
+  var shopGrid = document.getElementById("shopGrid");
+  var shopCount = document.getElementById("shopCount");
+  var shopNote = document.getElementById("shopNote");
+  var shopFilter = "Semua";
+  function shopFindProduct(name) {
+    for (var i = 0; i < giftProducts.length; i++) {
+      if (giftProducts[i].name === name) return giftProducts[i];
+    }
+    for (var j = 0; j < ringLooks.length; j++) {
+      if (ringLooks[j].name === name) return { name: ringLooks[j].name, price: ringLooks[j].price, desc: ringLooks[j].desc };
+    }
+    return null;
+  }
+  function shopPlaceholderHTML(name) {
+    return "<div class=\"shop-placeholder\"><span class=\"shop-placeholder-mark\" aria-hidden=\"true\"></span><span class=\"shop-placeholder-name\">" + name + "</span><span class=\"shop-placeholder-soon\">Foto segera hadir</span></div>";
+  }
+  function renderShopGrid() {
+    shopGrid.innerHTML = "";
+    var list = giftProducts.filter(function(p) { return shopFilter === "Semua" || p.collection === shopFilter; });
+    list.forEach(function(p) {
+      var card = document.createElement("article");
+      card.className = "shop-card";
+      card.tabIndex = 0;
+      card.setAttribute("aria-label", p.name + ", " + p.price);
+      card.innerHTML = shopPlaceholderHTML(p.name) +
+        "<div class=\"shop-card-body\"><h3 class=\"shop-card-name\">" + p.name + "</h3>" +
+        "<p class=\"shop-card-price\">" + p.price + "</p>" +
+        "<p class=\"shop-card-collection\">" + p.collection + "</p></div>";
+      function openCard() { openShopDetail(p.name); }
+      card.addEventListener("click", openCard);
+      card.addEventListener("keydown", function(e) { if (e.key === "Enter") openCard(); });
+      shopGrid.appendChild(card);
+    });
+    shopCount.textContent = "Menampilkan " + list.length + " produk";
+  }
+  document.querySelectorAll(".shop-filter").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".shop-filter").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      shopFilter = btn.getAttribute("data-collection");
+      renderShopGrid();
+    });
+  });
+  var shopDetailBackdrop = document.getElementById("shopDetailBackdrop");
+  var shopDetailPhotoName = document.getElementById("shopDetailPhotoName");
+  var shopDetailName = document.getElementById("shopDetailName");
+  var shopDetailPrice = document.getElementById("shopDetailPrice");
+  var shopDetailCollection = document.getElementById("shopDetailCollection");
+  var shopDetailDesc = document.getElementById("shopDetailDesc");
+  var shopDetailAdd = document.getElementById("shopDetailAdd");
+  var shopDetailWish = document.getElementById("shopDetailWish");
+  var shopDetailNote = document.getElementById("shopDetailNote");
+  var shopStyleBody = document.getElementById("shopStyleBody");
+  var shopSuggestGrid = document.getElementById("shopSuggestGrid");
+  var shopCurrentName = "";
+  function shopGetCart() {
+    try {
+      var raw = localStorage.getItem("maison-reine-cart");
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function shopSaveCart(arr) {
+    try { localStorage.setItem("maison-reine-cart", JSON.stringify(arr)); } catch (e) {}
+  }
+  function shopSyncWishBtns(name) {
+    var list = getWishlist();
+    var on = list.indexOf(name) !== -1;
+    document.querySelectorAll(".wishlist-btn").forEach(function(btn) {
+      if (btn.getAttribute("data-product") === name) {
+        if (on) { btn.classList.add("active"); btn.innerHTML = "&#9829;"; }
+        else { btn.classList.remove("active"); btn.innerHTML = "&#9825;"; }
+      }
+    });
+  }
+  function shopRenderSuggest(p) {
+    shopSuggestGrid.innerHTML = "";
+    var same = giftProducts.filter(function(x) { return p.collection && x.collection === p.collection && x.name !== p.name; });
+    var others = giftProducts.filter(function(x) { return x.collection !== p.collection; });
+    var list = same.concat(others).slice(0, 3);
+    list.forEach(function(s) {
+      var card = document.createElement("article");
+      card.className = "shop-suggest-card";
+      card.tabIndex = 0;
+      card.setAttribute("aria-label", s.name + ", " + s.price);
+      card.innerHTML = shopPlaceholderHTML(s.name) +
+        "<h4 class=\"shop-suggest-name\">" + s.name + "</h4>" +
+        "<p class=\"shop-suggest-price\">" + s.price + "</p>";
+      function openSug() { openShopDetail(s.name); }
+      card.addEventListener("click", openSug);
+      card.addEventListener("keydown", function(e) { if (e.key === "Enter") openSug(); });
+      shopSuggestGrid.appendChild(card);
+    });
+  }
+  function openShopDetail(name) {
+    var p = shopFindProduct(name);
+    if (!p) return;
+    shopCurrentName = p.name;
+    try { localStorage.setItem("maison-reine-product", p.name); } catch (e) {}
+    shopDetailPhotoName.textContent = p.name;
+    shopDetailName.textContent = p.name;
+    shopDetailPrice.textContent = p.price;
+    if (p.collection) {
+      shopDetailCollection.textContent = p.collection;
+      shopDetailCollection.style.display = "";
+    } else {
+      shopDetailCollection.textContent = "";
+      shopDetailCollection.style.display = "none";
+    }
+    if (p.desc) {
+      shopDetailDesc.textContent = p.desc;
+      shopDetailDesc.hidden = false;
+    } else {
+      shopDetailDesc.textContent = "";
+      shopDetailDesc.hidden = true;
+    }
+    var cart = shopGetCart();
+    var inCart = cart.indexOf(p.name) !== -1;
+    shopDetailAdd.textContent = inCart ? "Sudah di Tas" : "Tambah ke Tas";
+    if (inCart) shopDetailAdd.classList.add("added"); else shopDetailAdd.classList.remove("added");
+    var wish = getWishlist();
+    var inWish = wish.indexOf(p.name) !== -1;
+    shopDetailWish.textContent = inWish ? "Sudah di Wishlist" : "Simpan ke Wishlist";
+    if (inWish) shopDetailWish.classList.add("added"); else shopDetailWish.classList.remove("added");
+    shopDetailNote.textContent = "";
+    if (p.category && p.style) {
+      shopStyleBody.textContent = "Kategori: " + p.category + ". Gaya: " + p.style + ".";
+    } else {
+      shopStyleBody.textContent = "Informasi gaya belum tersedia untuk produk ini.";
+    }
+    document.querySelectorAll(".shop-acc-head").forEach(function(head) {
+      head.setAttribute("aria-expanded", "false");
+      var mark = head.querySelector("span");
+      if (mark) mark.textContent = "+";
+    });
+    document.querySelectorAll(".shop-acc-body").forEach(function(body) { body.hidden = true; });
+    shopRenderSuggest(p);
+    shopDetailBackdrop.hidden = false;
+  }
+  function closeShopDetail() {
+    shopDetailBackdrop.hidden = true;
+  }
+  document.getElementById("shopDetailClose").addEventListener("click", closeShopDetail);
+  shopDetailBackdrop.addEventListener("click", function(e) {
+    if (e.target === shopDetailBackdrop) closeShopDetail();
+  });
+  shopDetailAdd.addEventListener("click", function() {
+    var cart = shopGetCart();
+    var i = cart.indexOf(shopCurrentName);
+    if (i >= 0) {
+      cart.splice(i, 1);
+      shopSaveCart(cart);
+      shopDetailAdd.textContent = "Tambah ke Tas";
+      shopDetailAdd.classList.remove("added");
+      shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> dihapus dari Tas.";
+    } else {
+      cart.push(shopCurrentName);
+      shopSaveCart(cart);
+      shopDetailAdd.textContent = "Sudah di Tas";
+      shopDetailAdd.classList.add("added");
+      shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> ditambahkan ke Tas.";
+    }
+  });
+  shopDetailWish.addEventListener("click", function() {
+    var list = getWishlist();
+    var i = list.indexOf(shopCurrentName);
+    if (i >= 0) {
+      list.splice(i, 1);
+      saveWishlist(list);
+      shopDetailWish.textContent = "Simpan ke Wishlist";
+      shopDetailWish.classList.remove("added");
+      shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> dihapus dari Wishlist.";
+    } else {
+      list.push(shopCurrentName);
+      saveWishlist(list);
+      shopDetailWish.textContent = "Sudah di Wishlist";
+      shopDetailWish.classList.add("added");
+      shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> ditambahkan ke Wishlist.";
+    }
+    shopSyncWishBtns(shopCurrentName);
+  });
+  document.querySelectorAll(".shop-acc-head").forEach(function(head) {
+    head.addEventListener("click", function() {
+      var body = head.parentNode.querySelector(".shop-acc-body");
+      var open = body.hidden;
+      body.hidden = !open;
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      var mark = head.querySelector("span");
+      if (mark) mark.textContent = open ? "−" : "+";
+    });
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && shopDetailBackdrop && !shopDetailBackdrop.hidden) closeShopDetail();
+  });
+  renderShopGrid();
+
+  // Menu drawer header: Belanja menggulir ke Section 8, Home ke atas.
+  // Artikel, Our Story, dan Client Care belum dibangun (Section 10 dan 11),
+  // jadi kliknya menampilkan catatan di dalam drawer.
+  var menuBtn = document.querySelector(".menu");
+  var menuBackdrop = document.getElementById("menuBackdrop");
+  var menuDrawer = document.getElementById("menuDrawer");
+  var menuDrawerNote = document.getElementById("menuDrawerNote");
+  function openMenuDrawer() {
+    menuBackdrop.hidden = false;
+    menuDrawer.classList.add("open");
+    menuDrawerNote.textContent = "";
+  }
+  function closeMenuDrawer() {
+    menuBackdrop.hidden = true;
+    menuDrawer.classList.remove("open");
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener("click", openMenuDrawer);
+    menuBtn.addEventListener("keydown", function(e) { if (e.key === "Enter") openMenuDrawer(); });
+  }
+  document.getElementById("menuDrawerClose").addEventListener("click", closeMenuDrawer);
+  menuBackdrop.addEventListener("click", closeMenuDrawer);
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && menuDrawer && menuDrawer.classList.contains("open")) closeMenuDrawer();
+  });
+  document.querySelectorAll(".menu-drawer-item").forEach(function(item) {
+    item.addEventListener("click", function() {
+      var key = item.getAttribute("data-menu");
+      if (key === "home") {
+        closeMenuDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (key === "belanja") {
+        closeMenuDrawer();
+        if (shopSection) shopSection.scrollIntoView({ behavior: "smooth" });
+      } else if (key === "artikel") {
+        menuDrawerNote.textContent = "Artikel akan ditambahkan di Section 10.";
+      } else if (key === "our-story") {
+        menuDrawerNote.textContent = "Our Story akan ditambahkan di Section 11.";
+      } else if (key === "client-care") {
+        menuDrawerNote.textContent = "Client Care akan ditambahkan di Section 11.";
+      }
+    });
+  });
+
   /* Fade naik halus untuk section: tambah class visible saat masuk layar,
      sekali saja, lalu berhenti mengamati. */
   document.documentElement.classList.add("js-reveal");
@@ -1979,11 +2467,11 @@
         }
       });
     }, { threshold: 0.15 });
-    document.querySelectorAll(".new-arrivals-frame, .new-arrivals-grid, .discover-frame, .discover-grid, .ring-inner, .creations-inner, .gift").forEach(function(el) {
+    document.querySelectorAll(".new-arrivals-frame, .new-arrivals-grid, .discover-frame, .discover-grid, .ring-inner, .creations-inner, .gift, .shop-inner").forEach(function(el) {
       revealObserver.observe(el);
     });
   } else {
-    document.querySelectorAll(".new-arrivals-frame, .new-arrivals-grid, .discover-frame, .discover-grid, .ring-inner, .creations-inner, .gift").forEach(function(el) {
+    document.querySelectorAll(".new-arrivals-frame, .new-arrivals-grid, .discover-frame, .discover-grid, .ring-inner, .creations-inner, .gift, .shop-inner").forEach(function(el) {
       el.classList.add("visible");
     });
   }
@@ -2042,7 +2530,7 @@
      ke section berikut tanpa berhenti di tengah grid. */
   function sectionStops() {
     var stops = [];
-    var nodes = document.querySelectorAll(".hero, .new-arrivals, .discover, .ring, .creations, .gift, .mixmatch");
+    var nodes = document.querySelectorAll(".hero, .new-arrivals, .discover, .ring, .creations, .gift, .mixmatch, .shop");
     var top = 0;
     for (var i = 0; i < nodes.length; i++) {
       var el = nodes[i];
