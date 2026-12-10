@@ -1005,6 +1005,27 @@
   .shop-filter.active { background: var(--black); border-color: var(--black); color: var(--ivory); }
   .shop-count { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-bottom: 28px; }
   .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; text-align: left; }
+
+  /* Grid mosaik Section 8 seperti referensi Brunello Cucinelli: kiri besar Aurelia,
+     tengah 2x2 (Sculpted, Lumiere, Celeste, Opal), kanan besar Voyage. Kartu besar
+     tingginya dua baris kartu kecil. Mosaik hanya dipakai saat 6 produk tampil
+     (filter Semua); hasil filter memakai grid rata. */
+  .shop-grid.mosaic {
+    grid-template-columns: 1.35fr 1fr 1fr 1.35fr;
+    grid-template-areas: "a b c f" "a d e f";
+    gap: 24px;
+  }
+  .shop-grid.mosaic .shop-card { display: flex; flex-direction: column; }
+  .shop-grid.mosaic .mosaic-a .shop-placeholder,
+  .shop-grid.mosaic .mosaic-f .shop-placeholder { flex: 1; aspect-ratio: auto; min-height: 120px; }
+  .shop-grid.mosaic .mosaic-a { grid-area: a; }
+  .shop-grid.mosaic .mosaic-b { grid-area: b; }
+  .shop-grid.mosaic .mosaic-c { grid-area: c; }
+  .shop-grid.mosaic .mosaic-d { grid-area: d; }
+  .shop-grid.mosaic .mosaic-e { grid-area: e; }
+  .shop-grid.mosaic .mosaic-f { grid-area: f; }
+  .shop-grid.mosaic .mosaic-a .shop-placeholder-name,
+  .shop-grid.mosaic .mosaic-f .shop-placeholder-name { font-size: 17px; }
   .shop-card { background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
   .shop-card:hover .shop-placeholder { border-color: var(--gold); }
   .shop-placeholder {
@@ -1104,6 +1125,15 @@
   @media (max-width: 768px) {
     .shop { padding: 60px 16px 70px; }
     .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+    /* Mobile mosaik: semua kartu menumpuk satu kolom sesuai urutan, tanpa overflow.
+       grid-area tiap kartu harus direset ke auto, karena grid-template-areas: none
+       saja tidak menghapus penempatan bernama, dan kartu akan menumpuk di satu sel. */
+    .shop-grid.mosaic { grid-template-columns: 1fr; grid-template-areas: none; gap: 24px; }
+    .shop-grid.mosaic .mosaic-a, .shop-grid.mosaic .mosaic-b, .shop-grid.mosaic .mosaic-c,
+    .shop-grid.mosaic .mosaic-d, .shop-grid.mosaic .mosaic-e, .shop-grid.mosaic .mosaic-f { grid-area: auto; }
+    .shop-grid.mosaic .shop-card { display: block; }
+    .shop-grid.mosaic .mosaic-a .shop-placeholder,
+    .shop-grid.mosaic .mosaic-f .shop-placeholder { flex: none; aspect-ratio: 3 / 4; min-height: 0; }
     .shop-detail { padding: 20px 16px; }
     .shop-detail-card { margin: -40px 0 0; padding: 20px 16px 16px; }
     .shop-detail-actions { flex-direction: column; }
@@ -2231,12 +2261,19 @@
   function shopPlaceholderHTML(name) {
     return "<div class=\"shop-placeholder\"><span class=\"shop-placeholder-mark\" aria-hidden=\"true\"></span><span class=\"shop-placeholder-name\">" + name + "</span><span class=\"shop-placeholder-soon\">Foto segera hadir</span></div>";
   }
+  var mosaicAreas = ["mosaic-a", "mosaic-b", "mosaic-c", "mosaic-d", "mosaic-e", "mosaic-f"];
   function renderShopGrid() {
     shopGrid.innerHTML = "";
     var list = giftProducts.filter(function(p) { return shopFilter === "Semua" || p.collection === shopFilter; });
-    list.forEach(function(p) {
+    /* Mosaik 1+4+1 hanya untuk 6 produk lengkap (filter Semua, urutan giftProducts:
+       Aurelia kiri besar, Sculpted, Lumiere, Celeste, Opal tengah 2x2, Voyage kanan
+       besar). Hasil filter (1 sampai 3 produk) memakai grid rata supaya tidak ada
+       kartu kosong atau ruang kosong aneh. */
+    var isMosaic = shopFilter === "Semua" && list.length === 6;
+    shopGrid.classList.toggle("mosaic", isMosaic);
+    list.forEach(function(p, i) {
       var card = document.createElement("article");
-      card.className = "shop-card";
+      card.className = "shop-card" + (isMosaic ? " " + mosaicAreas[i] : "");
       card.tabIndex = 0;
       card.setAttribute("aria-label", p.name + ", " + p.price);
       card.innerHTML = shopPlaceholderHTML(p.name) +
