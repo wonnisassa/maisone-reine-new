@@ -984,17 +984,20 @@
     z-index: 7;
     background: var(--ivory);
     color: var(--black);
-    padding: 80px 24px 90px;
+    padding: 40px 24px 48px;
     border-top: 1px solid #EFE9E0;
+    min-height: 100vh;
+    display: flex;
+    box-sizing: border-box;
   }
-  .shop-inner { max-width: 1100px; margin: 0 auto; text-align: center; }
+  .shop-inner { flex: 1; max-width: 1100px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; min-height: 0; }
   .shop-eyebrow {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
     color: var(--taupe);
   }
   .shop h2 { font-size: clamp(26px, 3vw, 36px); font-weight: 400; margin: 12px 0 10px; }
-  .shop-sub { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--taupe); line-height: 1.6; max-width: 520px; margin: 0 auto 28px; }
+  .shop-sub { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--taupe); line-height: 1.6; max-width: 520px; margin: 0 auto 20px; }
   .shop-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
   .shop-filter {
     font-family: Arial, Helvetica, sans-serif; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase;
@@ -1003,21 +1006,25 @@
   }
   .shop-filter:hover { border-color: var(--gold); }
   .shop-filter.active { background: var(--black); border-color: var(--black); color: var(--ivory); }
-  .shop-count { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-bottom: 28px; }
+  .shop-count { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-bottom: 20px; }
   .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; text-align: left; }
 
   /* Grid mosaik Section 8 seperti referensi Brunello Cucinelli: kiri besar Aurelia,
      tengah 2x2 (Sculpted, Lumiere, Celeste, Opal), kanan besar Voyage. Kartu besar
      tingginya dua baris kartu kecil. Mosaik hanya dipakai saat 6 produk tampil
-     (filter Semua); hasil filter memakai grid rata. */
+     (filter Semua); hasil filter memakai grid rata. Grid mosaik mengisi sisa layar
+     (flex 1, dua baris 1fr) supaya seluruh grid muat dalam satu layar 100vh tanpa
+     menggulir; placeholder mengikuti tinggi baris, bukan aspect-ratio. */
   .shop-grid.mosaic {
     grid-template-columns: 1.35fr 1fr 1fr 1.35fr;
     grid-template-areas: "a b c f" "a d e f";
+    grid-template-rows: 1fr 1fr;
     gap: 24px;
+    flex: 1;
+    min-height: 340px;
   }
   .shop-grid.mosaic .shop-card { display: flex; flex-direction: column; }
-  .shop-grid.mosaic .mosaic-a .shop-placeholder,
-  .shop-grid.mosaic .mosaic-f .shop-placeholder { flex: 1; aspect-ratio: auto; min-height: 120px; }
+  .shop-grid.mosaic .shop-placeholder { flex: 1; aspect-ratio: auto; min-height: 90px; }
   .shop-grid.mosaic .mosaic-a { grid-area: a; }
   .shop-grid.mosaic .mosaic-b { grid-area: b; }
   .shop-grid.mosaic .mosaic-c { grid-area: c; }
@@ -1042,7 +1049,7 @@
   .shop-card-name { font-size: 16px; font-weight: 400; line-height: 1.25; }
   .shop-card-price { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--gold); margin-top: 6px; }
   .shop-card-collection { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); margin-top: 6px; }
-  .shop-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-top: 28px; min-height: 18px; }
+  .shop-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-top: 16px; min-height: 18px; }
 
   /* Overlay detail produk Section 8: satu placeholder besar dan kartu mengambang.
      Tanpa foto produk, tanpa bahan, tanpa warna. Accordion MATERIALS jujur
@@ -1128,17 +1135,36 @@
     /* Mobile mosaik: semua kartu menumpuk satu kolom sesuai urutan, tanpa overflow.
        grid-area tiap kartu harus direset ke auto, karena grid-template-areas: none
        saja tidak menghapus penempatan bernama, dan kartu akan menumpuk di satu sel. */
-    .shop-grid.mosaic { grid-template-columns: 1fr; grid-template-areas: none; gap: 24px; }
+    .shop-grid.mosaic { grid-template-columns: 1fr; grid-template-areas: none; grid-template-rows: none; gap: 24px; flex: none; }
     .shop-grid.mosaic .mosaic-a, .shop-grid.mosaic .mosaic-b, .shop-grid.mosaic .mosaic-c,
     .shop-grid.mosaic .mosaic-d, .shop-grid.mosaic .mosaic-e, .shop-grid.mosaic .mosaic-f { grid-area: auto; }
     .shop-grid.mosaic .shop-card { display: block; }
     .shop-grid.mosaic .mosaic-a .shop-placeholder,
     .shop-grid.mosaic .mosaic-f .shop-placeholder { flex: none; aspect-ratio: 3 / 4; min-height: 0; }
+    .shop-grid.mosaic .shop-placeholder { flex: none; aspect-ratio: 3 / 4; min-height: 0; }
     .shop-detail { padding: 20px 16px; }
     .shop-detail-card { margin: -40px 0 0; padding: 20px 16px 16px; }
     .shop-detail-actions { flex-direction: column; }
     .shop-detail-add, .shop-detail-wish { width: 100%; }
     .shop-suggest-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* Layar pendek: rapatkan Section 8 supaya grid mosaik tetap muat satu layar.
+     Subjudul dan catatan disembunyikan sementara (isinya sudah tercermin di teks
+     penghitung dan tulisan Foto segera hadir pada placeholder). */
+  @media (max-height: 700px) {
+    .shop { padding: 24px 24px 28px; }
+    .shop h2 { font-size: 24px; margin: 8px 0 6px; }
+    .shop-sub { display: none; }
+    .shop-filters { margin-bottom: 8px; }
+    .shop-count { margin-bottom: 14px; }
+    .shop-note { display: none; }
+    .shop-grid.mosaic { gap: 16px; min-height: 300px; }
+    .shop-card-body { padding-top: 10px; }
+    .shop-card-name { font-size: 14px; }
+    .shop-card-price { font-size: 13px; margin-top: 4px; }
+    .shop-card-collection { margin-top: 4px; }
+    .shop-grid.mosaic .shop-placeholder { gap: 8px; padding: 10px; }
   }
 </style>
 </head>
