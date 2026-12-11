@@ -2484,7 +2484,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (key === "belanja") {
         closeMenuDrawer();
-        if (shopSection) shopSection.scrollIntoView({ behavior: "smooth" });
+        window.location.href = "belanja.html";
       } else if (key === "artikel") {
         menuDrawerNote.textContent = "Artikel akan ditambahkan di Section 10.";
       } else if (key === "our-story") {
@@ -2533,7 +2533,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (key === "belanja") {
         if (footerNote) footerNote.textContent = "";
-        if (shopSection) shopSection.scrollIntoView({ behavior: "smooth" });
+        window.location.href = "belanja.html";
       } else if (key === "artikel") {
         if (footerNote) footerNote.textContent = "Artikel akan ditambahkan di Section 10.";
       } else if (key === "our-story") {

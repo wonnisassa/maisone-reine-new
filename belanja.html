@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Reine - Belanja</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FAF7F2;
+    --champagne: #C9A96A;
+    --gold: #B9975B;
+    --black: #111111;
+    --taupe: #8A7D70;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { min-height: 100%; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--ivory);
+    color: var(--black);
+  }
+
+  /* Header halaman belanja: kembali ke beranda, merek di tengah, Wishlist dan Tas. */
+  .page-header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--ivory);
+    border-bottom: 1px solid #EFE9E0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 24px;
+  }
+  .page-header a, .page-header button {
+    background: none; border: none; padding: 0;
+    font-family: Arial, Helvetica, sans-serif; font-size: 12px;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--black); text-decoration: none; cursor: pointer; white-space: nowrap;
+  }
+  .page-header a:hover, .page-header button:hover { color: var(--gold); }
+  .page-header-brand {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px; letter-spacing: 0.42em; text-indent: 0.42em;
+    color: var(--black); text-decoration: none; white-space: nowrap;
+  }
+  .page-header-right { display: flex; gap: 18px; }
+
+  /* Grid belanja: hanya grid mosaik foto, tanpa judul, filter, atau caption.
+     Nama, harga, dan detail lain hanya muncul di popup saat kartu diklik. */
+  .shop {
+    position: relative;
+    background: var(--ivory);
+    color: var(--black);
+    padding: 24px;
+    min-height: 100vh;
+    display: flex;
+    box-sizing: border-box;
+  }
+  .shop-inner { flex: 1; max-width: 1100px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; min-height: 0; }
+  .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; text-align: left; }
+  .shop-grid.mosaic {
+    grid-template-columns: 1.35fr 1fr 1fr 1.35fr;
+    grid-template-areas: "a b c f" "a d e f";
+    grid-template-rows: 1fr 1fr;
+    gap: 24px;
+    flex: 1;
+    min-height: 340px;
+  }
+  .shop-grid.mosaic .shop-card { display: flex; flex-direction: column; }
+  .shop-grid.mosaic .shop-photo { flex: 1; aspect-ratio: auto; min-height: 90px; }
+  .shop-grid.mosaic .mosaic-a { grid-area: a; }
+  .shop-grid.mosaic .mosaic-b { grid-area: b; }
+  .shop-grid.mosaic .mosaic-c { grid-area: c; }
+  .shop-grid.mosaic .mosaic-d { grid-area: d; }
+  .shop-grid.mosaic .mosaic-e { grid-area: e; }
+  .shop-grid.mosaic .mosaic-f { grid-area: f; }
+  .shop-card { position: relative; background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
+  .shop-photo {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: #F4EFE8;
+  }
+  .shop-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center 20%;
+    display: block;
+    transition: transform 0.6s ease;
+  }
+  .shop-card:hover .shop-photo img { transform: scale(1.04); }
+  /* Tombol love di pojok kanan bawah tiap kartu: lingkaran kecil abu-abu
+     dengan hati putih. Aktif: hati emas terisi. */
+  .shop-love {
+    position: absolute; right: 12px; bottom: 12px; z-index: 2;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: none; background: rgba(17,17,17,0.35); color: #fff;
+    font-size: 18px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .shop-love.active { color: var(--gold); }
+
+  /* Overlay detail produk: foto besar dan kartu mengambang. Nama, harga, dan
+     detail lain hanya terlihat di sini, setelah kartu diklik. Tanpa bahan dan
+     tanpa warna yang dikarang. Accordion MATERIALS jujur menyatakan bahan belum
+     tersedia. HOW TO STYLE hanya memakai kategori dan gaya. */
+  .shop-detail-backdrop {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(17,17,17,0.6);
+    overflow-y: auto; padding: 32px 16px;
+  }
+  .shop-detail-backdrop[hidden] { display: none; }
+  .shop-detail {
+    position: relative;
+    width: min(640px, 100%);
+    margin: 0 auto;
+    background: var(--ivory); color: var(--black);
+    padding: 28px 28px 24px;
+    box-shadow: 0 24px 60px rgba(17,17,17,0.35);
+  }
+  .shop-detail-close {
+    position: absolute; top: 10px; right: 14px; z-index: 2;
+    background: none; border: none; font-size: 26px; line-height: 1;
+    color: var(--taupe); cursor: pointer;
+  }
+  .shop-detail-close:hover { color: var(--black); }
+  .shop-detail-photo {
+    position: relative; overflow: hidden;
+    width: min(420px, 100%); margin: 0 auto;
+    aspect-ratio: 3 / 4;
+    background: #F4EFE8;
+    border: 1px solid rgba(185,151,91,0.55);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+    padding: 20px; text-align: center;
+  }
+  .shop-detail-photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+  .shop-detail-photo-img[hidden] { display: none; }
+  .shop-detail-photo-placeholder { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; }
+  .shop-detail-photo-placeholder[hidden] { display: none; }
+  .shop-detail-photo .shop-placeholder-mark { width: 16px; height: 16px; background: var(--champagne); transform: rotate(45deg); display: block; flex-shrink: 0; }
+  .shop-detail-photo-name { font-size: 19px; line-height: 1.35; }
+  .shop-placeholder-soon { font-family: Arial, Helvetica, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); }
+  .shop-detail-card {
+    position: relative; z-index: 2;
+    background: var(--ivory);
+    border: 1px solid rgba(185,151,91,0.55);
+    box-shadow: 0 12px 32px rgba(17,17,17,0.15);
+    margin: -56px 8px 0; padding: 24px 24px 20px;
+    text-align: center;
+  }
+  .shop-detail-card h3 { font-size: 22px; font-weight: 400; line-height: 1.25; }
+  .shop-detail-price { font-family: Arial, Helvetica, sans-serif; font-size: 15px; color: var(--gold); margin-top: 8px; }
+  .shop-detail-collection { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); margin-top: 8px; }
+  .shop-detail-desc { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); line-height: 1.6; margin-top: 12px; }
+  .shop-detail-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
+  .shop-detail-add, .shop-detail-wish {
+    font-family: Arial, Helvetica, sans-serif; font-size: 13px;
+    padding: 12px 20px; cursor: pointer; border-radius: 999px;
+  }
+  .shop-detail-add { background: var(--black); border: 1px solid var(--black); color: #fff; }
+  .shop-detail-wish { background: transparent; border: 1px solid var(--black); color: var(--black); }
+  .shop-detail-add.added { background: var(--gold); border-color: var(--gold); color: var(--black); }
+  .shop-detail-wish.added { background: var(--gold); border-color: var(--gold); color: var(--black); }
+  .shop-detail-note { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin-top: 14px; min-height: 18px; }
+  .shop-accordion { margin-top: 8px; text-align: left; }
+  .shop-acc-item { border-top: 1px solid rgba(185,151,91,0.35); }
+  .shop-acc-item:last-child { border-bottom: 1px solid rgba(185,151,91,0.35); }
+  .shop-acc-head {
+    display: flex; justify-content: space-between; align-items: center; width: 100%;
+    background: none; border: none; cursor: pointer;
+    font-family: Georgia, 'Times New Roman', serif; font-size: 16px; color: var(--black);
+    padding: 14px 0; text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .shop-acc-head span { font-family: Arial, Helvetica, sans-serif; font-size: 18px; color: var(--gold); }
+  .shop-acc-body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--taupe); line-height: 1.6; padding: 0 0 16px; }
+  .shop-acc-body[hidden] { display: none; }
+  .shop-suggest-title { font-size: 18px; font-weight: 400; margin: 24px 0 16px; text-align: left; }
+  .shop-suggest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
+  .shop-suggest-card { background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
+  .shop-suggest-photo {
+    aspect-ratio: 3 / 4; overflow: hidden; background: #F4EFE8;
+    border: 1px solid rgba(185,151,91,0.55);
+  }
+  .shop-suggest-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+  .shop-suggest-card:hover .shop-suggest-photo { border-color: var(--gold); }
+  .shop-suggest-name { font-size: 14px; font-weight: 400; line-height: 1.25; margin-top: 10px; }
+  .shop-suggest-price { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--gold); margin-top: 4px; }
+
+  /* Footer Opsi 1: sama persis dengan contoh (latar hitam, wordmark raksasa). */
+  .footer { background: var(--black); overflow: hidden; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; padding: 34px 24px 26px; text-align: center; }
+  .footer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 22px; }
+  .footer-top-group { display: flex; align-items: center; gap: 22px; min-height: 36px; }
+  .footer-top a, .footer-top button { background: none; border: none; padding: 0; font-family: 'Jost', Arial, Helvetica, sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--champagne); text-decoration: none; cursor: pointer; }
+  .footer-top a:hover, .footer-top button:hover { color: var(--ivory); }
+  .footer-top-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+  .footer-top-right { opacity: 0; transform: translateX(40px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+  .footer-wordmark { font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif; font-weight: 500; font-size: clamp(30px, 9vw, 124px); line-height: 0.95; letter-spacing: 0.04em; color: var(--ivory); margin: 0; white-space: nowrap; }
+  .footer-letter { display: inline-block; opacity: 0; transform: translateY(0.6em); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+  .footer-period { display: inline-block; color: var(--champagne); opacity: 0; transform: translateY(0.6em); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+  .footer-word-space { display: inline-block; width: 0.35em; }
+  .footer-line { height: 1px; background: linear-gradient(90deg, transparent, var(--champagne), transparent); margin: 20px 0 8px; opacity: 0; transform: scaleX(0); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+  .footer-menu { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+  .footer-menu button { background: none; border: none; padding: 8px 14px; min-height: 40px; font-family: 'Jost', Arial, Helvetica, sans-serif; font-weight: 400; font-size: 12px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(250,247,242,0.82); cursor: pointer; }
+  .footer-menu button:hover { color: var(--champagne); }
+  .footer-legal { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(250,247,242,0.14); margin-top: 16px; padding-top: 16px; font-family: 'Jost', Arial, Helvetica, sans-serif; font-size: 11.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--taupe); opacity: 0; transition: opacity 0.5s ease-out; }
+  .footer-legal button { background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; cursor: pointer; }
+  .footer-legal button:hover { color: var(--champagne); }
+  .footer-note { min-height: 18px; font-family: 'Jost', Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin: 12px 0 0; }
+  /* Saat footer terlihat: huruf naik bertahap, garis muncul, baris atas dari kiri kanan, menu dari bawah, legal muncul. */
+  .footer.visible .footer-letter, .footer.visible .footer-period { opacity: 1; transform: translateY(0); }
+  .footer.visible .footer-line { opacity: 1; transform: scaleX(1); transition-delay: 0.9s; }
+  .footer.visible .footer-top-left, .footer.visible .footer-top-right { opacity: 1; transform: translateX(0); transition-delay: 1.1s; }
+  .footer.visible .footer-menu { opacity: 1; transform: translateY(0); transition-delay: 1.25s; }
+  .footer.visible .footer-legal { opacity: 1; transition-delay: 1.4s; }
+  @media (max-width: 640px) {
+    .footer-top, .footer-legal { justify-content: center; flex-wrap: wrap; gap: 8px 22px; }
+  }
+  @media (max-width: 768px) {
+    .page-header { padding: 14px 16px; }
+    .page-header-brand { font-size: 13px; letter-spacing: 0.3em; text-indent: 0.3em; }
+    .shop { padding: 24px 16px 32px; }
+    .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
+    .shop-grid.mosaic { grid-template-columns: 1fr; grid-template-areas: none; grid-template-rows: none; gap: 24px; flex: none; }
+    .shop-grid.mosaic .mosaic-a, .shop-grid.mosaic .mosaic-b, .shop-grid.mosaic .mosaic-c,
+    .shop-grid.mosaic .mosaic-d, .shop-grid.mosaic .mosaic-e, .shop-grid.mosaic .mosaic-f { grid-area: auto; }
+    .shop-grid.mosaic .shop-card { display: block; }
+    .shop-grid.mosaic .shop-photo { flex: none; aspect-ratio: 3 / 4; min-height: 0; }
+    .shop-detail { padding: 20px 16px; }
+    .shop-detail-card { margin: -40px 0 0; padding: 20px 16px 16px; }
+    .shop-detail-actions { flex-direction: column; }
+    .shop-detail-add, .shop-detail-wish { width: 100%; }
+    .shop-suggest-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+  <header class="page-header">
+    <a href="index.html">&larr; Beranda</a>
+    <a class="page-header-brand" href="index.html">MAISON REINE</a>
+    <div class="page-header-right">
+      <span id="headerWishlist">Wishlist (0)</span>
+      <span id="headerCart">Tas (0)</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="shop" id="shop" aria-label="Belanja Maison Reine">
+      <div class="shop-inner">
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="shop-detail-backdrop" id="shopDetailBackdrop" hidden>
+    <div class="shop-detail" role="dialog" aria-modal="true" aria-labelledby="shopDetailName">
+      <button class="shop-detail-close" id="shopDetailClose" type="button" aria-label="Tutup">&times;</button>
+      <div class="shop-detail-photo">
+        <img class="shop-detail-photo-img" id="shopDetailPhotoImg" src="" alt="" hidden>
+        <span class="shop-detail-photo-placeholder" id="shopDetailPhotoPlaceholder">
+          <span class="shop-placeholder-mark" aria-hidden="true"></span>
+          <span class="shop-detail-photo-name" id="shopDetailPhotoName"></span>
+          <span class="shop-placeholder-soon">Foto segera hadir</span>
+        </span>
+      </div>
+      <div class="shop-detail-card">
+        <h3 id="shopDetailName"></h3>
+        <p class="shop-detail-price" id="shopDetailPrice"></p>
+        <p class="shop-detail-collection" id="shopDetailCollection"></p>
+        <p class="shop-detail-desc" id="shopDetailDesc" hidden></p>
+        <div class="shop-detail-actions">
+          <button class="shop-detail-add" id="shopDetailAdd" type="button">Tambah ke Tas</button>
+          <button class="shop-detail-wish" id="shopDetailWish" type="button">Simpan ke Wishlist</button>
+        </div>
+        <p class="shop-detail-note" id="shopDetailNote"></p>
+        <div class="shop-accordion">
+          <div class="shop-acc-item">
+            <button class="shop-acc-head" type="button" aria-expanded="false">Materials <span>+</span></button>
+            <div class="shop-acc-body" hidden>Informasi bahan belum tersedia untuk produk ini.</div>
+          </div>
+          <div class="shop-acc-item">
+            <button class="shop-acc-head" type="button" aria-expanded="false">How to Style <span>+</span></button>
+            <div class="shop-acc-body" id="shopStyleBody" hidden></div>
+          </div>
+        </div>
+        <h4 class="shop-suggest-title">Other Suggestions</h4>
+        <div class="shop-suggest-grid" id="shopSuggestGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer" id="footer" aria-label="Footer Maison Reine">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-top-group footer-top-left">
+          <button type="button" data-footer-collection="Atelier">Atelier</button>
+          <button type="button" data-footer-collection="Muse">Muse</button>
+          <button type="button" data-footer-collection="Voyage">Voyage</button>
+        </div>
+        <div class="footer-top-group footer-top-right">
+          <a href="https://instagram.com/maisonreine" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://wa.me/62882007282358" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <h2 class="footer-wordmark" aria-label="Maison Reine"><span class="footer-letter" style="transition-delay: 0ms;">M</span><span class="footer-letter" style="transition-delay: 70ms;">A</span><span class="footer-letter" style="transition-delay: 140ms;">I</span><span class="footer-letter" style="transition-delay: 210ms;">S</span><span class="footer-letter" style="transition-delay: 280ms;">O</span><span class="footer-letter" style="transition-delay: 350ms;">N</span><span class="footer-word-space" aria-hidden="true"></span><span class="footer-letter" style="transition-delay: 420ms;">R</span><span class="footer-letter" style="transition-delay: 490ms;">E</span><span class="footer-letter" style="transition-delay: 560ms;">I</span><span class="footer-letter" style="transition-delay: 630ms;">N</span><span class="footer-letter" style="transition-delay: 700ms;">E</span><span class="footer-period" style="transition-delay: 770ms;">.</span></h2>
+      <div class="footer-line" aria-hidden="true"></div>
+      <div class="footer-menu">
+        <button type="button" data-footer-menu="home">Home</button>
+        <button type="button" data-footer-menu="belanja">Belanja</button>
+        <button type="button" data-footer-menu="artikel">Artikel</button>
+        <button type="button" data-footer-menu="our-story">Our Story</button>
+        <button type="button" data-footer-menu="client-care">Client Care</button>
+      </div>
+      <div class="footer-legal">
+        <span>&copy; 2026 Maison Reine</span>
+        <button type="button" data-footer-legal="privacy">Privacy Policy</button>
+      </div>
+      <p class="footer-note" id="footerNote" aria-live="polite"></p>
+    </div>
+  </footer>
+
+<script>
+  var giftProducts = [
+    { name: "Aurelia Pleated Gown", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.100.000", photo: "assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" },
+    { name: "Sculpted Peplum Ensemble", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.150.000", photo: "assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" },
+    { name: "Lumiere Cape Dress", collection: "Muse", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.200.000", photo: "assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp" },
+    { name: "Celeste Asymmetric Jumpsuit", collection: "Muse", category: "Ready to Wear", style: "Casual and urban", who: ["For her"], price: "Rp1.150.000", photo: "assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" },
+    { name: "Opal Wrap Coat", collection: "Muse", category: "Ready to Wear", style: "Elegant and refined", who: ["For her", "For him"], price: "Rp1.250.000", photo: "assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" },
+    { name: "Voyage Trench Coat", collection: "Voyage", category: "Lifestyle", style: "Casual and urban", who: ["For her", "For him"], price: "Rp1.050.000", photo: "assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" }
+  ];
+  function getWishlist() {
+    try { return JSON.parse(localStorage.getItem("maison-reine-wishlist") || "[]"); } catch (e) { return []; }
+  }
+  function saveWishlist(list) {
+    try { localStorage.setItem("maison-reine-wishlist", JSON.stringify(list)); } catch (e) {}
+  }
+  function shopGetCart() {
+    try {
+      var raw = localStorage.getItem("maison-reine-cart");
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  }
+  function shopSaveCart(arr) {
+    try { localStorage.setItem("maison-reine-cart", JSON.stringify(arr)); } catch (e) {}
+  }
+  function syncHeaderCounts() {
+    var w = document.getElementById("headerWishlist");
+    var c = document.getElementById("headerCart");
+    if (w) w.textContent = "Wishlist (" + getWishlist().length + ")";
+    if (c) c.textContent = "Tas (" + shopGetCart().length + ")";
+  }
+  var shopGrid = document.getElementById("shopGrid");
+  function shopFindProduct(name) {
+    for (var i = 0; i < giftProducts.length; i++) {
+      if (giftProducts[i].name === name) return giftProducts[i];
+    }
+    return null;
+  }
+  var mosaicAreas = ["mosaic-a", "mosaic-b", "mosaic-c", "mosaic-d", "mosaic-e", "mosaic-f"];
+  function shopLoveSync(btn, name) {
+    var on = getWishlist().indexOf(name) !== -1;
+    if (on) { btn.classList.add("active"); btn.innerHTML = "&#9829;"; }
+    else { btn.classList.remove("active"); btn.innerHTML = "&#9825;"; }
+  }
+  function renderShopGrid() {
+    shopGrid.innerHTML = "";
+    /* Hanya grid mosaik foto 6 produk, tanpa judul, filter, atau caption.
+       Nama, harga, dan detail lain hanya muncul di popup saat kartu diklik. */
+    shopGrid.classList.add("mosaic");
+    giftProducts.forEach(function(p, i) {
+      var card = document.createElement("article");
+      card.className = "shop-card " + mosaicAreas[i];
+      card.tabIndex = 0;
+      card.setAttribute("aria-label", p.name);
+      var photo = document.createElement("div");
+      photo.className = "shop-photo";
+      var img = document.createElement("img");
+      img.src = p.photo;
+      img.alt = p.name;
+      img.loading = "lazy";
+      photo.appendChild(img);
+      card.appendChild(photo);
+      var love = document.createElement("button");
+      love.className = "shop-love";
+      love.type = "button";
+      love.setAttribute("data-product", p.name);
+      love.setAttribute("aria-label", "Simpan " + p.name + " ke Wishlist");
+      shopLoveSync(love, p.name);
+      love.addEventListener("click", function(e) {
+        e.stopPropagation();
+        var list = getWishlist();
+        var idx = list.indexOf(p.name);
+        if (idx === -1) { list.push(p.name); } else { list.splice(idx, 1); }
+        saveWishlist(list);
+        shopLoveSync(love, p.name);
+        shopSyncWishBtns(p.name);
+        syncHeaderCounts();
+      });
+      card.appendChild(love);
+      function openCard() { openShopDetail(p.name); }
+      card.addEventListener("click", openCard);
+      card.addEventListener("keydown", function(e) { if (e.key === "Enter") openCard(); });
+      shopGrid.appendChild(card);
+    });
+  }
+  var shopDetailBackdrop = document.getElementById("shopDetailBackdrop");
+  var shopDetailPhotoImg = document.getElementById("shopDetailPhotoImg");
+  var shopDetailPhotoPlaceholder = document.getElementById("shopDetailPhotoPlaceholder");
+  var shopDetailPhotoName = document.getElementById("shopDetailPhotoName");
+  var shopDetailName = document.getElementById("shopDetailName");
+  var shopDetailPrice = document.getElementById("shopDetailPrice");
+  var shopDetailCollection = document.getElementById("shopDetailCollection");
+  var shopDetailDesc = document.getElementById("shopDetailDesc");
+  var shopDetailAdd = document.getElementById("shopDetailAdd");
+  var shopDetailWish = document.getElementById("shopDetailWish");
+  var shopDetailNote = document.getElementById("shopDetailNote");
+  var shopStyleBody = document.getElementById("shopStyleBody");
+  var shopSuggestGrid = document.getElementById("shopSuggestGrid");
+  var shopCurrentName = "";
+  function shopSyncWishBtns(name) {
+    var list = getWishlist();
+    var on = list.indexOf(name) !== -1;
+    document.querySelectorAll(".shop-love").forEach(function(btn) {
+      if (btn.getAttribute("data-product") === name) {
+        if (on) { btn.classList.add("active"); btn.innerHTML = "&#9829;"; }
+        else { btn.classList.remove("active"); btn.innerHTML = "&#9825;"; }
+      }
+    });
+  }
+  function shopRenderSuggest(p) {
+    shopSuggestGrid.innerHTML = "";
+    var same = giftProducts.filter(function(x) { return p.collection && x.collection === p.collection && x.name !== p.name; });
+    var others = giftProducts.filter(function(x) { return x.collection !== p.collection; });
+    var list = same.concat(others).slice(0, 3);
+    list.forEach(function(s) {
+      var card = document.createElement("article");
+      card.className = "shop-suggest-card";
+      card.tabIndex = 0;
+      card.setAttribute("aria-label", s.name + ", " + s.price);
+      var photo = document.createElement("div");
+      photo.className = "shop-suggest-photo";
+      var img = document.createElement("img");
+      img.src = s.photo;
+      img.alt = s.name;
+      img.loading = "lazy";
+      photo.appendChild(img);
+      card.appendChild(photo);
+      var nm = document.createElement("h4");
+      nm.className = "shop-suggest-name";
+      nm.textContent = s.name;
+      card.appendChild(nm);
+      var pr = document.createElement("p");
+      pr.className = "shop-suggest-price";
+      pr.textContent = s.price;
+      card.appendChild(pr);
+      function openSug() { openShopDetail(s.name); }
+      card.addEventListener("click", openSug);
+      card.addEventListener("keydown", function(e) { if (e.key === "Enter") openSug(); });
+      shopSuggestGrid.appendChild(card);
+    });
+  }
+  function openShopDetail(name) {
+    var p = shopFindProduct(name);
+    if (!p) return;
+    shopCurrentName = p.name;
+    try { localStorage.setItem("maison-reine-product", p.name); } catch (e) {}
+    if (p.photo) {
+      shopDetailPhotoImg.src = p.photo;
+      shopDetailPhotoImg.alt = p.name;
+      shopDetailPhotoImg.hidden = false;
+      shopDetailPhotoPlaceholder.hidden = true;
+    } else {
+      shopDetailPhotoImg.hidden = true;
+      shopDetailPhotoPlaceholder.hidden = false;
+    }
+    shopDetailPhotoName.textContent = p.name;
+    shopDetailName.textContent = p.name;
+    shopDetailPrice.textContent = p.price;
+    if (p.collection) {
+      shopDetailCollection.textContent = p.collection;
+      shopDetailCollection.style.display = "";
+    } else {
+      shopDetailCollection.textContent = "";
+      shopDetailCollection.style.display = "none";
+    }
+    if (p.desc) {
+      shopDetailDesc.textContent = p.desc;
+      shopDetailDesc.hidden = false;
+    } else {
+      shopDetailDesc.textContent = "";
+      shopDetailDesc.hidden = true;
+    }
+    var cart = shopGetCart();
+    var inCart = cart.indexOf(p.name) !== -1;
+    shopDetailAdd.textContent = inCart ? "Sudah di Tas" : "Tambah ke Tas";
+    if (inCart) shopDetailAdd.classList.add("added"); else shopDetailAdd.classList.remove("added");
+    var wish = getWishlist();
+    var inWish = wish.indexOf(p.name) !== -1;
+    shopDetailWish.textContent = inWish ? "Sudah di Wishlist" : "Simpan ke Wishlist";
+    if (inWish) shopDetailWish.classList.add("added"); else shopDetailWish.classList.remove("added");
+    shopDetailNote.textContent = "";
+    if (p.category && p.style) {
+      shopStyleBody.textContent = "Kategori: " + p.category + ". Gaya: " + p.style + ".";
+    } else {
+      shopStyleBody.textContent = "Informasi gaya belum tersedia untuk produk ini.";
+    }
+    document.querySelectorAll(".shop-acc-head").forEach(function(head) {
+      head.setAttribute("aria-expanded", "false");
+      var mark = head.querySelector("span");
+      if (mark) mark.textContent = "+";
+    });
+    document.querySelectorAll(".shop-acc-body").forEach(function(body) { body.hidden = true; });
+    shopRenderSuggest(p);
+    shopDetailBackdrop.hidden = false;
+  }
+  function closeShopDetail() {
+    shopDetailBackdrop.hidden = true;
+  }
+  document.getElementById("shopDetailClose").addEventListener("click", closeShopDetail);
+  shopDetailBackdrop.addEventListener("click", function(e) {
+    if (e.target === shopDetailBackdrop) closeShopDetail();
+  });
+  shopDetailAdd.addEventListener("click", function() {
+    var cart = shopGetCart();
+    var i = cart.indexOf(shopCurrentName);
+    if (i >= 0) {
+      cart.splice(i, 1);
+      shopSaveCart(cart);
+      shopDetailAdd.textContent = "Tambah ke Tas";
+      shopDetailAdd.classList.remove("added");
+      shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> dihapus dari Tas.";
+    } else {
+      cart.push(shopCurrentName);
+      shopSaveCart(cart);
+      shopDetailAdd.textContent = "Sudah di Tas";
+      shopDetailAdd.classList.add("added");
+      shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> ditambahkan ke Tas.";
+    }
+    syncHeaderCounts();
+  });
+  shopDetailWish.addEventListener("click", function() {
+    var list = getWishlist();
+    var i = list.indexOf(shopCurrentName);
+    if (i >= 0) {
+      list.splice(i, 1);
+      saveWishlist(list);
+      shopDetailWish.textContent = "Simpan ke Wishlist";
+      shopDetailWish.classList.remove("added");
+      shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> dihapus dari Wishlist.";
+    } else {
+      list.push(shopCurrentName);
+      saveWishlist(list);
+      shopDetailWish.textContent = "Sudah di Wishlist";
+      shopDetailWish.classList.add("added");
+      shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> ditambahkan ke Wishlist.";
+    }
+    shopSyncWishBtns(shopCurrentName);
+    syncHeaderCounts();
+  });
+  document.querySelectorAll(".shop-acc-head").forEach(function(head) {
+    head.addEventListener("click", function() {
+      var body = head.parentNode.querySelector(".shop-acc-body");
+      var open = body.hidden;
+      body.hidden = !open;
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+      var mark = head.querySelector("span");
+      if (mark) mark.textContent = open ? "−" : "+";
+    });
+  });
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && shopDetailBackdrop && !shopDetailBackdrop.hidden) closeShopDetail();
+  });
+
+  /* Footer: animasi masuk saat footer terlihat, sekali saja. Koleksi menggulir
+     ke grid, Home kembali ke beranda, Artikel, Our Story, Client Care, dan
+     Privacy Policy menampilkan catatan jujur karena belum dibangun. */
+  var footerEl = document.querySelector(".footer");
+  var footerNote = document.getElementById("footerNote");
+  var shopSection = document.getElementById("shop");
+  if (footerEl) {
+    var footerShown = false;
+    var footerObserver = null;
+    if ("IntersectionObserver" in window) {
+      footerObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting && !footerShown) {
+            footerShown = true;
+            footerEl.classList.add("visible");
+            if (footerObserver) footerObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+      footerObserver.observe(footerEl);
+    } else {
+      footerEl.classList.add("visible");
+    }
+  }
+  document.querySelectorAll("[data-footer-collection]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      if (footerNote) footerNote.textContent = "";
+      if (shopSection) shopSection.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+  document.querySelectorAll("[data-footer-menu]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-footer-menu");
+      if (key === "home") {
+        window.location.href = "index.html";
+      } else if (key === "belanja") {
+        if (footerNote) footerNote.textContent = "";
+        if (shopSection) shopSection.scrollIntoView({ behavior: "smooth" });
+      } else if (key === "artikel") {
+        if (footerNote) footerNote.textContent = "Artikel akan ditambahkan di Section 10.";
+      } else if (key === "our-story") {
+        if (footerNote) footerNote.textContent = "Our Story akan ditambahkan di Section 11.";
+      } else if (key === "client-care") {
+        if (footerNote) footerNote.textContent = "Client Care akan ditambahkan di Section 11.";
+      }
+    });
+  });
+  document.querySelectorAll("[data-footer-legal]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      if (btn.getAttribute("data-footer-legal") === "privacy") {
+        if (footerNote) footerNote.textContent = "Privacy Policy akan ditambahkan.";
+      }
+    });
+  });
+  renderShopGrid();
+  syncHeaderCounts();
+</script>
+</body>
+</html>
