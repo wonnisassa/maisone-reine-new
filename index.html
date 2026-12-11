@@ -1115,6 +1115,14 @@
     .shop-grid.mosaic { gap: 16px; min-height: 300px; }
     .shop-grid.mosaic .shop-placeholder { gap: 8px; padding: 10px; }
   }
+
+  /* Section 9: placeholder gambar saja, seperti frame New Arrivals. */
+  .image-placeholder { width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+  .image-placeholder-frame { position: relative; aspect-ratio: 16 / 9; background: #EDE8E0; border: none; width: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .image-placeholder-label { position: absolute; top: 16px; left: 50%; transform: translateX(-50%); font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--taupe); z-index: 2; }
+  @media (max-width: 768px) {
+    .image-placeholder-frame { aspect-ratio: 4 / 3; }
+  }
 </style>
 </head>
 <body>
@@ -1300,6 +1308,12 @@
   <section class="shop" id="shop" aria-label="Katalog Belanja Maison Reine">
     <div class="shop-inner">
       <div class="shop-grid" id="shopGrid"></div>
+    </div>
+  </section>
+
+  <section class="image-placeholder" id="section9" aria-label="Placeholder gambar Maison Reine">
+    <div class="image-placeholder-frame">
+      <span class="image-placeholder-label">Foto / Video</span>
     </div>
   </section>
 
