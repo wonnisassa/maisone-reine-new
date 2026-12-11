@@ -1123,6 +1123,35 @@
   @media (max-width: 768px) {
     .image-placeholder-frame { aspect-ratio: 4 / 3; }
   }
+
+  /* Footer Opsi 1: Wordmark raksasa dengan animasi masuk sederhana. */
+  .footer { background: var(--ivory); padding: 72px 24px 40px; text-align: center; overflow: hidden; }
+  .footer-inner { max-width: 1400px; margin: 0 auto; }
+  .footer-line { height: 1px; background: var(--gold); width: 100%; margin: 0 auto; opacity: 0; transform: scaleX(0); transition: opacity 0.6s ease-out, transform 0.6s ease-out; }
+  .footer-wordmark { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(28px, 10.5vw, 180px); letter-spacing: 0.06em; color: var(--black); margin: 28px 0; line-height: 1; white-space: nowrap; }
+  .footer-letter { display: inline-block; opacity: 0; transform: translateY(0.6em); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+  .footer-word-space { display: inline-block; width: 0.35em; }
+  .footer-links { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 48px; text-align: left; }
+  .footer-col-title { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--taupe); margin: 0 0 16px; }
+  .footer-col a, .footer-col button { display: block; background: none; border: none; padding: 0; margin: 0 0 10px; font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--black); text-decoration: none; cursor: pointer; text-align: left; }
+  .footer-col a:hover, .footer-col button:hover { color: var(--gold); }
+  .footer-collections { opacity: 0; transform: translateX(-40px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+  .footer-social { opacity: 0; transform: translateX(40px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+  .footer-menu { opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
+  .footer-note { min-height: 18px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--taupe); margin: 32px 0 0; }
+  .footer-copy { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: var(--taupe); margin: 16px 0 0; opacity: 0; transition: opacity 0.5s ease-out; }
+  /* Saat footer terlihat: huruf naik bertahap, garis muncul, kolom masuk, lalu copyright. */
+  .footer.visible .footer-letter { opacity: 1; transform: translateY(0); }
+  .footer.visible .footer-line { opacity: 1; transform: scaleX(1); transition-delay: 0.9s; }
+  .footer.visible .footer-collections, .footer.visible .footer-social { opacity: 1; transform: translateX(0); transition-delay: 1.1s; }
+  .footer.visible .footer-menu { opacity: 1; transform: translateY(0); transition-delay: 1.25s; }
+  .footer.visible .footer-copy { opacity: 1; transition-delay: 1.4s; }
+  @media (max-width: 768px) {
+    .footer { padding: 48px 20px 32px; }
+    .footer-wordmark { margin: 20px 0; }
+    .footer-links { grid-template-columns: 1fr; gap: 28px; margin-top: 36px; text-align: center; }
+    .footer-col a, .footer-col button { text-align: center; margin-left: auto; margin-right: auto; }
+  }
 </style>
 </head>
 <body>
@@ -1322,6 +1351,37 @@
       <span class="image-placeholder-label">Foto / Video</span>
     </div>
   </section>
+
+  <footer class="footer" id="footer" aria-label="Footer Maison Reine">
+    <div class="footer-inner">
+      <div class="footer-line footer-line-top" aria-hidden="true"></div>
+      <h2 class="footer-wordmark" aria-label="Maison Reine"><span class="footer-letter" style="transition-delay: 0ms;">M</span><span class="footer-letter" style="transition-delay: 70ms;">A</span><span class="footer-letter" style="transition-delay: 140ms;">I</span><span class="footer-letter" style="transition-delay: 210ms;">S</span><span class="footer-letter" style="transition-delay: 280ms;">O</span><span class="footer-letter" style="transition-delay: 350ms;">N</span><span class="footer-word-space" aria-hidden="true"></span><span class="footer-letter" style="transition-delay: 420ms;">R</span><span class="footer-letter" style="transition-delay: 490ms;">E</span><span class="footer-letter" style="transition-delay: 560ms;">I</span><span class="footer-letter" style="transition-delay: 630ms;">N</span><span class="footer-letter" style="transition-delay: 700ms;">E</span></h2>
+      <div class="footer-line footer-line-bottom" aria-hidden="true"></div>
+      <div class="footer-links">
+        <div class="footer-col footer-collections">
+          <p class="footer-col-title">Koleksi</p>
+          <button type="button" data-footer-collection="Atelier">Atelier</button>
+          <button type="button" data-footer-collection="Muse">Muse</button>
+          <button type="button" data-footer-collection="Voyage">Voyage</button>
+        </div>
+        <div class="footer-col footer-menu">
+          <p class="footer-col-title">Menu</p>
+          <button type="button" data-footer-menu="home">Home</button>
+          <button type="button" data-footer-menu="belanja">Belanja</button>
+          <button type="button" data-footer-menu="artikel">Artikel</button>
+          <button type="button" data-footer-menu="our-story">Our Story</button>
+          <button type="button" data-footer-menu="client-care">Client Care</button>
+        </div>
+        <div class="footer-col footer-social">
+          <p class="footer-col-title">Ikuti Kami</p>
+          <a href="https://instagram.com/maisonreine" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://wa.me/62882007282358" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+      <p class="footer-note" id="footerNote" aria-live="polite"></p>
+      <p class="footer-copy">&copy; 2026 Maison Reine. The Art of Quiet Luxury.</p>
+    </div>
+  </footer>
 
   <div class="shop-detail-backdrop" id="shopDetailBackdrop" hidden>
     <div class="shop-detail" role="dialog" aria-modal="true" aria-labelledby="shopDetailName">
@@ -2427,6 +2487,55 @@
         menuDrawerNote.textContent = "Our Story akan ditambahkan di Section 11.";
       } else if (key === "client-care") {
         menuDrawerNote.textContent = "Client Care akan ditambahkan di Section 11.";
+      }
+    });
+  });
+
+  /* Footer Opsi 1: animasi masuk saat footer terlihat, sekali saja.
+     Huruf wordmark naik bertahap, garis muncul, koleksi dan sosmed dari
+     kanan kiri, menu dari bawah. */
+  var footerEl = document.querySelector(".footer");
+  if (footerEl) {
+    if ("IntersectionObserver" in window) {
+      var footerObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            footerObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      footerObserver.observe(footerEl);
+    } else {
+      footerEl.classList.add("visible");
+    }
+  }
+
+  /* Footer: koleksi menggulir ke katalog, menu seperti drawer.
+     Artikel, Our Story, dan Client Care belum dibangun, jadi kliknya
+     menampilkan catatan jujur di footer. */
+  var footerNote = document.getElementById("footerNote");
+  document.querySelectorAll("[data-footer-collection]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      if (footerNote) footerNote.textContent = "";
+      if (shopSection) shopSection.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+  document.querySelectorAll("[data-footer-menu]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var key = btn.getAttribute("data-footer-menu");
+      if (key === "home") {
+        if (footerNote) footerNote.textContent = "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (key === "belanja") {
+        if (footerNote) footerNote.textContent = "";
+        if (shopSection) shopSection.scrollIntoView({ behavior: "smooth" });
+      } else if (key === "artikel") {
+        if (footerNote) footerNote.textContent = "Artikel akan ditambahkan di Section 10.";
+      } else if (key === "our-story") {
+        if (footerNote) footerNote.textContent = "Our Story akan ditambahkan di Section 11.";
+      } else if (key === "client-care") {
+        if (footerNote) footerNote.textContent = "Client Care akan ditambahkan di Section 11.";
       }
     });
   });
