@@ -486,17 +486,21 @@
     width: 100%; height: 100%;
     object-fit: cover;
   }
+  /* Video Inside the Atelier: lapisan gelap tipis supaya judul tetap terbaca */
+  .discover-frame::after {
+    content: "";
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(to bottom, rgba(17,17,17,0.30), rgba(17,17,17,0.10) 45%, rgba(17,17,17,0.30));
+    pointer-events: none;
+  }
   .discover-frame-text {
     position: relative; z-index: 2;
     padding: 24px;
+    color: var(--ivory);
+    text-shadow: 0 2px 24px rgba(17,17,17,0.45);
+    pointer-events: none;
   }
-  .discover-frame-label {
-    position: absolute; top: 16px; left: 50%;
-    transform: translateX(-50%);
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase;
-    color: var(--taupe); z-index: 2;
-  }
+  .discover-frame .discover-eyebrow { color: #E9D8B4; }
   .discover-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -1391,7 +1395,7 @@
   <section class="new-arrivals" id="new-arrivals" aria-label="New Arrivals Maison Reine">
     <div class="new-arrivals-inner">
       <div class="new-arrivals-frame">
-        <video id="exploreVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-video/explore-fresh-designs.jpg" aria-label="Video Explore Fresh Designs Today">
+        <video class="frame-video" id="exploreVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-video/explore-fresh-designs.jpg" aria-label="Video Explore Fresh Designs Today">
           <source src="assets/hero-video/explore-fresh-designs.mp4" type="video/mp4">
         </video>
         <div class="new-arrivals-frame-text">
@@ -1427,11 +1431,12 @@
   <section class="discover" id="discover" aria-label="Discover the Look Maison Reine">
     <div class="discover-inner">
       <div class="discover-frame">
-        <span class="discover-frame-label">Foto / Video</span>
+        <video class="frame-video" id="atelierVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-video/cut-and-stitched-by-hand.jpg" aria-label="Video Inside the Atelier, Cut and Stitched by Hand">
+          <source src="assets/hero-video/cut-and-stitched-by-hand.mp4" type="video/mp4">
+        </video>
         <div class="discover-frame-text">
-          <p class="discover-eyebrow">Discover the Look</p>
-          <h2>Styled to Be Worn Together</h2>
-          <p class="discover-sub">Tiga look, dipadukan untuk dipakai bersama. Seperti New Arrivals, grid hanya menampilkan foto dan hati wishlist. Nama look dan Shop the Look muncul setelah look diklik.</p>
+          <p class="discover-eyebrow">Inside the Atelier</p>
+          <h2>Cut and Stitched by Hand</h2>
         </div>
       </div>
       <div class="discover-grid">
@@ -3060,16 +3065,17 @@
     });
   }
 
-  /* Video Explore Fresh Designs Today hanya berputar saat terlihat di layar. */
-  var exploreVideo = document.getElementById("exploreVideo");
-  if (exploreVideo && "IntersectionObserver" in window) {
-    var exploreVideoObserver = new IntersectionObserver(function(entries) {
+  /* Video frame section hanya berputar saat terlihat di layar. */
+  if ("IntersectionObserver" in window) {
+    var frameVideoObserver = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
-        if (entry.isIntersecting) { var p = exploreVideo.play(); if (p && p.catch) p.catch(function() {}); }
-        else exploreVideo.pause();
+        if (entry.isIntersecting) { var p = entry.target.play(); if (p && p.catch) p.catch(function() {}); }
+        else entry.target.pause();
       });
     }, { threshold: 0.05 });
-    exploreVideoObserver.observe(exploreVideo);
+    document.querySelectorAll(".frame-video").forEach(function(video) {
+      frameVideoObserver.observe(video);
+    });
   }
 
   /* Zoom foto mengikuti scroll di frame layar penuh (Creations, Gift, Mix and Match).
