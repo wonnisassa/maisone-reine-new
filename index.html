@@ -1537,7 +1537,7 @@
 
   function tick(now) {
     if (dragging) {
-      pos += (dragTargetPos - pos) * 0.5;
+      pos += (dragTargetPos - pos) * 0.65;
       if (Math.abs(dragTargetPos - pos) < 0.0005) pos = dragTargetPos;
       render();
       requestAnimationFrame(tick);
@@ -1564,13 +1564,17 @@
   document.getElementById("prevBtn").addEventListener("click", function() { move(-1); pauseAuto(); });
 
   var isDown = false;
+  var captured = false;
   var startX = 0;
   var startPos = 3;
   var dragDx = 0;
   var lastX = 0, lastT = 0, velocity = 0;
   carousel.addEventListener("pointerdown", function(e) {
+    /* Tekan tombol panah bukan awal drag, supaya klik panah tetap bekerja. */
+    if (e.target.closest && e.target.closest(".nav")) return;
     isDown = true;
     dragging = true;
+    captured = false;
     dragMoved = false;
     startX = e.clientX;
     startPos = pos;
@@ -1581,7 +1585,6 @@
     lastT = performance.now();
     stopAuto();
     carousel.classList.add("dragging");
-    carousel.setPointerCapture(e.pointerId);
     if (!animating) {
       animating = true;
       requestAnimationFrame(tick);
@@ -1590,7 +1593,15 @@
   carousel.addEventListener("pointermove", function(e) {
     if (!isDown) return;
     dragDx = e.clientX - startX;
-    if (Math.abs(dragDx) > 8) dragMoved = true;
+    if (Math.abs(dragDx) > 8) {
+      dragMoved = true;
+      /* Tangkap pointer hanya setelah benar-benar menggeser, supaya klik
+         kartu samping tetap terdaftar sebagai klik, bukan tertahan drag. */
+      if (!captured) {
+        captured = true;
+        try { carousel.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+    }
     var now = performance.now();
     var dt = now - lastT;
     if (dt > 0) {
