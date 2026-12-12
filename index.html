@@ -457,7 +457,7 @@
 
     background: var(--ivory);
     color: var(--black);
-    padding: 0 24px 90px;
+    padding: 0 24px 0;
     border-top: 1px solid #EFE9E0;
   }
   .discover-inner { max-width: 1200px; margin: 0 auto; }
@@ -568,7 +568,7 @@
       url("assets/ring/ring-bg-model-room-deep-floor.webp") center bottom / auto 135% no-repeat;
     background-color: #F4E9D2;
     color: var(--black);
-    padding: 30px 18px 36px;
+    padding: 12px 18px 18px;
     border-top: 1px solid #EFE9E0;
     overflow: hidden;
   }
@@ -1342,7 +1342,8 @@
   /* SECTION KUTIPAN setelah grid katalog: background gradasi taupe gelap dan
      tali ornamen vertikal di atas dan bawah teks, seperti gambar referensi. */
   .quote-section {
-    position: relative; z-index: 7;
+    position: relative; z-index: 8;
+    box-shadow: 0 28px 56px rgba(17,17,17,0.38);
     width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
     min-height: 72vh;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -1365,7 +1366,8 @@
   }
   .quote-line { display: block; }
   .quote-reveal { opacity: 0; }
-  .quote-section.visible .quote-reveal {
+  .quote-section.visible .quote-reveal,
+  .photo-section.visible .quote-reveal {
     animation: quoteReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--d, 0s);
   }
@@ -1377,6 +1379,34 @@
     .quote-section { min-height: 60vh; padding: 70px 22px; }
     .quote-text { margin: 34px 0; }
   }
+  .photo-section {
+    position: relative; z-index: 7;
+    width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+    min-height: 92vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+    background: #111111;
+  }
+  .photo-section img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 62%; display: block;
+  }
+  .photo-section::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 62% 46% at 50% 50%, rgba(17,17,17,0.52), rgba(17,17,17,0.08) 72%);
+  }
+  .photo-section-text { position: relative; z-index: 2; color: #FAF7F2; padding: 24px; }
+  .photo-section-eyebrow {
+    font-family: Arial, Helvetica, sans-serif; font-size: 11px;
+    letter-spacing: 0.42em; text-transform: uppercase; color: var(--champagne);
+    margin: 0 0 18px;
+  }
+  .photo-section-text h2 {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: clamp(42px, 6vw, 84px); font-weight: 500; line-height: 1.05; margin: 0;
+    text-shadow: 0 4px 28px rgba(0,0,0,0.55);
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .quote-reveal { opacity: 1; }
     .quote-section.visible .quote-reveal { animation: none; }
@@ -1453,10 +1483,6 @@
         <video class="frame-video" id="exploreVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-video/explore-fresh-designs.jpg" aria-label="Video Explore Fresh Designs Today">
           <source src="assets/hero-video/explore-fresh-designs.mp4" type="video/mp4">
         </video>
-        <div class="new-arrivals-frame-text">
-          <p class="new-arrivals-eyebrow">New Arrivals</p>
-          <h2>Explore Fresh Designs Today</h2>
-        </div>
       </div>
       <div class="new-arrivals-grid">
         <article class="product-card" data-product="Aurelia Pleated Gown" data-price="Rp1.100.000" data-collection="Atelier" tabindex="0">
@@ -1464,7 +1490,6 @@
             <img src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Aurelia Pleated Gown">
             <button class="wishlist-btn" data-product="Aurelia Pleated Gown" aria-label="Tambah Aurelia Pleated Gown ke Wishlist">&#9825;</button>
           </div>
-          <span class="product-discover" id="newArrivalsMore">Discover More New Arrivals &gt;</span>
         </article>
         <article class="product-card" data-product="Lumiere Cape Dress" data-price="Rp1.200.000" data-collection="Muse" tabindex="0">
           <div class="product-photo">
@@ -1479,7 +1504,6 @@
           </div>
         </article>
       </div>
-      <p class="new-arrivals-note" id="newArrivalsNote">Klik produk untuk melihat detailnya di Section 8.</p>
     </div>
   </section>
 
@@ -1489,10 +1513,6 @@
         <video class="frame-video" id="atelierVideo" autoplay muted loop playsinline preload="auto" poster="assets/hero-video/cut-and-stitched-by-hand.jpg" aria-label="Video Inside the Atelier, Cut and Stitched by Hand">
           <source src="assets/hero-video/cut-and-stitched-by-hand.mp4" type="video/mp4">
         </video>
-        <div class="discover-frame-text">
-          <p class="discover-eyebrow">Inside the Atelier</p>
-          <h2>Cut and Stitched by Hand</h2>
-        </div>
       </div>
       <div class="discover-grid">
         <article class="product-card look-card" data-look="Sculpted Peplum Ensemble" data-items="Sculpted Peplum Ensemble" tabindex="0">
@@ -1514,16 +1534,11 @@
           </div>
         </article>
       </div>
-      <span class="discover-more" id="discoverMore">Discover More Looks &gt;</span>
-      <p class="discover-note" id="discoverNote">Klik look untuk melihat Shop the Look.</p>
     </div>
   </section>
 
   <section class="ring" id="ring" aria-label="Shop the Look Maison Reine">
     <div class="ring-inner">
-      <p class="ring-eyebrow">Shop the Look</p>
-      <h2>Turn the Ring</h2>
-      <p class="ring-sub">Putar cincin untuk menjelajah lima look, ketuk model untuk belanja tiap look.</p>
       <div class="ring-stage" id="ringStage">
         <div class="ring-disc-side" aria-hidden="true"></div>
         <div class="ring-disc" aria-hidden="true"></div>
@@ -1613,9 +1628,11 @@
     <svg class="quote-thread quote-reveal" style="--d:1.05s" viewBox="0 0 20 52" aria-hidden="true"><path d="M10 0 C16 9, 4 17, 10 26 C16 35, 4 43, 10 52" fill="none" stroke="rgba(250,247,242,0.85)" stroke-width="1"/><path d="M10 0 C4 9, 16 17, 10 26 C4 35, 16 43, 10 52" fill="none" stroke="rgba(250,247,242,0.85)" stroke-width="1"/></svg>
   </section>
 
-  <section class="image-placeholder" id="section10" aria-label="Placeholder gambar Maison Reine">
-    <div class="image-placeholder-frame">
-      <span class="image-placeholder-label">Foto / Video</span>
+  <section class="photo-section" id="section10" aria-label="Step Into Elegance Maison Reine">
+    <img src="assets/red-carpet.webp" alt="Langkah elegan di karpet merah Maison Reine">
+    <div class="photo-section-text">
+      <p class="photo-section-eyebrow quote-reveal" style="--d:.1s">Maison Reine</p>
+      <h2 class="quote-reveal" style="--d:.3s">Step Into Elegance</h2>
     </div>
   </section>
 
@@ -1971,8 +1988,8 @@
       if (!noteEl) noteEl = newArrivalsNote;
       var list = getWishlist();
       var i = list.indexOf(name);
-      if (i === -1) { list.push(name); btn.classList.add("active"); btn.innerHTML = "&#9829;"; noteEl.innerHTML = "<strong>" + name + "</strong> ditambahkan ke Wishlist."; }
-      else { list.splice(i, 1); btn.classList.remove("active"); btn.innerHTML = "&#9825;"; noteEl.innerHTML = "<strong>" + name + "</strong> dihapus dari Wishlist."; }
+      if (i === -1) { list.push(name); btn.classList.add("active"); btn.innerHTML = "&#9829;"; if (noteEl) noteEl.innerHTML = "<strong>" + name + "</strong> ditambahkan ke Wishlist."; }
+      else { list.splice(i, 1); btn.classList.remove("active"); btn.innerHTML = "&#9825;"; if (noteEl) noteEl.innerHTML = "<strong>" + name + "</strong> dihapus dari Wishlist."; }
       saveWishlist(list);
     });
   });
@@ -1981,13 +1998,14 @@
       var name = card.getAttribute("data-product");
       var price = card.getAttribute("data-price");
       try { localStorage.setItem("maison-reine-product", name); } catch (e) {}
-      newArrivalsNote.innerHTML = "<strong>" + name + "</strong>, " + price + ".";
+      if (newArrivalsNote) newArrivalsNote.innerHTML = "<strong>" + name + "</strong>, " + price + ".";
       openShopDetail(name);
     }
     card.addEventListener("click", openProduct);
     card.addEventListener("keydown", function(e) { if (e.key === "Enter") openProduct(); });
   });
-  document.getElementById("newArrivalsMore").addEventListener("click", function(e) {
+  var newArrivalsMore = document.getElementById("newArrivalsMore");
+  if (newArrivalsMore) newArrivalsMore.addEventListener("click", function(e) {
     e.stopPropagation();
     var shopEl = document.getElementById("shop");
     if (shopEl) shopEl.scrollIntoView({ behavior: "smooth" });
@@ -2001,13 +2019,14 @@
       var items = card.getAttribute("data-items");
       try { localStorage.setItem("maison-reine-look", name); } catch (e) {}
       try { localStorage.setItem("maison-reine-product", name); } catch (e) {}
-      discoverNote.innerHTML = "Look <strong>" + name + "</strong>. Shop the Look: " + items + ".";
+      if (discoverNote) discoverNote.innerHTML = "Look <strong>" + name + "</strong>. Shop the Look: " + items + ".";
       openShopDetail(name);
     }
     card.addEventListener("click", openLook);
     card.addEventListener("keydown", function(e) { if (e.key === "Enter") openLook(); });
   });
-  document.getElementById("discoverMore").addEventListener("click", function() {
+  var discoverMore = document.getElementById("discoverMore");
+  if (discoverMore) discoverMore.addEventListener("click", function() {
     var shopEl = document.getElementById("shop");
     if (shopEl) shopEl.scrollIntoView({ behavior: "smooth" });
   });
@@ -3041,18 +3060,21 @@
 
   /* Reveal teks section kutipan saat masuk layar. */
   var quoteSection = document.getElementById("section9");
+  var photoSection = document.getElementById("section10");
   if (quoteSection && "IntersectionObserver" in window) {
     var quoteObserver = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
-          quoteSection.classList.add("visible");
-          quoteObserver.unobserve(quoteSection);
+          entry.target.classList.add("visible");
+          quoteObserver.unobserve(entry.target);
         }
       });
     }, { threshold: 0.55, rootMargin: "0px 0px -12% 0px" });
     quoteObserver.observe(quoteSection);
-  } else if (quoteSection) {
-    quoteSection.classList.add("visible");
+    if (photoSection) quoteObserver.observe(photoSection);
+  } else {
+    if (quoteSection) quoteSection.classList.add("visible");
+    if (photoSection) photoSection.classList.add("visible");
   }
 
   /* Header mengikuti scroll: berubah ivory saat section terang mencapai atas. */
