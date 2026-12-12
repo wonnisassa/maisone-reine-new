@@ -82,11 +82,26 @@
     color: var(--black);
     padding: 12px 24px 10px;
   }
-  .header.scrolled .burger span { background: var(--black); }
+  /* Shadow tipis supaya header tanpa background tidak terlalu menyatu dengan foto. */
+  .header .menu, .header .logo-text {
+    text-shadow: 0 1px 10px rgba(0,0,0,0.5);
+    transition: text-shadow 0.35s ease;
+  }
+  .header .logo-crown, .header .bag-icon svg {
+    filter: drop-shadow(0 1px 6px rgba(0,0,0,0.5));
+    transition: filter 0.35s ease, width 0.35s ease;
+  }
+  .header .burger span { box-shadow: 0 1px 6px rgba(0,0,0,0.5); }
+  .header.scrolled .menu, .header.scrolled .logo-text {
+    text-shadow: 0 1px 10px rgba(250,247,242,0.95), 0 0 3px rgba(250,247,242,0.9);
+  }
+  .header.scrolled .logo-crown, .header.scrolled .bag-icon svg {
+    filter: drop-shadow(0 1px 6px rgba(250,247,242,0.95));
+  }
+  .header.scrolled .burger span { background: var(--black); box-shadow: 0 1px 6px rgba(250,247,242,0.95); }
   .header.scrolled .bag-icon { color: var(--black); }
   .header.scrolled .bag-icon:hover { color: var(--gold); }
   .header.scrolled .logo-crown { width: 38px; color: var(--gold); }
-  .logo-crown { transition: width 0.35s ease; }
   .menu, .header-icons {
     font-family: Arial, Helvetica, sans-serif;
     font-size: 12px;
