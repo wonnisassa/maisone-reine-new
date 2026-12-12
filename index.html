@@ -121,7 +121,6 @@
     width: 100%;
     height: 190px;
   }
-  .stage.no-anim .card { transition: none; }
   .card {
     position: absolute;
     left: 50%; top: 50%;
@@ -132,7 +131,7 @@
     overflow: hidden;
     cursor: pointer;
     background: #111;
-    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.9s ease, border-color 0.9s ease, box-shadow 0.9s ease;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
     will-change: transform, opacity;
   }
   .card img {
@@ -1449,9 +1448,16 @@
 
   var stage = document.getElementById("stage");
   var carousel = document.getElementById("carousel");
-  var centerIndex = 3;
   var offsets = [-344, -236, -128, 0, 128, 236, 344];
-  var prevRaw = looks.map(function(_, i) { return i - centerIndex; });
+  /* Posisi kontinu: bilangan bulat berarti kartu itu tepat di tengah.
+     Animasi memakai requestAnimationFrame agar geseran dan snap mulus,
+     tidak kaku seperti transisi CSS tetap. */
+  var pos = 3;
+  var targetPos = 3;
+  var animating = false;
+  var dragging = false;
+  var dragTargetPos = 3;
+  var animFrom = 3, animTo = 3, animStart = 0, animDur = 600;
 
   function smoothValue(absX, points) {
     if (absX <= points[0][0]) return points[0][1];
@@ -1467,6 +1473,19 @@
   var scalePoints = [[0, 1.18], [128, 1.0], [236, 0.88], [344, 0.76], [500, 0.6]];
   var opacityPoints = [[0, 1], [128, 0.92], [236, 0.78], [344, 0.6], [500, 0.45]];
 
+  function offsetFor(raw) {
+    if (raw <= -3) return -344 + (raw + 3) * 108;
+    if (raw >= 3) return 344 + (raw - 3) * 108;
+    var lo = Math.floor(raw);
+    var frac = raw - lo;
+    return offsets[lo + 3] + (offsets[lo + 4] - offsets[lo + 3]) * frac;
+  }
+  function wrapRawF(raw) {
+    while (raw > 3.5) raw -= 7;
+    while (raw < -3.5) raw += 7;
+    return raw;
+  }
+
   var dragMoved = false;
   var els = looks.map(function(look, idx) {
     var div = document.createElement("div");
@@ -1478,47 +1497,67 @@
     div.appendChild(img);
     div.addEventListener("click", function() {
       if (dragMoved) return;
-      centerIndex = idx;
-      render(0);
+      var base = Math.round((pos - idx) / 7) * 7 + idx;
+      animateTo(base);
       pauseAuto();
     });
     stage.appendChild(div);
     return div;
   });
 
-  function wrapRaw(raw) {
-    while (raw > 3) raw -= 7;
-    while (raw < -3) raw += 7;
-    return raw;
-  }
-
-  function render(extraDx, animate) {
-    if (animate === false) stage.classList.add("no-anim");
-    else stage.classList.remove("no-anim");
+  function render() {
     els.forEach(function(el, idx) {
-      var raw = wrapRaw(idx - centerIndex);
-      var offset = offsets[raw + 3] + (extraDx || 0);
+      var raw = wrapRawF(idx - pos);
+      var offset = offsetFor(raw);
       var absX = Math.abs(offset);
       var scale = smoothValue(absX, scalePoints);
       var opacity = smoothValue(absX, opacityPoints);
       var lift = -8 * Math.max(0, 1 - absX / 128);
-      var wrapped = Math.abs(raw - prevRaw[idx]) > 3;
-      if (wrapped) el.style.transition = "none";
-      el.style.transform = "translateX(" + offset + "px) translateY(" + lift.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
+      el.style.transform = "translateX(" + offset.toFixed(1) + "px) translateY(" + lift.toFixed(1) + "px) scale(" + scale.toFixed(3) + ")";
       el.style.opacity = opacity.toFixed(3);
       el.style.zIndex = Math.round(100 - absX);
       el.classList.toggle("active", absX < 64);
-      if (wrapped) {
-        void el.offsetWidth;
-        el.style.transition = "";
-      }
-      prevRaw[idx] = raw;
     });
   }
 
+  function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+
+  function animateTo(target) {
+    animFrom = pos;
+    animTo = target;
+    targetPos = target;
+    var dist = Math.abs(target - pos);
+    animDur = Math.min(850, Math.max(320, dist * 520));
+    animStart = performance.now();
+    if (!animating) {
+      animating = true;
+      requestAnimationFrame(tick);
+    }
+  }
+
+  function tick(now) {
+    if (dragging) {
+      pos += (dragTargetPos - pos) * 0.5;
+      if (Math.abs(dragTargetPos - pos) < 0.0005) pos = dragTargetPos;
+      render();
+      requestAnimationFrame(tick);
+      return;
+    }
+    var t = Math.min(1, (now - animStart) / animDur);
+    pos = animFrom + (animTo - animFrom) * easeOutCubic(t);
+    render();
+    if (t < 1) {
+      requestAnimationFrame(tick);
+    } else {
+      pos = ((animTo % 7) + 7) % 7;
+      targetPos = pos;
+      render();
+      animating = false;
+    }
+  }
+
   function move(step) {
-    centerIndex = (centerIndex + step + 7) % 7;
-    render(0);
+    animateTo(Math.round(targetPos) + step);
   }
 
   document.getElementById("nextBtn").addEventListener("click", function() { move(1); pauseAuto(); });
@@ -1526,34 +1565,55 @@
 
   var isDown = false;
   var startX = 0;
+  var startPos = 3;
   var dragDx = 0;
+  var lastX = 0, lastT = 0, velocity = 0;
   carousel.addEventListener("pointerdown", function(e) {
     isDown = true;
+    dragging = true;
     dragMoved = false;
     startX = e.clientX;
+    startPos = pos;
+    dragTargetPos = pos;
     dragDx = 0;
+    velocity = 0;
+    lastX = e.clientX;
+    lastT = performance.now();
     stopAuto();
     carousel.classList.add("dragging");
     carousel.setPointerCapture(e.pointerId);
+    if (!animating) {
+      animating = true;
+      requestAnimationFrame(tick);
+    }
   });
   carousel.addEventListener("pointermove", function(e) {
     if (!isDown) return;
     dragDx = e.clientX - startX;
     if (Math.abs(dragDx) > 8) dragMoved = true;
-    render(dragDx, false);
+    var now = performance.now();
+    var dt = now - lastT;
+    if (dt > 0) {
+      var instVel = -((e.clientX - lastX) / 128) / dt;
+      velocity = velocity * 0.7 + instVel * 0.3;
+    }
+    lastX = e.clientX;
+    lastT = now;
+    dragTargetPos = startPos - dragDx / 128;
   });
   function endDrag() {
     if (!isDown) return;
     isDown = false;
+    dragging = false;
     carousel.classList.remove("dragging");
-    var steps = Math.round(Math.abs(dragDx) / 110);
-    if (steps > 0) {
-      if (dragDx < 0) move(steps);
-      else move(-steps);
-    } else {
-      render(0);
-    }
-    dragDx = 0;
+    var vel = (performance.now() - lastT > 90) ? 0 : velocity;
+    var projected = dragTargetPos + vel * 140;
+    var target = Math.round(projected);
+    var maxStep = 3;
+    var fromRound = Math.round(startPos);
+    if (target > fromRound + maxStep) target = fromRound + maxStep;
+    if (target < fromRound - maxStep) target = fromRound - maxStep;
+    animateTo(target);
     pauseAuto();
     setTimeout(function() { dragMoved = false; }, 60);
   }
@@ -1564,7 +1624,7 @@
   var resumeTimer = null;
   function startAuto() {
     stopAuto();
-    timer = setInterval(function() { move(1); }, 4500);
+    timer = setInterval(function() { if (!dragging) move(1); }, 4500);
   }
   function stopAuto() {
     if (timer) { clearInterval(timer); timer = null; }
