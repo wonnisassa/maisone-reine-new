@@ -56,6 +56,73 @@
     box-sizing: border-box;
   }
 
+  /* CHECKOUT SIDEBAR - dibuka dari ikon tas, panel muncul dari arah ikon tas
+     seperti menu Brunello Cucinelli. Checkout hanya via WhatsApp. */
+  .checkout-backdrop {
+    position: fixed; inset: 0; z-index: 72;
+    background: rgba(17,17,17,0.5);
+    opacity: 0; visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+  .checkout-backdrop.open {
+    opacity: 1; visibility: visible;
+    transition: opacity 0.4s ease;
+  }
+  .checkout-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 73;
+    width: min(380px, 88vw);
+    background: var(--ivory); color: var(--black);
+    padding: 28px 28px 24px;
+    display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translate(32px, -16px) scale(0.96);
+    transform-origin: calc(100% - 40px) 40px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s linear 0.45s;
+  }
+  .checkout-drawer.open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translate(0, 0) scale(1);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  }
+  .checkout-close {
+    position: absolute; top: 12px; right: 16px;
+    background: none; border: none; font-size: 26px; line-height: 1;
+    color: var(--taupe); cursor: pointer;
+  }
+  .checkout-close:hover { color: var(--black); }
+  .checkout-title { font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--taupe); margin: 8px 0 8px; }
+  .checkout-items { flex: 1; overflow-y: auto; }
+  .checkout-item {
+    display: flex; gap: 14px; align-items: center;
+    padding: 14px 0; border-bottom: 1px solid rgba(185,151,91,0.35);
+    opacity: 0; transform: translateY(14px);
+    transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .checkout-drawer.open .checkout-item { opacity: 1; transform: translateY(0); }
+  .checkout-item img { width: 56px; height: 72px; object-fit: cover; display: block; background: #EDE8E0; flex-shrink: 0; }
+  .checkout-item-info { flex: 1; }
+  .checkout-item-name { font-family: Georgia, 'Times New Roman', serif; font-size: 17px; line-height: 1.35; }
+  .checkout-item-price { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--gold); margin-top: 4px; }
+  .checkout-remove { background: none; border: none; font-size: 20px; line-height: 1; color: var(--taupe); cursor: pointer; padding: 4px; }
+  .checkout-remove:hover { color: var(--black); }
+  .checkout-empty { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--taupe); line-height: 1.6; padding: 14px 0; }
+  .checkout-footer { padding-top: 18px; }
+  .checkout-total {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .checkout-total strong { font-family: Georgia, 'Times New Roman', serif; font-size: 20px; letter-spacing: normal; text-transform: none; }
+  .checkout-wa {
+    display: block; text-align: center;
+    background: var(--black); color: var(--ivory);
+    padding: 16px; border-radius: 999px;
+    font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.25s ease;
+  }
+  .checkout-wa:hover { background: var(--gold); }
+  .checkout-note { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: var(--taupe); line-height: 1.6; margin-top: 14px; text-align: center; }
+
   /* Grid belanja rata seperti marketplace: tiap sel menempel, hanya garis
      tipis sebagai batas. Nama dan harga muncul saat hover dengan animasi
      seperti Find the ideal gift. Klik kartu membuka popup detail. */
@@ -273,9 +340,21 @@
     <a href="index.html">&larr; Beranda</a>
     <a class="page-header-brand" href="index.html">MAISON REINE</a>
     <div class="page-header-right">
-      <span class="bag-icon" role="img" aria-label="Tas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="bag-count" id="headerCart">0</span></span>
+      <span class="bag-icon" id="bagBtn" role="button" tabindex="0" aria-label="Buka tas belanja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="bag-count" id="headerCart">0</span></span>
     </div>
   </header>
+
+  <div class="checkout-backdrop" id="checkoutBackdrop"></div>
+  <aside class="checkout-drawer" id="checkoutDrawer" aria-label="Checkout Maison Reine">
+    <button class="checkout-close" id="checkoutClose" type="button" aria-label="Tutup checkout">&times;</button>
+    <p class="checkout-title">Tas Belanja</p>
+    <div class="checkout-items" id="checkoutItems"></div>
+    <div class="checkout-footer" id="checkoutFooter">
+      <div class="checkout-total"><span>Total</span><strong id="checkoutTotal">Rp0</strong></div>
+      <a class="checkout-wa" id="checkoutWa" href="https://wa.me/62882007282358" target="_blank" rel="noopener">Checkout via WhatsApp</a>
+      <p class="checkout-note">Checkout hanya via WhatsApp. Pembayaran dan pengiriman dikonfirmasi langsung dengan Maison Reine.</p>
+    </div>
+  </aside>
 
   <main>
     <section class="shop" id="shop" aria-label="Belanja Maison Reine">
@@ -385,6 +464,104 @@
       c.style.display = n > 0 ? "flex" : "none";
     }
   }
+
+  /* Checkout sidebar dari ikon tas: daftar isi tas, total, checkout hanya via WhatsApp.
+     Katalog dilengkapi produk ring dari halaman utama agar isi tas dari sana tetap terbaca. */
+  var checkoutCatalog = {};
+  giftProducts.forEach(function(p) { checkoutCatalog[p.name] = p; });
+  [
+    { name: "Bordeaux Pleated Gown", price: "Rp1.100.000", photo: "assets/ring/bordeaux-front.webp" },
+    { name: "Emerald Cape Dress", price: "Rp1.200.000", photo: "assets/ring/emerald-front.webp" },
+    { name: "Midnight Sculpted Ensemble", price: "Rp1.150.000", photo: "assets/ring/midnight-front.webp" },
+    { name: "Rose Asymmetric Jumpsuit", price: "Rp1.150.000", photo: "assets/ring/rose-front.webp" }
+  ].forEach(function(p) { if (!checkoutCatalog[p.name]) checkoutCatalog[p.name] = p; });
+  var checkoutBackdrop = document.getElementById("checkoutBackdrop");
+  var checkoutDrawer = document.getElementById("checkoutDrawer");
+  var checkoutItemsEl = document.getElementById("checkoutItems");
+  var checkoutFooterEl = document.getElementById("checkoutFooter");
+  var checkoutTotalEl = document.getElementById("checkoutTotal");
+  var checkoutWaEl = document.getElementById("checkoutWa");
+  function checkoutParsePrice(text) { return parseInt(String(text).replace(/[^0-9]/g, ""), 10) || 0; }
+  function checkoutFormatPrice(n) { return "Rp" + n.toLocaleString("id-ID"); }
+  function renderCheckout() {
+    var cart = shopGetCart();
+    checkoutItemsEl.innerHTML = "";
+    var total = 0;
+    var lines = [];
+    if (!cart.length) {
+      var empty = document.createElement("p");
+      empty.className = "checkout-empty";
+      empty.textContent = "Tas kamu masih kosong. Tambahkan produk dari katalog, lalu checkout via WhatsApp di sini.";
+      checkoutItemsEl.appendChild(empty);
+      checkoutFooterEl.style.display = "none";
+      return;
+    }
+    checkoutFooterEl.style.display = "";
+    cart.forEach(function(name, i) {
+      var p = checkoutCatalog[name];
+      var priceText = p ? p.price : "";
+      total += checkoutParsePrice(priceText);
+      lines.push("- " + name + (priceText ? " (" + priceText + ")" : ""));
+      var row = document.createElement("div");
+      row.className = "checkout-item";
+      row.style.transitionDelay = (0.08 + i * 0.06) + "s";
+      if (p && p.photo) {
+        var img = document.createElement("img");
+        img.src = p.photo;
+        img.alt = name;
+        row.appendChild(img);
+      }
+      var info = document.createElement("div");
+      info.className = "checkout-item-info";
+      var nameEl = document.createElement("p");
+      nameEl.className = "checkout-item-name";
+      nameEl.textContent = name;
+      info.appendChild(nameEl);
+      if (priceText) {
+        var priceEl = document.createElement("p");
+        priceEl.className = "checkout-item-price";
+        priceEl.textContent = priceText;
+        info.appendChild(priceEl);
+      }
+      row.appendChild(info);
+      var removeBtn = document.createElement("button");
+      removeBtn.className = "checkout-remove";
+      removeBtn.type = "button";
+      removeBtn.innerHTML = "&times;";
+      removeBtn.setAttribute("aria-label", "Hapus " + name + " dari tas");
+      removeBtn.addEventListener("click", function() {
+        shopSaveCart(shopGetCart().filter(function(n) { return n !== name; }));
+        syncHeaderCounts();
+        renderCheckout();
+      });
+      row.appendChild(removeBtn);
+      checkoutItemsEl.appendChild(row);
+    });
+    checkoutTotalEl.textContent = checkoutFormatPrice(total);
+    var message = "Halo Maison Reine, saya ingin memesan:\n" + lines.join("\n") + "\nTotal: " + checkoutFormatPrice(total) + "\nTerima kasih.";
+    checkoutWaEl.href = "https://wa.me/62882007282358?text=" + encodeURIComponent(message);
+  }
+  function openCheckout() {
+    renderCheckout();
+    checkoutBackdrop.classList.add("open");
+    requestAnimationFrame(function() { checkoutDrawer.classList.add("open"); });
+    document.body.style.overflow = "hidden";
+  }
+  function closeCheckout() {
+    checkoutBackdrop.classList.remove("open");
+    checkoutDrawer.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  var bagBtn = document.getElementById("bagBtn");
+  if (bagBtn) {
+    bagBtn.addEventListener("click", openCheckout);
+    bagBtn.addEventListener("keydown", function(e) { if (e.key === "Enter") openCheckout(); });
+  }
+  document.getElementById("checkoutClose").addEventListener("click", closeCheckout);
+  checkoutBackdrop.addEventListener("click", closeCheckout);
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape" && checkoutDrawer.classList.contains("open")) closeCheckout();
+  });
   var shopGrid = document.getElementById("shopGrid");
   function shopFindProduct(name) {
     for (var i = 0; i < giftProducts.length; i++) {
