@@ -1456,7 +1456,6 @@
   var targetPos = 3;
   var animating = false;
   var dragging = false;
-  var dragTargetPos = 3;
   var animFrom = 3, animTo = 3, animStart = 0, animDur = 600;
 
   function smoothValue(absX, points) {
@@ -1536,13 +1535,9 @@
   }
 
   function tick(now) {
-    if (dragging) {
-      pos += (dragTargetPos - pos) * 0.65;
-      if (Math.abs(dragTargetPos - pos) < 0.0005) pos = dragTargetPos;
-      render();
-      requestAnimationFrame(tick);
-      return;
-    }
+    /* Saat menggeser, posisi mengikuti pointer langsung di pointermove,
+       jadi loop animasi berhenti dan tidak melawan gerakan jari. */
+    if (dragging) { animating = false; return; }
     var t = Math.min(1, (now - animStart) / animDur);
     pos = animFrom + (animTo - animFrom) * easeOutCubic(t);
     render();
@@ -1565,6 +1560,7 @@
 
   var isDown = false;
   var captured = false;
+  var pressedIdx = null;
   var startX = 0;
   var startPos = 3;
   var dragDx = 0;
@@ -1576,19 +1572,16 @@
     dragging = true;
     captured = false;
     dragMoved = false;
+    var cardEl = e.target.closest ? e.target.closest(".card") : null;
+    pressedIdx = cardEl ? els.indexOf(cardEl) : null;
     startX = e.clientX;
     startPos = pos;
-    dragTargetPos = pos;
     dragDx = 0;
     velocity = 0;
     lastX = e.clientX;
     lastT = performance.now();
     stopAuto();
     carousel.classList.add("dragging");
-    if (!animating) {
-      animating = true;
-      requestAnimationFrame(tick);
-    }
   });
   carousel.addEventListener("pointermove", function(e) {
     if (!isDown) return;
@@ -1610,21 +1603,30 @@
     }
     lastX = e.clientX;
     lastT = now;
-    dragTargetPos = startPos - dragDx / 128;
+    /* Ikuti pointer langsung tanpa jeda, render saat itu juga. */
+    pos = startPos - dragDx / 128;
+    render();
   });
   function endDrag() {
     if (!isDown) return;
     isDown = false;
     dragging = false;
     carousel.classList.remove("dragging");
-    var vel = (performance.now() - lastT > 90) ? 0 : velocity;
-    var projected = dragTargetPos + vel * 140;
-    var target = Math.round(projected);
-    var maxStep = 3;
-    var fromRound = Math.round(startPos);
-    if (target > fromRound + maxStep) target = fromRound + maxStep;
-    if (target < fromRound - maxStep) target = fromRound - maxStep;
-    animateTo(target);
+    if (Math.abs(dragDx) < 8 && pressedIdx !== null && pressedIdx >= 0) {
+      /* Ketuk atau klik kartu: bawa kartu itu ke tengah. */
+      var base = Math.round((pos - pressedIdx) / 7) * 7 + pressedIdx;
+      animateTo(base);
+    } else {
+      var vel = (performance.now() - lastT > 90) ? 0 : velocity;
+      var projected = pos + vel * 140;
+      var target = Math.round(projected);
+      var maxStep = 3;
+      var fromRound = Math.round(startPos);
+      if (target > fromRound + maxStep) target = fromRound + maxStep;
+      if (target < fromRound - maxStep) target = fromRound - maxStep;
+      animateTo(target);
+    }
+    pressedIdx = null;
     pauseAuto();
     setTimeout(function() { dragMoved = false; }, 60);
   }
@@ -1633,9 +1635,10 @@
 
   var timer = null;
   var resumeTimer = null;
+  var hovering = false;
   function startAuto() {
     stopAuto();
-    timer = setInterval(function() { if (!dragging) move(1); }, 4500);
+    timer = setInterval(function() { if (!dragging && !hovering) move(1); }, 4500);
   }
   function stopAuto() {
     if (timer) { clearInterval(timer); timer = null; }
@@ -1643,10 +1646,17 @@
   function pauseAuto() {
     stopAuto();
     if (resumeTimer) clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(startAuto, 8000);
+    resumeTimer = setTimeout(function() { if (!hovering) startAuto(); }, 8000);
   }
-  carousel.addEventListener("mouseenter", stopAuto);
-  carousel.addEventListener("mouseleave", startAuto);
+  carousel.addEventListener("mouseenter", function() {
+    hovering = true;
+    stopAuto();
+    if (resumeTimer) { clearTimeout(resumeTimer); resumeTimer = null; }
+  });
+  carousel.addEventListener("mouseleave", function() {
+    hovering = false;
+    startAuto();
+  });
 
   // Section 5 New Arrivals: wishlist hati dan klik produk
   var newArrivalsNote = document.getElementById("newArrivalsNote");
