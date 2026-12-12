@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maison Reine - Belanja</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Cg fill='none' stroke='%23C9A96A' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M14 22 L24 32 L32 18 L40 32 L50 22 L46 44 L18 44 Z'/%3E%3Cpath d='M18 50 H46'/%3E%3C/g%3E%3Ccircle cx='14' cy='17' r='3' fill='%23C9A96A'/%3E%3Ccircle cx='32' cy='13' r='3.4' fill='%23C9A96A'/%3E%3Ccircle cx='50' cy='17' r='3' fill='%23C9A96A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
@@ -42,6 +43,11 @@
     font-family: Georgia, 'Times New Roman', serif;
     font-size: 16px; letter-spacing: 0.42em; text-indent: 0.42em;
     color: var(--black); text-decoration: none; white-space: nowrap;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+  }
+  .page-header-brand .logo-crown {
+    width: 38px; height: auto; display: block;
+    color: var(--gold);
   }
   .page-header-right { display: flex; gap: 18px; align-items: center; }
   .bag-icon { position: relative; display: inline-flex; color: var(--black); cursor: pointer; }
@@ -347,7 +353,7 @@
 <body>
   <header class="page-header">
     <a href="index.html">&larr; Beranda</a>
-    <a class="page-header-brand" href="index.html">MAISON REINE</a>
+    <a class="page-header-brand" href="index.html"><svg class="logo-crown" viewBox="0 0 48 30" aria-hidden="true"><circle cx="7" cy="6" r="1.8" fill="currentColor"/><circle cx="24" cy="3.5" r="2" fill="currentColor"/><circle cx="41" cy="6" r="1.8" fill="currentColor"/><path d="M7 10 L15 17 L24 7 L33 17 L41 10 L38.5 23 L9.5 23 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="22.8" y="16.8" width="2.4" height="2.4" transform="rotate(45 24 18)" fill="currentColor"/><path d="M9.5 26.5 H38.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>MAISON REINE</span></a>
     <div class="page-header-right">
       <span class="bag-icon" id="bagBtn" role="button" tabindex="0" aria-label="Buka tas belanja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="bag-count" id="headerCart">0</span></span>
     </div>
