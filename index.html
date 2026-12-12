@@ -116,6 +116,18 @@
     filter: drop-shadow(0 2px 8px rgba(250,247,242,1)) drop-shadow(0 0 4px rgba(250,247,242,1));
   }
   .header.scrolled .burger span { background: var(--black); box-shadow: 0 2px 8px rgba(250,247,242,1); }
+  .header.scrolled.on-dark { color: #fff; }
+  .header.scrolled.on-dark::before { opacity: 1; }
+  .header.scrolled.on-dark::after { opacity: 0; }
+  .header.scrolled.on-dark .menu, .header.scrolled.on-dark .logo-text {
+    text-shadow: 0 2px 14px rgba(0,0,0,0.85), 0 0 4px rgba(0,0,0,0.6);
+  }
+  .header.scrolled.on-dark .logo-crown { color: var(--champagne); }
+  .header.scrolled.on-dark .logo-crown, .header.scrolled.on-dark .bag-icon svg {
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.85));
+  }
+  .header.scrolled.on-dark .bag-icon { color: #fff; }
+  .header.scrolled.on-dark .burger span { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.85); }
   .header.scrolled .bag-icon { color: var(--black); }
   .header.scrolled .bag-icon:hover { color: var(--gold); }
   .header.scrolled .logo-crown { width: 38px; color: var(--gold); }
@@ -3050,6 +3062,20 @@
   }
   window.addEventListener("scroll", syncHeaderScroll, { passive: true });
   syncHeaderScroll();
+
+  /* Header terang lagi saat section gelap berada di bawah header. */
+  if (siteHeader && "IntersectionObserver" in window) {
+    var darkSections = document.querySelectorAll(".creations, .gift, .quote-section, .footer");
+    var darkVisible = new Set();
+    var darkObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) darkVisible.add(entry.target);
+        else darkVisible.delete(entry.target);
+      });
+      siteHeader.classList.toggle("on-dark", darkVisible.size > 0);
+    }, { rootMargin: "0px 0px -82% 0px", threshold: 0 });
+    darkSections.forEach(function(section) { darkObserver.observe(section); });
+  }
 
   /* Footer Opsi 1: animasi masuk saat footer terlihat, sekali saja.
      Huruf wordmark naik bertahap, garis muncul, koleksi dan sosmed dari
