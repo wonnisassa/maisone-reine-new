@@ -82,23 +82,40 @@
     color: var(--black);
     padding: 12px 24px 10px;
   }
-  /* Shadow tipis supaya header tanpa background tidak terlalu menyatu dengan foto. */
+  /* Shadow supaya header tanpa background tidak terlalu menyatu dengan foto:
+     gradasi lembut memudar di belakang header plus shadow pada teks dan ikon. */
+  .header::before, .header::after {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 170px;
+    pointer-events: none; z-index: -1;
+    transition: opacity 0.35s ease;
+  }
+  .header::before {
+    background: linear-gradient(to bottom, rgba(0,0,0,0.38), rgba(0,0,0,0));
+    opacity: 1;
+  }
+  .header::after {
+    background: linear-gradient(to bottom, rgba(250,247,242,0.75), rgba(250,247,242,0));
+    opacity: 0;
+  }
+  .header.scrolled::before { opacity: 0; }
+  .header.scrolled::after { opacity: 1; }
   .header .menu, .header .logo-text {
-    text-shadow: 0 1px 10px rgba(0,0,0,0.5);
+    text-shadow: 0 2px 14px rgba(0,0,0,0.85), 0 0 4px rgba(0,0,0,0.6);
     transition: text-shadow 0.35s ease;
   }
   .header .logo-crown, .header .bag-icon svg {
-    filter: drop-shadow(0 1px 6px rgba(0,0,0,0.5));
+    filter: drop-shadow(0 2px 8px rgba(0,0,0,0.85));
     transition: filter 0.35s ease, width 0.35s ease;
   }
-  .header .burger span { box-shadow: 0 1px 6px rgba(0,0,0,0.5); }
+  .header .burger span { box-shadow: 0 2px 8px rgba(0,0,0,0.85); }
   .header.scrolled .menu, .header.scrolled .logo-text {
-    text-shadow: 0 1px 10px rgba(250,247,242,0.95), 0 0 3px rgba(250,247,242,0.9);
+    text-shadow: 0 2px 14px rgba(250,247,242,1), 0 0 6px rgba(250,247,242,1), 0 1px 3px rgba(250,247,242,1);
   }
   .header.scrolled .logo-crown, .header.scrolled .bag-icon svg {
-    filter: drop-shadow(0 1px 6px rgba(250,247,242,0.95));
+    filter: drop-shadow(0 2px 8px rgba(250,247,242,1)) drop-shadow(0 0 4px rgba(250,247,242,1));
   }
-  .header.scrolled .burger span { background: var(--black); box-shadow: 0 1px 6px rgba(250,247,242,0.95); }
+  .header.scrolled .burger span { background: var(--black); box-shadow: 0 2px 8px rgba(250,247,242,1); }
   .header.scrolled .bag-icon { color: var(--black); }
   .header.scrolled .bag-icon:hover { color: var(--gold); }
   .header.scrolled .logo-crown { width: 38px; color: var(--gold); }
