@@ -45,8 +45,9 @@
   }
   .page-header-right { display: flex; gap: 18px; }
 
-  /* Grid belanja: hanya grid mosaik foto, tanpa judul, filter, atau caption.
-     Nama, harga, dan detail lain hanya muncul di popup saat kartu diklik. */
+  /* Grid belanja rata seperti marketplace: tiap sel menempel, hanya garis
+     tipis sebagai batas. Nama dan harga muncul saat hover dengan animasi
+     seperti Find the ideal gift. Klik kartu membuka popup detail. */
   .shop {
     position: relative;
     background: var(--ivory);
@@ -57,24 +58,22 @@
     box-sizing: border-box;
   }
   .shop-inner { flex: 1; max-width: 1100px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; min-height: 0; }
-  .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; text-align: left; }
-  .shop-grid.mosaic {
-    grid-template-columns: 1.35fr 1fr 1fr 1.35fr;
-    grid-template-areas: "a b c f" "a d e f";
-    grid-template-rows: 1fr 1fr;
-    gap: 24px;
-    flex: 1;
-    min-height: 340px;
+  .shop-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(185,151,91,0.45);
+    border: 1px solid rgba(185,151,91,0.45);
+    text-align: left;
   }
-  .shop-grid.mosaic .shop-card { display: flex; flex-direction: column; }
-  .shop-grid.mosaic .shop-photo { flex: 1; aspect-ratio: auto; min-height: 90px; }
-  .shop-grid.mosaic .mosaic-a { grid-area: a; }
-  .shop-grid.mosaic .mosaic-b { grid-area: b; }
-  .shop-grid.mosaic .mosaic-c { grid-area: c; }
-  .shop-grid.mosaic .mosaic-d { grid-area: d; }
-  .shop-grid.mosaic .mosaic-e { grid-area: e; }
-  .shop-grid.mosaic .mosaic-f { grid-area: f; }
-  .shop-card { position: relative; background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
+  .shop-card {
+    position: relative;
+    background: var(--ivory);
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    overflow: hidden;
+  }
   .shop-photo {
     aspect-ratio: 3 / 4;
     overflow: hidden;
@@ -84,13 +83,44 @@
     width: 100%; height: 100%;
     object-fit: cover; object-position: center 20%;
     display: block;
-    transition: transform 0.6s ease;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .shop-card:hover .shop-photo img { transform: scale(1.04); }
-  /* Tombol love di pojok kanan bawah tiap kartu: lingkaran kecil abu-abu
+  .shop-card:hover .shop-photo img { transform: scale(1.05); }
+  /* Nama dan harga muncul saat hover: bar meluncur naik dari bawah, nama
+     bergulir seperti Text Loop Find the ideal gift, foto membesar. */
+  .shop-info {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 14px 16px 16px;
+    background: rgba(250,247,242,0.94);
+    border-top: 1px solid rgba(185,151,91,0.45);
+    transform: translateY(100%);
+    opacity: 0;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .shop-card:hover .shop-info,
+  .shop-card:focus-visible .shop-info {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  .shop-info-name {
+    display: block; overflow: hidden; height: 1.2em; line-height: 1.2;
+    font-size: 16px; font-weight: 400; margin: 0 0 4px; color: var(--black);
+  }
+  .shop-info-loop {
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .shop-info-line { display: block; }
+  .shop-card:hover .shop-info-loop { transform: translateY(-50%); }
+  .shop-info-price {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px; color: var(--gold);
+  }
+  /* Tombol love di pojok kanan atas tiap kartu: lingkaran kecil abu-abu
      dengan hati putih. Aktif: hati emas terisi. */
   .shop-love {
-    position: absolute; right: 12px; bottom: 12px; z-index: 2;
+    position: absolute; right: 12px; top: 12px; z-index: 3;
     width: 36px; height: 36px; border-radius: 50%;
     border: none; background: rgba(17,17,17,0.35); color: #fff;
     font-size: 18px; line-height: 1; cursor: pointer;
@@ -218,12 +248,7 @@
     .page-header { padding: 14px 16px; }
     .page-header-brand { font-size: 13px; letter-spacing: 0.3em; text-indent: 0.3em; }
     .shop { padding: 24px 16px 32px; }
-    .shop-grid { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
-    .shop-grid.mosaic { grid-template-columns: 1fr; grid-template-areas: none; grid-template-rows: none; gap: 24px; flex: none; }
-    .shop-grid.mosaic .mosaic-a, .shop-grid.mosaic .mosaic-b, .shop-grid.mosaic .mosaic-c,
-    .shop-grid.mosaic .mosaic-d, .shop-grid.mosaic .mosaic-e, .shop-grid.mosaic .mosaic-f { grid-area: auto; }
-    .shop-grid.mosaic .shop-card { display: block; }
-    .shop-grid.mosaic .shop-photo { flex: none; aspect-ratio: 3 / 4; min-height: 0; }
+    .shop-grid { grid-template-columns: repeat(2, 1fr); }
     .shop-detail { padding: 20px 16px; }
     .shop-detail-card { margin: -40px 0 0; padding: 20px 16px 16px; }
     .shop-detail-actions { flex-direction: column; }
@@ -355,7 +380,6 @@
     }
     return null;
   }
-  var mosaicAreas = ["mosaic-a", "mosaic-b", "mosaic-c", "mosaic-d", "mosaic-e", "mosaic-f"];
   function shopLoveSync(btn, name) {
     var on = getWishlist().indexOf(name) !== -1;
     if (on) { btn.classList.add("active"); btn.innerHTML = "&#9829;"; }
@@ -363,12 +387,12 @@
   }
   function renderShopGrid() {
     shopGrid.innerHTML = "";
-    /* Hanya grid mosaik foto 6 produk, tanpa judul, filter, atau caption.
-       Nama, harga, dan detail lain hanya muncul di popup saat kartu diklik. */
-    shopGrid.classList.add("mosaic");
-    giftProducts.forEach(function(p, i) {
+    /* Grid rata seperti marketplace: sel menempel dengan garis tipis. Nama
+       dan harga muncul saat hover dengan animasi seperti Find the ideal
+       gift. Klik kartu membuka popup detail. */
+    giftProducts.forEach(function(p) {
       var card = document.createElement("article");
-      card.className = "shop-card " + mosaicAreas[i];
+      card.className = "shop-card";
       card.tabIndex = 0;
       card.setAttribute("aria-label", p.name);
       var photo = document.createElement("div");
@@ -380,6 +404,27 @@
       img.style.objectPosition = p.pos || "center 20%";
       photo.appendChild(img);
       card.appendChild(photo);
+      var info = document.createElement("div");
+      info.className = "shop-info";
+      var nameEl = document.createElement("span");
+      nameEl.className = "shop-info-name";
+      var loop = document.createElement("span");
+      loop.className = "shop-info-loop";
+      var line1 = document.createElement("span");
+      line1.className = "shop-info-line";
+      line1.textContent = p.name;
+      var line2 = document.createElement("span");
+      line2.className = "shop-info-line";
+      line2.textContent = p.name;
+      loop.appendChild(line1);
+      loop.appendChild(line2);
+      nameEl.appendChild(loop);
+      info.appendChild(nameEl);
+      var price = document.createElement("span");
+      price.className = "shop-info-price";
+      price.textContent = p.price;
+      info.appendChild(price);
+      card.appendChild(info);
       var love = document.createElement("button");
       love.className = "shop-love";
       love.type = "button";
