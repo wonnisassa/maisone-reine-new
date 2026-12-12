@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live AR Try-On | Maison Reine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#FAF7F2; --gold:#C9A96A; --gold-rich:#B9975B; --hitam:#111111; --taupe:#8A7D70;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ivory);color:var(--hitam);font-family:'Jost',sans-serif;font-weight:300;min-height:100vh}
+  header{text-align:center;padding:28px 16px 8px}
+  .mahkota{color:var(--gold);font-size:20px;line-height:1}
+  .wordmark{font-family:'Cormorant Garamond',serif;font-size:34px;letter-spacing:.32em;text-indent:.32em;font-weight:500}
+  .wordmark span{color:var(--gold)}
+  .garis{width:120px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+  h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30px;text-align:center;margin-top:18px}
+  .sub{text-align:center;color:var(--taupe);font-size:14px;letter-spacing:.08em;margin-top:4px;padding:0 16px}
+  main{max-width:1080px;margin:26px auto 40px;padding:0 18px;display:grid;grid-template-columns:minmax(0,560px) 300px;gap:30px;justify-content:center;align-items:start}
+  .panggung{position:relative;aspect-ratio:3/4;background:#EDE8E0;border:1px solid rgba(185,151,91,.45);overflow:hidden}
+  video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:none}
+  canvas#overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;color:var(--taupe)}
+  .placeholder .serif{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--hitam);font-style:italic}
+  .panduan{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);background:rgba(17,17,17,.72);color:var(--ivory);font-size:13px;letter-spacing:.06em;padding:8px 16px;border-radius:999px;white-space:nowrap;display:none;max-width:92%}
+  .panel h2{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:22px;margin-bottom:12px}
+  .produk{display:flex;flex-direction:column;gap:10px}
+  .produk button{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid rgba(185,151,91,.4);padding:8px 14px 8px 8px;cursor:pointer;text-align:left;font-family:'Jost',sans-serif;transition:border-color .25s,box-shadow .25s}
+  .produk button img{width:52px;height:62px;object-fit:contain;background:var(--ivory)}
+  .produk button .nama{font-size:14px;letter-spacing:.04em;color:var(--hitam)}
+  .produk button .harga{font-size:13px;color:var(--gold-rich);letter-spacing:.06em}
+  .produk button.aktif{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+  .aksi{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .btn{border:1px solid var(--hitam);background:var(--hitam);color:var(--ivory);padding:13px 18px;font-family:'Jost',sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;cursor:pointer;transition:opacity .25s}
+  .btn:hover{opacity:.85}
+  .btn.garis-btn{background:transparent;color:var(--hitam);border-color:var(--gold)}
+  .btn:disabled{opacity:.35;cursor:not-allowed}
+  .slider{margin-top:20px;font-size:13px;letter-spacing:.08em;color:var(--taupe)}
+  .slider input{width:100%;accent-color:var(--gold-rich);margin-top:6px}
+  .catatan{margin-top:22px;font-size:13px;line-height:1.65;color:var(--taupe);border-top:1px solid rgba(185,151,91,.4);padding-top:16px}
+  .catatan strong{color:var(--hitam);font-weight:500}
+  footer{text-align:center;color:var(--taupe);font-size:12px;letter-spacing:.14em;padding:0 16px 34px}
+  @media (max-width:820px){
+    main{grid-template-columns:minmax(0,560px)}
+    .wordmark{font-size:26px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="mahkota">&#9819;</div>
+  <div class="wordmark">MAISON REINE<span>.</span></div>
+  <div class="garis"></div>
+</header>
+
+<h1>Live AR Try-On</h1>
+<p class="sub">Nyalakan kamera, lalu lihat koleksi kami mengikuti gerakanmu.</p>
+
+<main>
+  <section class="panggung" id="panggung">
+    <video id="kamera" playsinline muted></video>
+    <canvas id="overlay"></canvas>
+    <div class="placeholder" id="placeholder">
+      <div class="serif">Cerminmu menunggu</div>
+      <div>Tekan tombol Nyalakan Kamera, lalu berdiri sekitar satu sampai satu setengah meter dari kamera sampai bahu dan pinggulmu terlihat.</div>
+    </div>
+    <div class="panduan" id="panduan">Mencari posisi badanmu</div>
+  </section>
+
+  <aside class="panel">
+    <h2>Pilih Koleksi</h2>
+    <div class="produk" id="daftarProduk"></div>
+
+    <div class="aksi">
+      <button class="btn" id="btnKamera">Nyalakan Kamera</button>
+      <button class="btn garis-btn" id="btnFoto" disabled>Ambil Foto</button>
+    </div>
+
+    <div class="slider">
+      <label for="ukuran">Penyesuaian ukuran</label>
+      <input type="range" id="ukuran" min="80" max="125" value="100">
+    </div>
+
+    <div class="catatan">
+      <strong>Privasi kamu aman.</strong> Video kamera diproses langsung di perangkatmu dan tidak diupload ke mana pun. Foto hanya tersimpan bila kamu menekan tombol Ambil Foto.
+      <br><br>
+      Hasil AR ini ilustrasi gaya, bukan penentu ukuran. Warna dan jatuhnya kain pada produk asli dapat sedikit berbeda.
+    </div>
+  </aside>
+</main>
+
+<footer>MAISON REINE &middot; LIVE AR TRY-ON &middot; PROTOTYPE</footer>
+
+<script>
+
+const PRODUK = [
+  { nama: "Ivory Tweed Cropped Blazer", harga: "Rp700.000", gambar: "assets/ar/ivory-tweed-cropped-blazer.png", bahuY: 0.07, rentangBahu: 0.52 },
+  { nama: "Noir Single-Button Blazer", harga: "Rp700.000", gambar: "assets/ar/noir-single-button-blazer.png", bahuY: 0.06, rentangBahu: 0.54 },
+  { nama: "Ivory Satin Bow Blouse", harga: "Rp600.000", gambar: "assets/ar/ivory-satin-bow-blouse.png", bahuY: 0.07, rentangBahu: 0.52 }
+];
+
+const video = document.getElementById("kamera");
+const canvas = document.getElementById("overlay");
+const ctx = canvas.getContext("2d");
+const panggung = document.getElementById("panggung");
+const placeholder = document.getElementById("placeholder");
+const panduan = document.getElementById("panduan");
+const btnKamera = document.getElementById("btnKamera");
+const btnFoto = document.getElementById("btnFoto");
+const sliderUkuran = document.getElementById("ukuran");
+
+let produkAktif = 0;
+let gambarBaju = new Image();
+let kameraNyala = false;
+let poseLandmarker = null;
+let terakhirVideoTime = -1;
+let halus = null; // posisi hasil smoothing {cx, cy, w, sudut}
+
+function muatGambarBaju() {
+  gambarBaju = new Image();
+  gambarBaju.src = PRODUK[produkAktif].gambar;
+}
+
+// Daftar produk
+const daftar = document.getElementById("daftarProduk");
+PRODUK.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.innerHTML = '<img src="' + p.gambar + '" alt="' + p.nama + '"><span><span class="nama">' + p.nama + '</span><br><span class="harga">' + p.harga + "</span></span>";
+  if (i === 0) b.classList.add("aktif");
+  b.addEventListener("click", () => {
+    produkAktif = i;
+    daftar.querySelectorAll("button").forEach((x) => x.classList.remove("aktif"));
+    b.classList.add("aktif");
+    muatGambarBaju();
+  });
+  daftar.appendChild(b);
+});
+muatGambarBaju();
+
+function sesuaikanCanvas() {
+  const r = panggung.getBoundingClientRect();
+  canvas.width = Math.round(r.width * devicePixelRatio);
+  canvas.height = Math.round(r.height * devicePixelRatio);
+}
+window.addEventListener("resize", sesuaikanCanvas);
+sesuaikanCanvas();
+
+async function siapkanPose() {
+  const { FilesetResolver, PoseLandmarker } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
+  const vision = await FilesetResolver.forVisionTasks(
+    "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
+  );
+  const opsi = {
+    baseOptions: {
+      modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
+      delegate: "GPU"
+    },
+    runningMode: "VIDEO",
+    numPoses: 1
+  };
+  try {
+    poseLandmarker = await PoseLandmarker.createFromOptions(vision, opsi);
+  } catch (e) {
+    opsi.baseOptions.delegate = "CPU";
+    poseLandmarker = await PoseLandmarker.createFromOptions(vision, opsi);
+  }
+}
+
+btnKamera.addEventListener("click", async () => {
+  if (kameraNyala) return;
+  btnKamera.disabled = true;
+  btnKamera.textContent = "Menyiapkan Kamera";
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 960 } },
+      audio: false
+    });
+    video.srcObject = stream;
+    await video.play();
+    video.style.display = "block";
+    placeholder.style.display = "none";
+    panduan.style.display = "block";
+    kameraNyala = true;
+    btnFoto.disabled = false;
+    btnKamera.textContent = "Kamera Menyala";
+    sesuaikanCanvas();
+    panduan.textContent = "Memuat pelacak pose";
+    try {
+      await siapkanPose();
+      panduan.textContent = "Berdiri menghadap kamera, bahu dan pinggul terlihat";
+    } catch (e) {
+      panduan.textContent = "Pelacak pose gagal dimuat, baju ditampilkan di tengah";
+    }
+    requestAnimationFrame(loop);
+  } catch (e) {
+    btnKamera.disabled = false;
+    btnKamera.textContent = "Nyalakan Kamera";
+    placeholder.querySelector(".serif").textContent = "Kamera tidak dapat dibuka";
+    placeholder.querySelector("div:last-child").textContent =
+      "Izinkan akses kamera di browser, lalu coba lagi. Halaman ini juga perlu dibuka lewat https atau localhost.";
+  }
+});
+
+// Koordinat landmark dinormalisasi 0 sampai 1 terhadap video.
+// Video ditampilkan object-fit cover dan mirror, jadi titik dipetakan dulu
+// ke area panggung, lalu dicerminkan.
+function petakan(titik) {
+  const vw = video.videoWidth || 4, vh = video.videoHeight || 3;
+  const cw = canvas.width, ch = canvas.height;
+  const skala = Math.max(cw / vw, ch / vh);
+  const lebarTampil = vw * skala, tinggiTampil = vh * skala;
+  const offsetX = (cw - lebarTampil) / 2, offsetY = (ch - tinggiTampil) / 2;
+  const x = offsetX + titik.x * lebarTampil;
+  const y = offsetY + titik.y * tinggiTampil;
+  return { x: cw - x, y: y }; // mirror
+}
+
+function gambarBajuDi(cx, cy, lebar, sudut) {
+  if (!gambarBaju.complete || !gambarBaju.naturalWidth) return;
+  const rasio = gambarBaju.naturalHeight / gambarBaju.naturalWidth;
+  const tinggi = lebar * rasio;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(sudut);
+  ctx.drawImage(gambarBaju, -lebar / 2, -tinggi / 2, lebar, tinggi);
+  ctx.restore();
+}
+
+function loop() {
+  if (!kameraNyala) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const p = PRODUK[produkAktif];
+  const faktorUkuran = sliderUkuran.value / 100;
+  let target = null;
+
+  if (poseLandmarker && video.currentTime !== terakhirVideoTime) {
+    terakhirVideoTime = video.currentTime;
+    const hasil = poseLandmarker.detectForVideo(video, performance.now());
+    if (hasil.landmarks && hasil.landmarks.length > 0) {
+      const lm = hasil.landmarks[0];
+      const bahuKiri = petakan(lm[11]), bahuKanan = petakan(lm[12]);
+      const pinggulKiri = petakan(lm[23]), pinggulKanan = petakan(lm[24]);
+      const jarakBahu = Math.hypot(bahuKanan.x - bahuKiri.x, bahuKanan.y - bahuKiri.y);
+      const tengahBahu = { x: (bahuKiri.x + bahuKanan.x) / 2, y: (bahuKiri.y + bahuKanan.y) / 2 };
+      const tengahPinggul = { x: (pinggulKiri.x + pinggulKanan.x) / 2, y: (pinggulKiri.y + pinggulKanan.y) / 2 };
+      const panjangTorso = Math.hypot(tengahPinggul.x - tengahBahu.x, tengahPinggul.y - tengahBahu.y);
+      const terlihat = (lm[11].visibility ?? 1) > 0.4 && (lm[12].visibility ?? 1) > 0.4;
+
+      if (terlihat && jarakBahu > canvas.width * 0.08) {
+        // Lebar baju dari jarak bahu, dibatasi panjang torso agar tidak berlebihan.
+        let lebar = (jarakBahu / p.rentangBahu) * faktorUkuran;
+        const rasio = gambarBaju.naturalHeight / Math.max(1, gambarBaju.naturalWidth);
+        const tinggiMaks = panjangTorso * 1.9;
+        if (lebar * rasio > tinggiMaks) lebar = tinggiMaks / rasio;
+        const tinggi = lebar * rasio;
+        const sudut = Math.atan2(bahuKanan.y - bahuKiri.y, bahuKanan.x - bahuKiri.x);
+        target = {
+          cx: tengahBahu.x,
+          cy: tengahBahu.y + tinggi * (0.5 - p.bahuY),
+          w: lebar,
+          sudut: sudut
+        };
+        if (jarakBahu < canvas.width * 0.16) panduan.textContent = "Sedikit lebih dekat ke kamera";
+        else if (jarakBahu > canvas.width * 0.52) panduan.textContent = "Sedikit mundur dari kamera";
+        else panduan.textContent = "Posisi bagus, bergeraklah perlahan";
+      } else {
+        panduan.textContent = "Bahu belum terlihat jelas, menghadaplah ke kamera";
+      }
+    } else {
+      panduan.textContent = "Mencari posisi badanmu";
+    }
+  }
+
+  if (!poseLandmarker) {
+    // Cadangan tanpa pelacak: baju diam di tengah panggung.
+    target = { cx: canvas.width / 2, cy: canvas.height * 0.52, w: canvas.width * 0.72 * faktorUkuran, sudut: 0 };
+  }
+
+  if (target) {
+    if (!halus) halus = target;
+    const k = 0.35;
+    halus = {
+      cx: halus.cx + (target.cx - halus.cx) * k,
+      cy: halus.cy + (target.cy - halus.cy) * k,
+      w: halus.w + (target.w - halus.w) * k,
+      sudut: halus.sudut + (target.sudut - halus.sudut) * k
+    };
+    gambarBajuDi(halus.cx, halus.cy, halus.w, halus.sudut);
+  }
+  requestAnimationFrame(loop);
+}
+
+btnFoto.addEventListener("click", () => {
+  if (!kameraNyala) return;
+  const hasil = document.createElement("canvas");
+  hasil.width = canvas.width;
+  hasil.height = canvas.height;
+  const hctx = hasil.getContext("2d");
+  // Gambar video dengan crop cover dan mirror, sama seperti tampilan.
+  const vw = video.videoWidth, vh = video.videoHeight;
+  const skala = Math.max(hasil.width / vw, hasil.height / vh);
+  const lebarTampil = vw * skala, tinggiTampil = vh * skala;
+  hctx.save();
+  hctx.translate(hasil.width, 0);
+  hctx.scale(-1, 1);
+  hctx.drawImage(video, (hasil.width - lebarTampil) / 2, (hasil.height - tinggiTampil) / 2, lebarTampil, tinggiTampil);
+  hctx.restore();
+  hctx.drawImage(canvas, 0, 0);
+  const a = document.createElement("a");
+  a.download = "maison-reine-ar-tryon.png";
+  a.href = hasil.toDataURL("image/png");
+  a.click();
+});
+</script>
+</body>
+</html>
