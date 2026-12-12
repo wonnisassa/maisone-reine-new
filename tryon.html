@@ -83,6 +83,14 @@
       <label for="ukuran">Penyesuaian ukuran</label>
       <input type="range" id="ukuran" min="80" max="125" value="100">
     </div>
+    <div class="slider">
+      <label for="posisiVertikal">Posisi vertikal</label>
+      <input type="range" id="posisiVertikal" min="-12" max="12" value="0">
+    </div>
+    <div class="slider">
+      <label for="posisiVertikal">Posisi vertikal</label>
+      <input type="range" id="posisiVertikal" min="-12" max="12" value="0">
+    </div>
 
     <div class="catatan">
       <strong>Privasi kamu aman.</strong> Video kamera diproses langsung di perangkatmu dan tidak diupload ke mana pun. Foto hanya tersimpan bila kamu menekan tombol Ambil Foto.
@@ -95,11 +103,17 @@
 <footer>MAISON REINE &middot; LIVE AR TRY-ON &middot; PROTOTYPE</footer>
 
 <script>
+// Live AR Try-On Maison Reine
+// Pelacakan pose MediaPipe di perangkat, warp mesh pakaian mengikuti badan.
+// Video tidak pernah diupload.
 
 const PRODUK = [
-  { nama: "Ivory Tweed Cropped Blazer", harga: "Rp700.000", gambar: "assets/ar/ivory-tweed-cropped-blazer.png", bahuY: 0.07, rentangBahu: 0.52 },
-  { nama: "Noir Single-Button Blazer", harga: "Rp700.000", gambar: "assets/ar/noir-single-button-blazer.png", bahuY: 0.06, rentangBahu: 0.54 },
-  { nama: "Ivory Satin Bow Blouse", harga: "Rp600.000", gambar: "assets/ar/ivory-satin-bow-blouse.png", bahuY: 0.07, rentangBahu: 0.52 }
+  { nama: "Ivory Tweed Cropped Blazer", harga: "Rp700.000", gambar: "assets/ar/ivory-tweed-cropped-blazer.webp",
+    bahuY: 0.055, rentangBahu: 0.50, panjangTorso: 1.28, lebarPinggul: 1.55 },
+  { nama: "Noir Single-Button Blazer", harga: "Rp700.000", gambar: "assets/ar/noir-single-button-blazer.webp",
+    bahuY: 0.045, rentangBahu: 0.52, panjangTorso: 1.34, lebarPinggul: 1.50 },
+  { nama: "Ivory Satin Bow Blouse", harga: "Rp600.000", gambar: "assets/ar/ivory-satin-bow-blouse.webp",
+    bahuY: 0.050, rentangBahu: 0.51, panjangTorso: 1.30, lebarPinggul: 1.52 }
 ];
 
 const video = document.getElementById("kamera");
@@ -111,20 +125,26 @@ const panduan = document.getElementById("panduan");
 const btnKamera = document.getElementById("btnKamera");
 const btnFoto = document.getElementById("btnFoto");
 const sliderUkuran = document.getElementById("ukuran");
+const sliderVertikal = document.getElementById("posisiVertikal");
 
 let produkAktif = 0;
 let gambarBaju = new Image();
 let kameraNyala = false;
 let poseLandmarker = null;
 let terakhirVideoTime = -1;
-let halus = null; // posisi hasil smoothing {cx, cy, w, sudut}
+
+// Keadaan pelacakan hasil filter, dalam koordinat canvas.
+// Titik: bahuKiri/bahuKanan adalah sisi layar (sudah mirror),
+// siku, pergelangan, pinggul mengikuti sisi yang sama.
+let titikHalus = null;      // {bahuKiri:{x,y}, ...}
+let waktuDeteksiTerakhir = 0;
+let kecepatanTitik = null;  // untuk interpolasi antar deteksi
 
 function muatGambarBaju() {
   gambarBaju = new Image();
   gambarBaju.src = PRODUK[produkAktif].gambar;
 }
 
-// Daftar produk
 const daftar = document.getElementById("daftarProduk");
 PRODUK.forEach((p, i) => {
   const b = document.createElement("button");
@@ -142,31 +162,86 @@ muatGambarBaju();
 
 function sesuaikanCanvas() {
   const r = panggung.getBoundingClientRect();
-  canvas.width = Math.round(r.width * devicePixelRatio);
-  canvas.height = Math.round(r.height * devicePixelRatio);
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.round(r.width * dpr);
+  canvas.height = Math.round(r.height * dpr);
 }
 window.addEventListener("resize", sesuaikanCanvas);
 sesuaikanCanvas();
+
+// ---------- One Euro filter ----------
+// Tenang saat diam, responsif saat bergerak, tanpa lag terasa.
+function alphaDariCutoff(cutoff, dt) {
+  const tau = 1 / (2 * Math.PI * cutoff);
+  return 1 / (1 + tau / dt);
+}
+class OneEuro {
+  constructor(minCutoff, beta, dCutoff) {
+    this.minCutoff = minCutoff;
+    this.beta = beta;
+    this.dCutoff = dCutoff;
+    this.xPrev = null;
+    this.dxPrev = 0;
+    this.tPrev = null;
+  }
+  filter(x, t) {
+    if (this.tPrev === null) {
+      this.xPrev = x; this.tPrev = t;
+      return x;
+    }
+    let dt = (t - this.tPrev) / 1000;
+    if (dt <= 0) dt = 1 / 60;
+    if (dt > 0.25) { this.xPrev = x; this.dxPrev = 0; this.tPrev = t; return x; }
+    const dx = (x - this.xPrev) / dt;
+    const aD = alphaDariCutoff(this.dCutoff, dt);
+    const dxHat = aD * dx + (1 - aD) * this.dxPrev;
+    const cutoff = this.minCutoff + this.beta * Math.abs(dxHat);
+    const a = alphaDariCutoff(cutoff, dt);
+    const xHat = a * x + (1 - a) * this.xPrev;
+    this.xPrev = xHat;
+    this.dxPrev = dxHat;
+    this.tPrev = t;
+    return xHat;
+  }
+  kecepatan() { return this.dxPrev; }
+}
+
+// Satu filter per koordinat titik badan.
+const NAMA_TITIK = ["bahuKiri", "bahuKanan", "sikuKiri", "sikuKanan",
+  "pergelanganKiri", "pergelanganKanan", "pinggulKiri", "pinggulKanan"];
+const filterTitik = {};
+NAMA_TITIK.forEach((n) => {
+  filterTitik[n] = { x: new OneEuro(1.1, 0.006, 1.0), y: new OneEuro(1.1, 0.006, 1.0) };
+});
 
 async function siapkanPose() {
   const { FilesetResolver, PoseLandmarker } = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs");
   const vision = await FilesetResolver.forVisionTasks(
     "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm"
   );
-  const opsi = {
-    baseOptions: {
-      modelAssetPath: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task",
-      delegate: "GPU"
-    },
-    runningMode: "VIDEO",
-    numPoses: 1
-  };
-  try {
-    poseLandmarker = await PoseLandmarker.createFromOptions(vision, opsi);
-  } catch (e) {
-    opsi.baseOptions.delegate = "CPU";
-    poseLandmarker = await PoseLandmarker.createFromOptions(vision, opsi);
+  const dasar = "https://storage.googleapis.com/mediapipe-models/pose_landmarker/";
+  // Urutan coba: model full GPU, full CPU, lite GPU, lite CPU.
+  const percobaan = [
+    { model: dasar + "pose_landmarker_full/float16/1/pose_landmarker_full.task", delegate: "GPU" },
+    { model: dasar + "pose_landmarker_full/float16/1/pose_landmarker_full.task", delegate: "CPU" },
+    { model: dasar + "pose_landmarker_lite/float16/1/pose_landmarker_lite.task", delegate: "GPU" },
+    { model: dasar + "pose_landmarker_lite/float16/1/pose_landmarker_lite.task", delegate: "CPU" }
+  ];
+  let galatTerakhir = null;
+  for (const c of percobaan) {
+    try {
+      poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
+        baseOptions: { modelAssetPath: c.model, delegate: c.delegate },
+        runningMode: "VIDEO",
+        numPoses: 1,
+        minPoseDetectionConfidence: 0.5,
+        minPosePresenceConfidence: 0.5,
+        minTrackingConfidence: 0.5
+      });
+      return;
+    } catch (e) { galatTerakhir = e; }
   }
+  throw galatTerakhir || new Error("Pose gagal dimuat");
 }
 
 btnKamera.addEventListener("click", async () => {
@@ -204,9 +279,8 @@ btnKamera.addEventListener("click", async () => {
   }
 });
 
-// Koordinat landmark dinormalisasi 0 sampai 1 terhadap video.
-// Video ditampilkan object-fit cover dan mirror, jadi titik dipetakan dulu
-// ke area panggung, lalu dicerminkan.
+// Landmark dinormalisasi 0 sampai 1. Video tampil object-fit cover dan
+// mirror, jadi titik dipetakan ke canvas lalu dicerminkan.
 function petakan(titik) {
   const vw = video.videoWidth || 4, vh = video.videoHeight || 3;
   const cw = canvas.width, ch = canvas.height;
@@ -215,80 +289,287 @@ function petakan(titik) {
   const offsetX = (cw - lebarTampil) / 2, offsetY = (ch - tinggiTampil) / 2;
   const x = offsetX + titik.x * lebarTampil;
   const y = offsetY + titik.y * tinggiTampil;
-  return { x: cw - x, y: y }; // mirror
+  return { x: cw - x, y: y };
 }
 
-function gambarBajuDi(cx, cy, lebar, sudut) {
-  if (!gambarBaju.complete || !gambarBaju.naturalWidth) return;
-  const rasio = gambarBaju.naturalHeight / gambarBaju.naturalWidth;
-  const tinggi = lebar * rasio;
+function jarak(a, b) { return Math.hypot(b.x - a.x, b.y - a.y); }
+function tengah(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+function jepit(v, min, maks) { return Math.max(min, Math.min(maks, v)); }
+function campur(a, b, t) { return a + (b - a) * t; }
+
+// Ambil titik badan mentah dari landmark, sisi layar setelah mirror:
+// bahu kiri layar adalah landmark 12, bahu kanan layar landmark 11.
+function titikDariLandmark(lm) {
+  return {
+    bahuKiri: petakan(lm[12]), bahuKanan: petakan(lm[11]),
+    sikuKiri: petakan(lm[14]), sikuKanan: petakan(lm[13]),
+    pergelanganKiri: petakan(lm[16]), pergelanganKanan: petakan(lm[15]),
+    pinggulKiri: petakan(lm[24]), pinggulKanan: petakan(lm[23]),
+    vis: {
+      bahu: Math.min(lm[11].visibility ?? 1, lm[12].visibility ?? 1),
+      sikuKiri: lm[14].visibility ?? 1, sikuKanan: lm[13].visibility ?? 1,
+      pergelanganKiri: lm[16].visibility ?? 1, pergelanganKanan: lm[15].visibility ?? 1,
+      pinggul: Math.min(lm[23].visibility ?? 1, lm[24].visibility ?? 1)
+    }
+  };
+}
+
+function saringTitik(mentah, t) {
+  const hasil = { vis: mentah.vis };
+  kecepatanTitik = {};
+  NAMA_TITIK.forEach((n) => {
+    hasil[n] = {
+      x: filterTitik[n].x.filter(mentah[n].x, t),
+      y: filterTitik[n].y.filter(mentah[n].y, t)
+    };
+    kecepatanTitik[n] = {
+      x: filterTitik[n].x.kecepatan(),
+      y: filterTitik[n].y.kecepatan()
+    };
+  });
+  return hasil;
+}
+
+// Interpolasi antar deteksi: ekstrapolasi pendek dengan kecepatan
+// terakhir yang meluruh, supaya gerakan tidak patah antar frame deteksi.
+function titikInterpolasi(t) {
+  if (!titikHalus) return null;
+  const dt = Math.min(0.09, Math.max(0, (t - waktuDeteksiTerakhir) / 1000));
+  if (dt === 0 || !kecepatanTitik) return titikHalus;
+  const luruh = Math.exp(-dt * 14);
+  const hasil = { vis: titikHalus.vis };
+  NAMA_TITIK.forEach((n) => {
+    hasil[n] = {
+      x: titikHalus[n].x + kecepatanTitik[n].x * dt * luruh,
+      y: titikHalus[n].y + kecepatanTitik[n].y * dt * luruh
+    };
+  });
+  return hasil;
+}
+
+// ---------- Warp mesh pakaian ----------
+// Gambar baju dibagi grid. Titik grid dipetakan ke badan:
+// garis bahu mengikuti bahu, bagian bawah mengikuti pinggul dan torso,
+// lengan diarahkan halus mendekati siku dan pergelangan.
+const KOLOM = 14, BARIS = 16;
+
+function profilLebar(v) {
+  // Faktor lebar badan dari bahu ke hem: bahu 1, pinggang menyempit,
+  // pinggul dan hem sedikit melebar.
+  if (v < 0.5) return campur(1.0, 0.90, v / 0.5);
+  if (v < 0.78) return campur(0.90, 1.03, (v - 0.5) / 0.28);
+  return campur(1.03, 1.06, (v - 0.78) / 0.22);
+}
+
+function titikLengan(bahu, siku, pergelangan, v, visSiku, visPergelangan) {
+  // Posisi garis tengah lengan pada fraksi vertikal baju v.
+  // v 0.10 di bahu, 0.55 di siku, 0.97 di pergelangan.
+  if (visSiku < 0.35) return null;
+  // Lengan terangkat tinggi: jangan ikuti penuh, biar tidak melintir.
+  const angkat = jepit((bahu.y - siku.y) / Math.max(1, jarak(bahu, siku)), 0, 1);
+  const kekuatan = 1 - angkat * 0.75;
+  let titik;
+  if (v <= 0.55) {
+    const t = jepit((v - 0.10) / 0.45, 0, 1);
+    titik = { x: campur(bahu.x, siku.x, t), y: campur(bahu.y, siku.y, t) };
+  } else {
+    if (visPergelangan < 0.35) {
+      const t = jepit((v - 0.55) / 0.42, 0, 1);
+      titik = { x: siku.x, y: siku.y + t * jarak(bahu, siku) * 0.8 };
+    } else {
+      const t = jepit((v - 0.55) / 0.42, 0, 1);
+      titik = { x: campur(siku.x, pergelangan.x, t), y: campur(siku.y, pergelangan.y, t) };
+    }
+  }
+  return { titik: titik, kekuatan: kekuatan };
+}
+
+function bangunMesh(tk, p, faktorUkuran, geserVertikal) {
+  const tengahBahu = tengah(tk.bahuKiri, tk.bahuKanan);
+  const tengahPinggul = tengah(tk.pinggulKiri, tk.pinggulKanan);
+  const jarakBahu = Math.max(10, jarak(tk.bahuKiri, tk.bahuKanan));
+  const jarakPinggul = jarak(tk.pinggulKiri, tk.pinggulKanan);
+
+  // Panjang torso: ukur dari pinggul bila terlihat dan masuk akal,
+  // selain itu perkirakan dari lebar bahu. Tetap masuk akal walau
+  // user hanya terlihat sebatas pinggang.
+  const torsoPerkiraan = jarakBahu * 1.55;
+  let panjangTorso = torsoPerkiraan;
+  const torsoUkur = jarak(tengahBahu, tengahPinggul);
+  if (tk.vis.pinggul > 0.4 && torsoUkur > jarakBahu * 1.05 && torsoUkur < jarakBahu * 2.1
+      && tengahPinggul.y < canvas.height * 1.05) {
+    panjangTorso = campur(torsoPerkiraan, torsoUkur, 0.75);
+  }
+
+  // Sumbu badan: x mengikuti garis bahu, y tegak lurus ke bawah.
+  // Sudut dibatasi supaya baju tidak berputar berlebihan.
+  let sudut = Math.atan2(tk.bahuKanan.y - tk.bahuKiri.y, tk.bahuKanan.x - tk.bahuKiri.x);
+  sudut = jepit(sudut, -0.45, 0.45);
+  const sumbuX = { x: Math.cos(sudut), y: Math.sin(sudut) };
+  const sumbuY = { x: -Math.sin(sudut), y: Math.cos(sudut) };
+
+  const tinggiBaju = panjangTorso * p.panjangTorso * faktorUkuran;
+  const lebarBahuBaju = (jarakBahu / p.rentangBahu) * faktorUkuran;
+  const lebarPinggulBaju = (tk.vis.pinggul > 0.4 && jarakPinggul > 10)
+    ? jarakPinggul * p.lebarPinggul * faktorUkuran
+    : lebarBahuBaju * 1.03;
+  const asal = {
+    x: tengahBahu.x + sumbuY.x * geserVertikal * panjangTorso,
+    y: tengahBahu.y + sumbuY.y * geserVertikal * panjangTorso
+  };
+
+  // Titik dasar grid dalam koordinat badan, lalu ubah ke canvas.
+  function titikDasar(u, v) {
+    const lebarDiV = campur(lebarBahuBaju, lebarPinggulBaju,
+      jepit((v - 0.45) / 0.45, 0, 1)) * profilLebar(v);
+    const lokalX = (u - 0.5) * lebarDiV;
+    const lokalY = (v - p.bahuY) * tinggiBaju;
+    return {
+      x: asal.x + sumbuX.x * lokalX + sumbuY.x * lokalY,
+      y: asal.y + sumbuX.y * lokalX + sumbuY.y * lokalY
+    };
+  }
+
+  const lenganKiri = (v) => titikLengan(tk.bahuKiri, tk.sikuKiri, tk.pergelanganKiri, v, tk.vis.sikuKiri, tk.vis.pergelanganKiri);
+  const lenganKanan = (v) => titikLengan(tk.bahuKanan, tk.sikuKanan, tk.pergelanganKanan, v, tk.vis.sikuKanan, tk.vis.pergelanganKanan);
+  const batasGeser = jarakBahu * 0.55;
+
+  const grid = [];
+  for (let j = 0; j <= BARIS; j++) {
+    const v = j / BARIS;
+    const baris = [];
+    for (let i = 0; i <= KOLOM; i++) {
+      const u = i / KOLOM;
+      let titik = titikDasar(u, v);
+      // Pengaruh lengan: kuat di garis tengah lengan baju (u sekitar
+      // 0.10 kiri dan 0.90 kanan), meluruh ke arah badan dan tepi.
+      const sisi = [
+        { uTengah: 0.10, lengan: lenganKiri(v) },
+        { uTengah: 0.90, lengan: lenganKanan(v) }
+      ];
+      for (const s of sisi) {
+        if (!s.lengan) continue;
+        const du = Math.abs(u - s.uTengah);
+        if (du > 0.20) continue;
+        const bobotU = Math.exp(-(du * du) / (2 * 0.085 * 0.085));
+        const bobotV = jepit((v - 0.10) / 0.20, 0, 1) * jepit((1.02 - v) / 0.08, 0, 1);
+        const dasarTengah = titikDasar(s.uTengah, v);
+        let geserX = s.lengan.titik.x - dasarTengah.x;
+        let geserY = s.lengan.titik.y - dasarTengah.y;
+        const besar = Math.hypot(geserX, geserY);
+        if (besar > batasGeser) {
+          geserX *= batasGeser / besar;
+          geserY *= batasGeser / besar;
+        }
+        const w = bobotU * bobotV * 0.82 * s.lengan.kekuatan;
+        titik = { x: titik.x + geserX * w, y: titik.y + geserY * w };
+      }
+      baris.push(titik);
+    }
+    grid.push(baris);
+  }
+  return { grid: grid, jarakBahu: jarakBahu };
+}
+
+function gambarSegitiga(img, s0, s1, s2, d0, d1, d2) {
+  // Pemetaan affine tekstur segitiga sumber ke segitiga tujuan.
+  const denom = (s1.x - s0.x) * (s2.y - s0.y) - (s2.x - s0.x) * (s1.y - s0.y);
+  if (Math.abs(denom) < 0.001) return;
+  // Perbesar segitiga tujuan sedikit dari titik beratnya agar tidak
+  // ada celah garis antar segitiga.
+  const cx = (d0.x + d1.x + d2.x) / 3, cy = (d0.y + d1.y + d2.y) / 3;
+  const kembang = 1.05;
+  const e0 = { x: cx + (d0.x - cx) * kembang, y: cy + (d0.y - cy) * kembang };
+  const e1 = { x: cx + (d1.x - cx) * kembang, y: cy + (d1.y - cy) * kembang };
+  const e2 = { x: cx + (d2.x - cx) * kembang, y: cy + (d2.y - cy) * kembang };
+  const a = ((e1.x - e0.x) * (s2.y - s0.y) - (e2.x - e0.x) * (s1.y - s0.y)) / denom;
+  const b = ((e1.y - e0.y) * (s2.y - s0.y) - (e2.y - e0.y) * (s1.y - s0.y)) / denom;
+  const c = ((e2.x - e0.x) * (s1.x - s0.x) - (e1.x - e0.x) * (s2.x - s0.x)) / denom;
+  const d = ((e2.y - e0.y) * (s1.x - s0.x) - (e1.y - e0.y) * (s2.x - s0.x)) / denom;
+  const e = e0.x - a * s0.x - c * s0.y;
+  const f = e0.y - b * s0.x - d * s0.y;
   ctx.save();
-  ctx.translate(cx, cy);
-  ctx.rotate(sudut);
-  ctx.drawImage(gambarBaju, -lebar / 2, -tinggi / 2, lebar, tinggi);
+  ctx.beginPath();
+  ctx.moveTo(e0.x, e0.y);
+  ctx.lineTo(e1.x, e1.y);
+  ctx.lineTo(e2.x, e2.y);
+  ctx.closePath();
+  ctx.clip();
+  ctx.transform(a, b, c, d, e, f);
+  ctx.drawImage(img, 0, 0);
   ctx.restore();
 }
 
+function gambarWarp(mesh) {
+  if (!gambarBaju.complete || !gambarBaju.naturalWidth) return;
+  const iw = gambarBaju.naturalWidth, ih = gambarBaju.naturalHeight;
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  for (let j = 0; j < BARIS; j++) {
+    for (let i = 0; i < KOLOM; i++) {
+      const u0 = i / KOLOM, u1 = (i + 1) / KOLOM;
+      const v0 = j / BARIS, v1 = (j + 1) / BARIS;
+      const s00 = { x: u0 * iw, y: v0 * ih }, s10 = { x: u1 * iw, y: v0 * ih };
+      const s01 = { x: u0 * iw, y: v1 * ih }, s11 = { x: u1 * iw, y: v1 * ih };
+      const d00 = mesh.grid[j][i], d10 = mesh.grid[j][i + 1];
+      const d01 = mesh.grid[j + 1][i], d11 = mesh.grid[j + 1][i + 1];
+      gambarSegitiga(gambarBaju, s00, s10, s01, d00, d10, d01);
+      gambarSegitiga(gambarBaju, s10, s11, s01, d10, d11, d01);
+    }
+  }
+}
+
+// Titik sintetis untuk cadangan tanpa pelacak dan untuk simulasi uji.
+function titikSintetis() {
+  const w = canvas.width, h = canvas.height;
+  return {
+    bahuKiri: { x: w * 0.36, y: h * 0.30 }, bahuKanan: { x: w * 0.64, y: h * 0.30 },
+    sikuKiri: { x: w * 0.30, y: h * 0.52 }, sikuKanan: { x: w * 0.70, y: h * 0.52 },
+    pergelanganKiri: { x: w * 0.28, y: h * 0.74 }, pergelanganKanan: { x: w * 0.72, y: h * 0.74 },
+    pinggulKiri: { x: w * 0.41, y: h * 0.68 }, pinggulKanan: { x: w * 0.59, y: h * 0.68 },
+    vis: { bahu: 1, sikuKiri: 1, sikuKanan: 1, pergelanganKiri: 1, pergelanganKanan: 1, pinggul: 1 }
+  };
+}
+
+const TAHAN_MS = 450; // tahan target terakhir saat deteksi hilang sesaat
+
 function loop() {
   if (!kameraNyala) return;
+  const sekarang = performance.now();
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   const p = PRODUK[produkAktif];
   const faktorUkuran = sliderUkuran.value / 100;
-  let target = null;
+  const geserVertikal = sliderVertikal.value / 100;
 
   if (poseLandmarker && video.currentTime !== terakhirVideoTime) {
     terakhirVideoTime = video.currentTime;
-    const hasil = poseLandmarker.detectForVideo(video, performance.now());
-    if (hasil.landmarks && hasil.landmarks.length > 0) {
-      const lm = hasil.landmarks[0];
-      const bahuKiri = petakan(lm[11]), bahuKanan = petakan(lm[12]);
-      const pinggulKiri = petakan(lm[23]), pinggulKanan = petakan(lm[24]);
-      const jarakBahu = Math.hypot(bahuKanan.x - bahuKiri.x, bahuKanan.y - bahuKiri.y);
-      const tengahBahu = { x: (bahuKiri.x + bahuKanan.x) / 2, y: (bahuKiri.y + bahuKanan.y) / 2 };
-      const tengahPinggul = { x: (pinggulKiri.x + pinggulKanan.x) / 2, y: (pinggulKiri.y + pinggulKanan.y) / 2 };
-      const panjangTorso = Math.hypot(tengahPinggul.x - tengahBahu.x, tengahPinggul.y - tengahBahu.y);
-      const terlihat = (lm[11].visibility ?? 1) > 0.4 && (lm[12].visibility ?? 1) > 0.4;
-
-      if (terlihat && jarakBahu > canvas.width * 0.08) {
-        // Lebar baju dari jarak bahu, dibatasi panjang torso agar tidak berlebihan.
-        let lebar = (jarakBahu / p.rentangBahu) * faktorUkuran;
-        const rasio = gambarBaju.naturalHeight / Math.max(1, gambarBaju.naturalWidth);
-        const tinggiMaks = panjangTorso * 1.9;
-        if (lebar * rasio > tinggiMaks) lebar = tinggiMaks / rasio;
-        const tinggi = lebar * rasio;
-        const sudut = Math.atan2(bahuKanan.y - bahuKiri.y, bahuKanan.x - bahuKiri.x);
-        target = {
-          cx: tengahBahu.x,
-          cy: tengahBahu.y + tinggi * (0.5 - p.bahuY),
-          w: lebar,
-          sudut: sudut
-        };
+    let hasil = null;
+    try { hasil = poseLandmarker.detectForVideo(video, sekarang); } catch (e) { hasil = null; }
+    if (hasil && hasil.landmarks && hasil.landmarks.length > 0) {
+      const mentah = titikDariLandmark(hasil.landmarks[0]);
+      const jarakBahu = jarak(mentah.bahuKiri, mentah.bahuKanan);
+      if (mentah.vis.bahu > 0.35 && jarakBahu > canvas.width * 0.07) {
+        titikHalus = saringTitik(mentah, sekarang);
+        waktuDeteksiTerakhir = sekarang;
         if (jarakBahu < canvas.width * 0.16) panduan.textContent = "Sedikit lebih dekat ke kamera";
-        else if (jarakBahu > canvas.width * 0.52) panduan.textContent = "Sedikit mundur dari kamera";
+        else if (jarakBahu > canvas.width * 0.55) panduan.textContent = "Sedikit mundur dari kamera";
         else panduan.textContent = "Posisi bagus, bergeraklah perlahan";
-      } else {
-        panduan.textContent = "Bahu belum terlihat jelas, menghadaplah ke kamera";
       }
-    } else {
-      panduan.textContent = "Mencari posisi badanmu";
     }
   }
 
+  let tk = null;
   if (!poseLandmarker) {
-    // Cadangan tanpa pelacak: baju diam di tengah panggung.
-    target = { cx: canvas.width / 2, cy: canvas.height * 0.52, w: canvas.width * 0.72 * faktorUkuran, sudut: 0 };
+    tk = titikSintetis();
+  } else if (titikHalus && sekarang - waktuDeteksiTerakhir <= TAHAN_MS) {
+    // Deteksi hilang sesaat: baju tetap di posisi terakhir, tidak berkedip.
+    tk = titikInterpolasi(sekarang);
+  } else if (titikHalus) {
+    panduan.textContent = "Mencari posisi badanmu";
   }
 
-  if (target) {
-    if (!halus) halus = target;
-    const k = 0.35;
-    halus = {
-      cx: halus.cx + (target.cx - halus.cx) * k,
-      cy: halus.cy + (target.cy - halus.cy) * k,
-      w: halus.w + (target.w - halus.w) * k,
-      sudut: halus.sudut + (target.sudut - halus.sudut) * k
-    };
-    gambarBajuDi(halus.cx, halus.cy, halus.w, halus.sudut);
+  if (tk) {
+    gambarWarp(bangunMesh(tk, p, faktorUkuran, geserVertikal));
   }
   requestAnimationFrame(loop);
 }
@@ -299,7 +580,6 @@ btnFoto.addEventListener("click", () => {
   hasil.width = canvas.width;
   hasil.height = canvas.height;
   const hctx = hasil.getContext("2d");
-  // Gambar video dengan crop cover dan mirror, sama seperti tampilan.
   const vw = video.videoWidth, vh = video.videoHeight;
   const skala = Math.max(hasil.width / vw, hasil.height / vh);
   const lebarTampil = vw * skala, tinggiTampil = vh * skala;
@@ -314,6 +594,7 @@ btnFoto.addEventListener("click", () => {
   a.href = hasil.toDataURL("image/png");
   a.click();
 });
+
 </script>
 </body>
 </html>
