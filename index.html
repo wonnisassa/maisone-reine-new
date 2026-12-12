@@ -195,7 +195,7 @@
     transition: border-color 0.4s ease, box-shadow 0.4s ease;
     will-change: transform, opacity;
   }
-  .card img {
+  .card img, .card video {
     width: 100%; height: 100%;
     object-fit: cover; display: block;
     pointer-events: none;
@@ -205,8 +205,8 @@
     border: 1px solid var(--champagne);
     box-shadow: 0 0 0 1px var(--champagne), 0 14px 36px rgba(0,0,0,0.55);
   }
-  .card.detail img { object-position: center 82%; filter: brightness(0.92); }
-  .card.detail-top img { object-position: center 12%; filter: brightness(0.9); }
+  .card.detail img, .card.detail video { object-position: center 82%; filter: brightness(0.92); }
+  .card.detail-top img, .card.detail-top video { object-position: center 12%; filter: brightness(0.9); }
 
   .nav {
     position: absolute;
@@ -1641,13 +1641,13 @@
 
 <script>
   var looks = [
-    { title: "Sculpted Peplum Ensemble", src: "assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp", cls: "" },
-    { title: "Celeste Asymmetric Jumpsuit", src: "assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp", cls: "" },
-    { title: "Opal Wrap Coat", src: "assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp", cls: "" },
-    { title: "Lumiere Cape Dress", src: "assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp", cls: "" },
-    { title: "Aurelia Pleated Gown", src: "assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp", cls: "" },
-    { title: "Sculpted Peplum Ensemble, detail", src: "assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp", cls: "detail" },
-    { title: "Opal Wrap Coat, detail", src: "assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp", cls: "detail-top" }
+    { title: "Beige Studio Look", src: "assets/hero-video/hero-look-1.mp4", poster: "assets/hero-video/hero-look-1.jpg", cls: "" },
+    { title: "Crimson Kimono Look", src: "assets/hero-video/hero-look-2.mp4", poster: "assets/hero-video/hero-look-2.jpg", cls: "" },
+    { title: "Parisian Shirt Look", src: "assets/hero-video/hero-look-3.mp4", poster: "assets/hero-video/hero-look-3.jpg", cls: "" },
+    { title: "Sakura Dress Look", src: "assets/hero-video/hero-look-4.mp4", poster: "assets/hero-video/hero-look-4.jpg", cls: "" },
+    { title: "Brick Wall Blazer Look", src: "assets/hero-video/hero-look-5.mp4", poster: "assets/hero-video/hero-look-5.jpg", cls: "" },
+    { title: "Beret Vest Look", src: "assets/hero-video/hero-look-6.mp4", poster: "assets/hero-video/hero-look-6.jpg", cls: "" },
+    { title: "Crystal Gown Look", src: "assets/hero-video/hero-look-7.mp4", poster: "assets/hero-video/hero-look-7.jpg", cls: "" }
   ];
 
   var stage = document.getElementById("stage");
@@ -1693,11 +1693,17 @@
   var els = looks.map(function(look, idx) {
     var div = document.createElement("div");
     div.className = "card " + look.cls;
-    var img = document.createElement("img");
-    img.src = look.src;
-    img.alt = look.title;
-    img.draggable = false;
-    div.appendChild(img);
+    var video = document.createElement("video");
+    video.src = look.src;
+    video.poster = look.poster;
+    video.autoplay = true;
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.setAttribute("aria-label", look.title);
+    video.draggable = false;
+    div.appendChild(video);
     div.addEventListener("click", function() {
       if (dragMoved) return;
       var base = Math.round((pos - idx) / 7) * 7 + idx;
@@ -1707,6 +1713,20 @@
     stage.appendChild(div);
     return div;
   });
+
+  if ("IntersectionObserver" in window) {
+    var heroVideoObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        els.forEach(function(el) {
+          var v = el.querySelector("video");
+          if (!v) return;
+          if (entry.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function() {}); }
+          else v.pause();
+        });
+      });
+    }, { threshold: 0.05 });
+    heroVideoObserver.observe(carousel);
+  }
 
   function render() {
     els.forEach(function(el, idx) {
