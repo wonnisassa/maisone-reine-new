@@ -1327,6 +1327,49 @@
     .image-placeholder-frame { aspect-ratio: 4 / 3; }
   }
 
+  /* SECTION KUTIPAN setelah grid katalog: background gradasi taupe gelap dan
+     tali ornamen vertikal di atas dan bawah teks, seperti gambar referensi. */
+  .quote-section {
+    position: relative; z-index: 7;
+    width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+    min-height: 72vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 90px 24px;
+    color: #FAF7F2;
+    background:
+      radial-gradient(ellipse 90% 80% at 38% 42%, rgba(150,140,124,0.55), rgba(150,140,124,0) 60%),
+      radial-gradient(ellipse 70% 90% at 85% 30%, rgba(28,25,21,0.55), rgba(28,25,21,0) 65%),
+      linear-gradient(115deg, #6a6154 0%, #554e43 38%, #403b34 68%, #2e2a25 100%);
+    overflow: hidden;
+  }
+  .quote-thread { width: 20px; height: 52px; display: block; }
+  .quote-text {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: clamp(30px, 4.2vw, 56px);
+    font-weight: 500; line-height: 1.22;
+    max-width: 980px;
+    margin: 44px 0;
+  }
+  .quote-line { display: block; }
+  .quote-reveal { opacity: 0; }
+  .quote-section.visible .quote-reveal {
+    animation: quoteReveal 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  @keyframes quoteReveal {
+    from { opacity: 0; filter: blur(14px); transform: scale(1.16) translateY(16px); }
+    to { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); }
+  }
+  @media (max-width: 768px) {
+    .quote-section { min-height: 60vh; padding: 70px 22px; }
+    .quote-text { margin: 34px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .quote-reveal { opacity: 1; }
+    .quote-section.visible .quote-reveal { animation: none; }
+  }
+
   /* Footer Opsi 1: sama persis dengan contoh (latar hitam, wordmark raksasa). */
   .footer { background: var(--black); overflow: hidden; }
   .footer-inner { max-width: 1280px; margin: 0 auto; padding: 34px 24px 26px; text-align: center; }
@@ -1548,10 +1591,14 @@
     </div>
   </section>
 
-  <section class="image-placeholder" id="section9" aria-label="Placeholder gambar Maison Reine">
-    <div class="image-placeholder-frame">
-      <span class="image-placeholder-label">Foto / Video</span>
-    </div>
+  <section class="quote-section" id="section9" aria-label="Kutipan Maison Reine">
+    <svg class="quote-thread quote-reveal" style="--d:0.05s" viewBox="0 0 20 52" aria-hidden="true"><path d="M10 0 C16 9, 4 17, 10 26 C16 35, 4 43, 10 52" fill="none" stroke="rgba(250,247,242,0.85)" stroke-width="1"/><path d="M10 0 C4 9, 16 17, 10 26 C4 35, 16 43, 10 52" fill="none" stroke="rgba(250,247,242,0.85)" stroke-width="1"/></svg>
+    <p class="quote-text">
+      <span class="quote-line quote-reveal" style="--d:.2s">The allure of natural hues and the</span>
+      <span class="quote-line quote-reveal" style="--d:.38s">finest materials reflects an idea of</span>
+      <span class="quote-line quote-reveal" style="--d:.56s">elegance that is effortlessly unique.</span>
+    </p>
+    <svg class="quote-thread quote-reveal" style="--d:0.74s" viewBox="0 0 20 52" aria-hidden="true"><path d="M10 0 C16 9, 4 17, 10 26 C16 35, 4 43, 10 52" fill="none" stroke="rgba(250,247,242,0.85)" stroke-width="1"/><path d="M10 0 C4 9, 16 17, 10 26 C4 35, 16 43, 10 52" fill="none" stroke="rgba(250,247,242,0.85)" stroke-width="1"/></svg>
   </section>
 
   <section class="image-placeholder" id="section10" aria-label="Placeholder gambar Maison Reine">
@@ -2979,6 +3026,22 @@
     if (e.key === "Escape" && checkoutDrawer.classList.contains("open")) closeCheckout();
   });
   syncBagBadge();
+
+  /* Reveal teks section kutipan saat masuk layar. */
+  var quoteSection = document.getElementById("section9");
+  if (quoteSection && "IntersectionObserver" in window) {
+    var quoteObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          quoteSection.classList.add("visible");
+          quoteObserver.unobserve(quoteSection);
+        }
+      });
+    }, { threshold: 0.35 });
+    quoteObserver.observe(quoteSection);
+  } else if (quoteSection) {
+    quoteSection.classList.add("visible");
+  }
 
   /* Header mengikuti scroll: berubah ivory saat section terang mencapai atas. */
   var siteHeader = document.querySelector(".header");
