@@ -340,9 +340,51 @@
   .menu-drawer.open .menu-drawer-item:nth-child(6) { transition-delay: 0.32s; }
   .menu-drawer.open .menu-drawer-item:nth-child(7) { transition-delay: 0.38s; }
 
+  /* ANTI FLAT: reveal scroll, marquee, kartu hidup. Hanya transform dan opacity. */
+  html.js-reveal .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease var(--rd, 0s), transform 0.75s cubic-bezier(0.22,1,0.36,1) var(--rd, 0s); }
+  html.js-reveal .reveal.visible { opacity: 1; transform: translateY(0); }
+  .marquee { overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(185,151,91,0.45); border-bottom: 1px solid rgba(185,151,91,0.45); padding: 16px 0; margin: 10px 0 54px; }
+  .marquee-track { display: inline-block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(19px, 2.6vw, 27px); letter-spacing: 0.34em; text-transform: uppercase; color: var(--black); animation: marqueeGo 36s linear infinite; will-change: transform; }
+  .marquee:hover .marquee-track { animation-play-state: paused; }
+  .marquee-track .dia { color: var(--gold); font-size: 0.55em; vertical-align: 0.35em; padding: 0 0.9em; }
+  @keyframes marqueeGo { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .journal-card h2, .pillar h3 { background-image: linear-gradient(var(--gold), var(--gold)); background-repeat: no-repeat; background-position: 0 100%; background-size: 0 1px; padding-bottom: 7px; transition: background-size 0.55s cubic-bezier(0.22,1,0.36,1), transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+  .journal-card:hover h2, .pillar:hover h3 { background-size: 72px 1px; transform: translateY(-3px); }
+  .pillar-photo img { transition: transform 0.8s cubic-bezier(0.22,1,0.36,1); }
+  .pillar:hover .pillar-photo img { transform: scale(1.06); }
+  html.js-reveal .pillar.reveal.visible:hover { transform: translateY(-6px); }
+  .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 400; background: linear-gradient(to right, var(--champagne), var(--gold)); transform: scaleX(0); transform-origin: 0 50%; display: none; }
+  .read-progress.on { display: block; }
+  .split.chapter { grid-template-columns: 92px 1fr 1fr; }
+  .chapter-num { position: sticky; top: 120px; align-self: start; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(56px, 7vw, 92px); line-height: 0.95; color: transparent; -webkit-text-stroke: 1px rgba(185,151,91,0.8); user-select: none; }
+  .promise { position: relative; }
+  .promise .chapter-num { position: absolute; left: -130px; top: 46px; }
+  @media (max-width: 820px) {
+    .split.chapter { grid-template-columns: 1fr; }
+    .chapter-num { position: static; font-size: 52px; }
+    .promise .chapter-num { position: static; display: block; margin-bottom: 8px; }
+  }
+  .faq { max-width: 820px; margin: 76px auto 10px; }
+  .faq-head { text-align: center; margin-bottom: 30px; }
+  .faq-item { border-bottom: 1px solid rgba(185,151,91,0.4); }
+  .faq-item:first-of-type { border-top: 1px solid rgba(185,151,91,0.4); }
+  .faq-q { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 18px; background: none; border: none; padding: 22px 4px; cursor: pointer; text-align: left; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(20px, 2.6vw, 25px); color: var(--black); }
+  .faq-q:hover { color: var(--gold); }
+  .faq-plus { flex-shrink: 0; color: var(--gold); font-size: 24px; line-height: 1; transition: transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+  .faq-item.open .faq-plus { transform: rotate(45deg); }
+  .faq-a { height: 0; overflow: hidden; transition: height 0.5s cubic-bezier(0.22,1,0.36,1); }
+  .faq-a p { margin: 0; padding: 0 4px 24px; font-size: 16px; line-height: 1.8; color: #4a4238; max-width: 700px; }
+  @media (prefers-reduced-motion: reduce) {
+    html.js-reveal .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee-track { animation: none; }
+    .journal-card h2, .pillar h3, .pillar-photo img, .faq-plus, .faq-a { transition: none; }
+    .journal-card:hover h2, .pillar:hover h3, .pillar:hover .pillar-photo img { transform: none; }
+  }
+
 </style>
 </head>
 <body>
+  <div class="read-progress" id="readProgress" aria-hidden="true"></div>
   <header class="page-header">
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu"><span class="burger"><span></span><span></span><span></span></span><span>Menu</span></button>
     <a class="page-header-brand" href="index.html"><svg class="logo-crown" viewBox="0 0 48 30" aria-hidden="true"><circle cx="7" cy="6" r="1.8" fill="currentColor"/><circle cx="24" cy="3.5" r="2" fill="currentColor"/><circle cx="41" cy="6" r="1.8" fill="currentColor"/><path d="M7 10 L15 17 L24 7 L33 17 L41 10 L38.5 23 L9.5 23 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="22.8" y="16.8" width="2.4" height="2.4" transform="rotate(45 24 18)" fill="currentColor"/><path d="M9.5 26.5 H38.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>MAISON REINE</span></a>
@@ -359,6 +401,7 @@
         <p class="page-sub">Stories of quiet luxury, from the atelier.</p>
         <div class="gold-rule"></div>
       </section>
+    <div class="marquee" aria-hidden="true"><div class="marquee-track">Atelier<span class="dia">&#9670;</span>Muse<span class="dia">&#9670;</span>Voyage<span class="dia">&#9670;</span>Atelier<span class="dia">&#9670;</span>Muse<span class="dia">&#9670;</span>Voyage<span class="dia">&#9670;</span>Atelier<span class="dia">&#9670;</span>Muse<span class="dia">&#9670;</span>Voyage<span class="dia">&#9670;</span>Atelier<span class="dia">&#9670;</span>Muse<span class="dia">&#9670;</span>Voyage<span class="dia">&#9670;</span></div></div>
       <div class="wrap"><div class="journal-grid" id="journalGrid"></div></div>
     </div>
     <div id="journalRead" hidden>
@@ -722,6 +765,62 @@
   backdrop.addEventListener("click", closeMenu);
   document.getElementById("menuDrawerClose").addEventListener("click", closeMenu);
   document.addEventListener("keydown", function(e) { if (e.key === "Escape" && drawer.classList.contains("open")) closeMenu(); });
+})();
+</script>
+
+<script>
+(function() {
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var selectors = ".page-hero > *, .story-hero-text > *, .lead-quote, .eyebrow, .section-h, .body-text, .split-media, .pillar, .journal-card, .look-card, .care-card, .care-split > *, .care-close > *, .promise > *, .cta-row, .read-head > *, .article-body p, .faq-item";
+  var els = Array.prototype.slice.call(document.querySelectorAll(selectors));
+  els.forEach(function(el, i) {
+    el.classList.add("reveal");
+    var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+    el.style.setProperty("--rd", (Math.min(sibs, 5) * 0.09) + "s");
+  });
+  if (reduced || !("IntersectionObserver" in window)) {
+    els.forEach(function(el) { el.classList.add("visible"); });
+  } else {
+    document.documentElement.classList.add("js-reveal");
+    var io = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("visible"); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach(function(el) { io.observe(el); });
+  }
+  var bar = document.getElementById("readProgress");
+  if (bar && new URLSearchParams(window.location.search).get("slug")) {
+    bar.classList.add("on");
+    var ticking = false;
+    function updateBar() {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      bar.style.transform = "scaleX(" + ratio + ")";
+      ticking = false;
+    }
+    window.addEventListener("scroll", function() {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateBar); }
+    }, { passive: true });
+    updateBar();
+  }
+  document.querySelectorAll(".faq-item").forEach(function(item) {
+    var btn = item.querySelector(".faq-q");
+    var panel = item.querySelector(".faq-a");
+    btn.addEventListener("click", function() {
+      var open = item.classList.contains("open");
+      document.querySelectorAll(".faq-item.open").forEach(function(other) {
+        other.classList.remove("open");
+        other.querySelector(".faq-a").style.height = "0px";
+        other.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+      });
+      if (!open) {
+        item.classList.add("open");
+        panel.style.height = panel.scrollHeight + "px";
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
 })();
 </script>
 </body>
