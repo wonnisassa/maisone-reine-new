@@ -361,6 +361,15 @@
   .shop-acc-head span { font-family: Arial, Helvetica, sans-serif; font-size: 18px; color: var(--gold); }
   .shop-acc-body { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--taupe); line-height: 1.6; padding: 0 0 16px; }
   .shop-acc-body[hidden] { display: none; }
+  /* Dropdown deskripsi popup smooth: tinggi dan isi fade, tanda plus berputar. */
+  .shop-acc-body {
+    overflow: hidden; opacity: 0;
+    transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, padding 0.45s ease;
+  }
+  .shop-acc-body.acc-open { opacity: 1; }
+  .shop-acc-head span { display: inline-block; transition: transform 0.4s ease; }
+  .shop-acc-head[aria-expanded="true"] span { transform: rotate(45deg); }
+
   .shop-suggest-title { font-size: 18px; font-weight: 400; margin: 24px 0 16px; text-align: left; }
   .shop-suggest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
   .shop-suggest-card { background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
@@ -1063,7 +1072,7 @@
       var mark = head.querySelector("span");
       if (mark) mark.textContent = "+";
     });
-    document.querySelectorAll(".shop-acc-body").forEach(function(body) { body.hidden = true; });
+    document.querySelectorAll(".shop-acc-body").forEach(function(body) { body.hidden = true; body.classList.remove("acc-open"); body.style.height = ""; body.style.paddingBottom = ""; });
     shopRenderSuggest(p);
     var shopDetailDialog = shopDetailBackdrop.querySelector(".shop-detail");
     shopDetailDialog.classList.add("is-loading");
@@ -1134,11 +1143,31 @@
   document.querySelectorAll(".shop-acc-head").forEach(function(head) {
     head.addEventListener("click", function() {
       var body = head.parentNode.querySelector(".shop-acc-body");
-      var open = body.hidden;
-      body.hidden = !open;
-      head.setAttribute("aria-expanded", open ? "true" : "false");
-      var mark = head.querySelector("span");
-      if (mark) mark.textContent = open ? "−" : "+";
+      var willOpen = body.hidden;
+      head.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if (willOpen) {
+        body.hidden = false;
+        body.style.height = "0px";
+        body.style.paddingBottom = "0px";
+        requestAnimationFrame(function() {
+          body.classList.add("acc-open");
+          body.style.height = body.scrollHeight + "px";
+          body.style.paddingBottom = "";
+        });
+        setTimeout(function() { body.style.height = ""; }, 480);
+      } else {
+        body.style.height = body.scrollHeight + "px";
+        requestAnimationFrame(function() {
+          body.classList.remove("acc-open");
+          body.style.height = "0px";
+          body.style.paddingBottom = "0px";
+        });
+        setTimeout(function() {
+          body.hidden = true;
+          body.style.height = "";
+          body.style.paddingBottom = "";
+        }, 460);
+      }
     });
   });
   document.addEventListener("keydown", function(e) {
