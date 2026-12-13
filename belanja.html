@@ -786,7 +786,7 @@
         <div class="shop-accordion">
           <div class="shop-acc-item">
             <button class="shop-acc-head" type="button" aria-expanded="false">Materials <span>+</span></button>
-            <div class="shop-acc-body" hidden>Material information is not available for this product yet.</div>
+            <div class="shop-acc-body" id="shopMaterialsBody" hidden>Material information is not available for this product yet.</div>
           </div>
           <div class="shop-acc-item">
             <button class="shop-acc-head" type="button" aria-expanded="false">How to Style <span>+</span></button>
@@ -1238,6 +1238,43 @@
       shopSuggestGrid.appendChild(card);
     });
   }
+
+  function shopProductInfo(p) {
+    var n = p.name.toLowerCase();
+    function has(words) { return words.some(function(w) { return n.indexOf(w) !== -1; }); }
+    var fabric = "a smooth premium fabric with a soft drape";
+    var fabricShort = "Premium fabric blend";
+    if (has(["tweed", "bouclé", "boucle"])) { fabric = "a textured tweed weave with a structured yet soft hand feel"; fabricShort = "Tweed blend"; }
+    else if (has(["satin"])) { fabric = "a fluid satin with a gentle sheen that catches the light"; fabricShort = "Satin blend"; }
+    else if (has(["silk"])) { fabric = "a lightweight silk with a natural lustre and airy movement"; fabricShort = "Silk blend"; }
+    else if (has(["lace"])) { fabric = "delicate lace layered over a smooth lining"; fabricShort = "Lace with lining"; }
+    else if (has(["chiffon"])) { fabric = "sheer chiffon that floats with every step"; fabricShort = "Chiffon blend"; }
+    else if (has(["velvet"])) { fabric = "plush velvet with a deep, soft pile"; fabricShort = "Velvet blend"; }
+    else if (has(["organza", "tulle"])) { fabric = "crisp organza tulle that holds its sculptural shape"; fabricShort = "Organza tulle"; }
+    else if (has(["crepe", "crêpe"])) { fabric = "matte crepe with a clean fall and subtle texture"; fabricShort = "Crepe blend"; }
+    else if (has(["knit", "sweater", "cardigan"])) { fabric = "a soft knit with comfortable stretch"; fabricShort = "Knit blend"; }
+    else if (has(["cotton", "shirt"])) { fabric = "breathable cotton with a crisp, polished finish"; fabricShort = "Cotton blend"; }
+    else if (has(["jacquard", "brocade"])) { fabric = "a woven jacquard with raised pattern and a rich surface"; fabricShort = "Jacquard blend"; }
+    else if (has(["sequin", "crystal", "embellished", "beaded"])) { fabric = "a embellished fabric finished with hand placed sparkle"; fabricShort = "Embellished fabric"; }
+    var type = "piece";
+    var occasion = "day to evening dressing";
+    var pairing = "Pair it with delicate gold jewellery and neutral heels for a quiet luxury finish.";
+    if (has(["gown"])) { type = "gown"; occasion = "evenings, galas, and special celebrations"; pairing = "Style it with strappy heels, a small clutch, and hair swept back to let the silhouette speak."; }
+    else if (has(["dress"])) { type = "dress"; occasion = "elegant gatherings and refined evenings"; pairing = "Wear it with pointed heels and a slim clutch, or layer a cropped blazer for a polished day look."; }
+    else if (has(["blazer"])) { type = "blazer"; occasion = "tailored daywear and smart evenings"; pairing = "Layer it over a satin blouse with tailored trousers, or throw it over a dress for instant structure."; }
+    else if (has(["blouse", "shirt", "top"])) { type = "top"; occasion = "polished everyday dressing"; pairing = "Tuck it into a flowing skirt or high waisted trousers and finish with loafers or low heels."; }
+    else if (has(["skirt"])) { type = "skirt"; occasion = "graceful day to evening looks"; pairing = "Pair it with a fitted blouse or fine knit and heels to elongate the line."; }
+    else if (has(["kimono"])) { type = "kimono"; occasion = "layered elegance with an East meets West spirit"; pairing = "Wear it open over a simple dress or belted at the waist for a defined silhouette."; }
+    else if (has(["cheongsam", "qipao"])) { type = "cheongsam"; occasion = "ceremonial elegance and festive evenings"; pairing = "Keep accessories minimal with pearl or gold studs and elegant heels."; }
+    else if (has(["scarf", "shawl"])) { type = "scarf"; occasion = "finishing touches in every season"; pairing = "Drape it over the shoulders, knot it at the neck, or tie it to a handbag handle."; }
+    else if (has(["coat"])) { type = "coat"; occasion = "layered travel and cool evenings"; pairing = "Wear it over knitwear and tailored trousers with ankle boots for a voyage ready look."; }
+    else if (has(["jumpsuit"])) { type = "jumpsuit"; occasion = "modern evenings and statement dressing"; pairing = "Add a slim belt, strappy heels, and a compact clutch to complete the line."; }
+    else if (has(["cape"])) { type = "cape piece"; occasion = "dramatic entrances and evening occasions"; pairing = "Let the cape take centre stage with sleek hair and simple heels."; }
+    var desc = p.desc || ("The " + p.name + " is crafted in " + fabric + ", cut for " + occasion + ". A quiet luxury " + type + " from the " + (p.collection || "Maison Reine") + " collection, finished with clean lines and careful detailing.");
+    var materials = fabricShort + ". Dry clean recommended to preserve the fabric and finish. Store on a padded hanger away from direct sunlight.";
+    var style = pairing + (p.category ? " Category: " + p.category + "." : "") + (p.style ? " Style: " + p.style + "." : "");
+    return { desc: desc, materials: materials, style: style };
+  }
   function openShopDetail(name) {
     var p = shopFindProduct(name);
     if (!p) return;
@@ -1263,13 +1300,11 @@
       shopDetailCollection.textContent = "";
       shopDetailCollection.style.display = "none";
     }
-    if (p.desc) {
-      shopDetailDesc.textContent = p.desc;
-      shopDetailDesc.hidden = false;
-    } else {
-      shopDetailDesc.textContent = "";
-      shopDetailDesc.hidden = true;
-    }
+    var info = shopProductInfo(p);
+    shopDetailDesc.textContent = info.desc;
+    shopDetailDesc.hidden = false;
+    var materialsBody = document.getElementById("shopMaterialsBody");
+    if (materialsBody) materialsBody.textContent = info.materials;
     var cart = shopGetCart();
     var inCart = cart.indexOf(p.name) !== -1;
     shopDetailAdd.textContent = inCart ? "In Your Bag" : "Add to Bag";
@@ -1279,11 +1314,7 @@
     shopDetailWish.textContent = inWish ? "In Your Wishlist" : "Save to Wishlist";
     if (inWish) shopDetailWish.classList.add("added"); else shopDetailWish.classList.remove("added");
     shopDetailNote.textContent = "";
-    if (p.category && p.style) {
-      shopStyleBody.textContent = "Category: " + p.category + ". Style: " + p.style + ".";
-    } else {
-      shopStyleBody.textContent = "Style information is not available for this product yet.";
-    }
+    shopStyleBody.textContent = info.style;
     document.querySelectorAll(".shop-acc-head").forEach(function(head) {
       head.setAttribute("aria-expanded", "false");
       var mark = head.querySelector("span");
