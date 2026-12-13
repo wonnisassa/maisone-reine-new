@@ -2138,10 +2138,10 @@
     position: relative; z-index: 1;
   }
 
-  /* Jarak antar section 5px di halaman utama. */
+  /* Jarak antar section 16px di halaman utama. */
   .new-arrivals, .top-quote, .discover, .ring, .creations-dwell,
   .shop, .gift, .mixmatch, #section9, .photo-section, .footer {
-    margin-top: 5px;
+    margin-top: 16px;
   }
 
   /* Transisi cover pager seperti contoh: panel lama diam di belakang,
@@ -2158,8 +2158,11 @@
   }
   .pager-panel::-webkit-scrollbar { width: 0; height: 0; }
   .pager-panel > section, .pager-panel > footer { margin-top: 0 !important; }
+  /* Strip ivory 16px di atas tiap panel setelah hero, agar isi panel
+     tidak menempel ke section sebelumnya saat naik menutup. */
+  .pager-panel:not([data-section-id="heroPanel"]) { padding-top: 16px; box-sizing: border-box; }
   .pager-panel .hero, .pager-panel .creations { position: relative; top: auto; }
-  .pager-panel .quote-section { min-height: 100dvh; }
+  .pager-panel .quote-section { min-height: calc(100dvh - 16px); }
   .pager-dots {
     position: fixed; right: 16px; top: 50%; transform: translateY(-50%);
     display: flex; flex-direction: column; gap: 10px; z-index: 60;
