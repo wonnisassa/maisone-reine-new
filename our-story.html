@@ -703,7 +703,7 @@
   document.getElementById("wishlistClose").addEventListener("click", closeDrawer);
   document.addEventListener("keydown", function(e) { if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer(); });
   function showPill(name) {
-    pill.innerHTML = "<b>&#9829;</b> " + esc(name) + " tersimpan di Wishlist";
+    pill.innerHTML = "<b>&#9829;</b> " + esc(name) + " saved to Wishlist";
     pill.classList.add("show");
     clearTimeout(pillTimer);
     pillTimer = setTimeout(function() { pill.classList.remove("show"); }, 2400);

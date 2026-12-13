@@ -2243,7 +2243,7 @@
         <button class="ring-nav" id="ringPrev" type="button" aria-label="Previous look">&#8249;</button>
         <span class="ring-index" id="ringIndex">01 / 05</span>
         <button class="ring-nav" id="ringNext" type="button" aria-label="Next look">&#8250;</button>
-        <button class="ring-pause" id="ringPause" type="button">Jeda putaran</button>
+        <button class="ring-pause" id="ringPause" type="button">Pause rotation</button>
       </div>
       <p class="ring-note" id="ringNote"></p>
     </div>
@@ -2270,7 +2270,7 @@
   </section>
   </div>
 
-  <section class="shop" id="shop" aria-label="Katalog Shop Maison Reine">
+  <section class="shop" id="shop" aria-label="Shopping Catalog Maison Reine">
     <div class="shop-inner">
       <div class="shop-grid" id="shopGrid"></div>
     </div>
@@ -2302,9 +2302,9 @@
 
   <section class="mixmatch" id="mixmatch" aria-label="Banner Maison Reine">
     <div class="banner-carousel" id="bannerCarousel">
-      <div class="banner-slide active"><img src="assets/banner-carousel-1.webp" alt="Gaun hitam Maison Reine"></div>
-      <div class="banner-slide"><img src="assets/banner-carousel-2.webp" alt="Gaun kristal Maison Reine"></div>
-      <div class="banner-slide"><img src="assets/banner-carousel-3.webp" alt="Gaun hitam studio Maison Reine"></div>
+      <div class="banner-slide active"><img src="assets/banner-carousel-1.webp" alt="Black gown Maison Reine"></div>
+      <div class="banner-slide"><img src="assets/banner-carousel-2.webp" alt="Crystal gown Maison Reine"></div>
+      <div class="banner-slide"><img src="assets/banner-carousel-3.webp" alt="Black studio gown Maison Reine"></div>
       <div class="banner-boxes">
         <div class="banner-box-main">
           <div class="banner-text-swap" id="bannerTextSwap">
@@ -2332,7 +2332,7 @@
   </section>
 
   <section class="photo-section" id="section10" aria-label="Step Into Elegance Maison Reine">
-    <img src="assets/red-carpet.webp" alt="Langkah elegan di karpet merah Maison Reine">
+    <img src="assets/red-carpet.webp" alt="Elegant steps on the red carpet Maison Reine">
     <div class="photo-section-text">
       <p class="photo-section-eyebrow quote-reveal" style="--d:.1s">Maison Reine</p>
       <h2 class="quote-reveal" style="--d:.3s">Step Into Elegance</h2>
@@ -3011,7 +3011,7 @@
   });
   ringPauseBtn.addEventListener("click", function() {
     ringAutoOn = !ringAutoOn;
-    ringPauseBtn.textContent = ringAutoOn ? "Jeda putaran" : "Lanjutkan putaran";
+    ringPauseBtn.textContent = ringAutoOn ? "Pause rotation" : "Resume rotation";
     if (ringAutoOn) {
       ringStartAuto();
     } else if (ringAutoTimer) {
@@ -3411,7 +3411,7 @@
       love.className = "shop-love";
       love.type = "button";
       love.setAttribute("data-product", p.name);
-      love.setAttribute("aria-label", "Simpan " + p.name + " ke Wishlist");
+      love.setAttribute("aria-label", "Save " + p.name + " to Wishlist");
       shopLoveSync(love, p.name);
       love.addEventListener("click", function(e) {
         e.stopPropagation();
@@ -4307,7 +4307,7 @@
   document.getElementById("wishlistClose").addEventListener("click", closeDrawer);
   document.addEventListener("keydown", function(e) { if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer(); });
   function showPill(name) {
-    pill.innerHTML = "<b>&#9829;</b> " + esc(name) + " tersimpan di Wishlist";
+    pill.innerHTML = "<b>&#9829;</b> " + esc(name) + " saved to Wishlist";
     pill.classList.add("show");
     clearTimeout(pillTimer);
     pillTimer = setTimeout(function() { pill.classList.remove("show"); }, 2400);
