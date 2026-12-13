@@ -338,6 +338,11 @@
   .shop-suggest-grid { gap: 10px; }
   .shop-suggest-name { font-size: 12px; line-height: 1.35; overflow-wrap: break-word; }
   .shop-suggest-price { font-size: 12px; white-space: nowrap; }
+  .shop-detail { grid-template-columns: minmax(0, 56%) minmax(0, 44%); }
+  .shop-detail > * { min-width: 0; }
+  .shop-detail-card, .shop-detail-scroll, .shop-accordion, .shop-acc-item, .shop-acc-body { width: 100%; max-width: 100%; box-sizing: border-box; }
+  .shop-size-table { width: 100%; max-width: 100%; }
+  @media (max-width: 768px) { .shop-detail { grid-template-columns: minmax(0, 1fr); } }
   .shop-skeleton { display: grid; grid-template-columns: 56% 44%; padding: 0; }
   .shop-skel-photo { width: 100%; height: 100%; margin: 0; aspect-ratio: auto; border-radius: 0; }
   @media (max-width: 768px) {
