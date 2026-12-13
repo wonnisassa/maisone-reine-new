@@ -1186,8 +1186,8 @@
   .shop-inner { flex: 1; max-width: 1100px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; min-height: 0; }
   .shop-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px 24px; text-align: left; }
 
-  /* Grid mosaik Section 8 seperti referensi Brunello Cucinelli: kiri besar Aurelia,
-     tengah 2x2 (Sculpted, Lumiere, Celeste, Opal), kanan besar Voyage. Kartu besar
+  /* Grid mosaik Section 8 seperti referensi Brunello Cucinelli: kiri besar gaun kristal,
+     tengah 2x2 produk migrasi, kanan besar kimono wisteria. Kartu besar
      tingginya dua baris kartu kecil. Grid mosaik mengisi seluruh section (flex 1,
      dua baris 1fr) supaya seluruh grid muat dalam satu layar 100vh tanpa menggulir;
      placeholder mengikuti tinggi baris, bukan aspect-ratio. Tanpa judul, filter,
@@ -1211,6 +1211,7 @@
   .shop-grid.mosaic .mosaic-a .shop-placeholder-name,
   .shop-grid.mosaic .mosaic-f .shop-placeholder-name { font-size: 17px; }
   .shop-card { position: relative; background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
+  .shop-card-photo { flex: 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: center 20%; display: block; border: 1px solid rgba(185,151,91,0.55); box-sizing: border-box; }
   .shop-card:hover .shop-placeholder { border-color: var(--gold); }
   /* Tombol love di pojok kanan bawah tiap kartu, seperti referensi: lingkaran kecil
      abu-abu dengan hati putih. Aktif: hati emas terisi, seperti hati wishlist lain. */
@@ -1233,10 +1234,9 @@
   .shop-placeholder-name { font-size: 15px; line-height: 1.35; color: var(--black); }
   .shop-placeholder-soon { font-family: Arial, Helvetica, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--taupe); }
   /* Overlay detail produk Section 8: foto besar dan kartu mengambang.
-     Produk ring menampilkan foto aslinya; 6 produk utama tetap memakai placeholder
-     karena foto produk tidak dipakai di Section 8. Tanpa bahan dan tanpa warna yang
-     dikarang. Accordion MATERIALS jujur menyatakan bahan belum tersedia.
-     HOW TO STYLE hanya memakai kategori dan gaya. */
+     Produk migrasi dan produk ring menampilkan foto aslinya. Tanpa bahan dan
+     tanpa warna yang dikarang. Accordion MATERIALS jujur menyatakan bahan belum
+     tersedia. HOW TO STYLE hanya memakai kategori dan gaya. */
   .shop-detail-backdrop {
     position: fixed; inset: 0; z-index: 60;
     background: rgba(17,17,17,0.6);
@@ -1309,7 +1309,9 @@
   .shop-suggest-title { font-size: 18px; font-weight: 400; margin: 24px 0 16px; text-align: left; }
   .shop-suggest-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; text-align: left; }
   .shop-suggest-card { background: transparent; border: none; cursor: pointer; padding: 0; text-align: left; }
-  .shop-suggest-card:hover .shop-placeholder { border-color: var(--gold); }
+  .shop-suggest-photo { aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid rgba(185,151,91,0.55); }
+  .shop-suggest-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; }
+  .shop-suggest-card:hover .shop-suggest-photo { border-color: var(--gold); }
   .shop-suggest-card .shop-placeholder-name { font-size: 13px; }
   .shop-suggest-name { font-size: 14px; font-weight: 400; line-height: 1.25; margin-top: 10px; }
   .shop-suggest-price { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: var(--gold); margin-top: 4px; }
@@ -1330,6 +1332,7 @@
     .shop-grid.mosaic .mosaic-a .shop-placeholder,
     .shop-grid.mosaic .mosaic-f .shop-placeholder { flex: none; aspect-ratio: 3 / 4; min-height: 0; }
     .shop-grid.mosaic .shop-placeholder { flex: none; aspect-ratio: 3 / 4; min-height: 0; }
+    .shop-grid.mosaic .shop-card-photo { flex: none; aspect-ratio: 3 / 4; height: auto; }
     .shop-detail { padding: 20px 16px; }
     .shop-detail-card { margin: -40px 0 0; padding: 20px 16px 16px; }
     .shop-detail-actions { flex-direction: column; }
@@ -1510,22 +1513,22 @@
         </div>
       </div>
       <div class="new-arrivals-grid">
-        <article class="product-card" data-product="Aurelia Pleated Gown" data-price="Rp1.100.000" data-collection="Atelier" tabindex="0">
+        <article class="product-card" data-product="Ivory Crystal-Embellished Asymmetrical Gown" data-price="Rp1.000.000" data-collection="Atelier" tabindex="0">
           <div class="product-photo">
-            <img src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Aurelia Pleated Gown">
-            <button class="wishlist-btn" data-product="Aurelia Pleated Gown" aria-label="Tambah Aurelia Pleated Gown ke Wishlist">&#9825;</button>
+            <img src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Ivory Crystal-Embellished Asymmetrical Gown">
+            <button class="wishlist-btn" data-product="Ivory Crystal-Embellished Asymmetrical Gown" aria-label="Tambah Ivory Crystal-Embellished Asymmetrical Gown ke Wishlist">&#9825;</button>
           </div>
         </article>
-        <article class="product-card" data-product="Lumiere Cape Dress" data-price="Rp1.200.000" data-collection="Muse" tabindex="0">
+        <article class="product-card" data-product="Winter Rose Cape Dress" data-price="Rp900.000" data-collection="Voyage" tabindex="0">
           <div class="product-photo">
-            <img src="assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp" alt="Lumiere Cape Dress">
-            <button class="wishlist-btn" data-product="Lumiere Cape Dress" aria-label="Tambah Lumiere Cape Dress ke Wishlist">&#9825;</button>
+            <img src="assets/migrasi/winter-rose-cape-dress.webp" alt="Winter Rose Cape Dress">
+            <button class="wishlist-btn" data-product="Winter Rose Cape Dress" aria-label="Tambah Winter Rose Cape Dress ke Wishlist">&#9825;</button>
           </div>
         </article>
-        <article class="product-card" data-product="Voyage Trench Coat" data-price="Rp1.050.000" data-collection="Voyage" tabindex="0">
+        <article class="product-card" data-product="Ivory Wisteria Kimono" data-price="Rp800.000" data-collection="Voyage" tabindex="0">
           <div class="product-photo">
-            <img src="assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" alt="Voyage Trench Coat">
-            <button class="wishlist-btn" data-product="Voyage Trench Coat" aria-label="Tambah Voyage Trench Coat ke Wishlist">&#9825;</button>
+            <img src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Ivory Wisteria Kimono">
+            <button class="wishlist-btn" data-product="Ivory Wisteria Kimono" aria-label="Tambah Ivory Wisteria Kimono ke Wishlist">&#9825;</button>
           </div>
         </article>
       </div>
@@ -1544,22 +1547,22 @@
         </div>
       </div>
       <div class="discover-grid">
-        <article class="product-card look-card" data-look="Sculpted Peplum Ensemble" data-items="Sculpted Peplum Ensemble" tabindex="0">
+        <article class="product-card look-card" data-look="Ivory Couture Floral Draped Blouse" data-items="Ivory Couture Floral Draped Blouse" tabindex="0">
           <div class="product-photo">
-            <img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt="Sculpted Peplum Ensemble">
-            <button class="wishlist-btn" data-product="Sculpted Peplum Ensemble" aria-label="Tambah Sculpted Peplum Ensemble ke Wishlist">&#9825;</button>
+            <img src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt="Ivory Couture Floral Draped Blouse">
+            <button class="wishlist-btn" data-product="Ivory Couture Floral Draped Blouse" aria-label="Tambah Ivory Couture Floral Draped Blouse ke Wishlist">&#9825;</button>
           </div>
         </article>
-        <article class="product-card look-card" data-look="Celeste Asymmetric Jumpsuit" data-items="Celeste Asymmetric Jumpsuit" tabindex="0">
+        <article class="product-card look-card" data-look="Blush Ruffle Corset Dress" data-items="Blush Ruffle Corset Dress" tabindex="0">
           <div class="product-photo">
-            <img src="assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" alt="Celeste Asymmetric Jumpsuit">
-            <button class="wishlist-btn" data-product="Celeste Asymmetric Jumpsuit" aria-label="Tambah Celeste Asymmetric Jumpsuit ke Wishlist">&#9825;</button>
+            <img src="assets/migrasi/blush-ruffle-corset-dress.webp" alt="Blush Ruffle Corset Dress">
+            <button class="wishlist-btn" data-product="Blush Ruffle Corset Dress" aria-label="Tambah Blush Ruffle Corset Dress ke Wishlist">&#9825;</button>
           </div>
         </article>
-        <article class="product-card look-card" data-look="Opal Wrap Coat" data-items="Opal Wrap Coat" tabindex="0">
+        <article class="product-card look-card" data-look="Ivory Bouclé Blazer with Gold Buttons" data-items="Ivory Bouclé Blazer with Gold Buttons" tabindex="0">
           <div class="product-photo">
-            <img src="assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" alt="Opal Wrap Coat">
-            <button class="wishlist-btn" data-product="Opal Wrap Coat" aria-label="Tambah Opal Wrap Coat ke Wishlist">&#9825;</button>
+            <img src="assets/migrasi/ivory-boucle-blazer-gold-buttons.webp" alt="Ivory Bouclé Blazer with Gold Buttons">
+            <button class="wishlist-btn" data-product="Ivory Bouclé Blazer with Gold Buttons" aria-label="Tambah Ivory Bouclé Blazer with Gold Buttons ke Wishlist">&#9825;</button>
           </div>
         </article>
       </div>
@@ -1588,18 +1591,18 @@
 
   <div class="creations-dwell">
   <section class="creations" id="creations" aria-label="Creations for the Holidays Maison Reine">
-    <img class="creations-bg" id="creationsBg" src="assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" alt="Creations for the Holidays, Voyage Trench Coat">
+    <img class="creations-bg" id="creationsBg" src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Creations for the Holidays, Ivory Wisteria Kimono">
     <div class="creations-overlay"></div>
     <div class="creations-inner">
       <h2>Creations for the Holidays</h2>
       <p class="creations-sub">A selection designed for the most special occasions.</p>
       <button class="creations-discover" id="creationsDiscover">Discover more</button>
       <div class="creations-thumbs">
-        <img class="creations-thumb" data-product="Aurelia Pleated Gown" src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Aurelia Pleated Gown" tabindex="0">
-        <img class="creations-thumb" data-product="Lumiere Cape Dress" src="assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp" alt="Lumiere Cape Dress" tabindex="0">
-        <img class="creations-thumb active" data-product="Voyage Trench Coat" src="assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" alt="Voyage Trench Coat" tabindex="0">
-        <img class="creations-thumb" data-product="Sculpted Peplum Ensemble" src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt="Sculpted Peplum Ensemble" tabindex="0">
-        <img class="creations-thumb" data-product="Celeste Asymmetric Jumpsuit" src="assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" alt="Celeste Asymmetric Jumpsuit" tabindex="0">
+        <img class="creations-thumb" data-product="Ivory Crystal-Embellished Asymmetrical Gown" src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Ivory Crystal-Embellished Asymmetrical Gown" tabindex="0">
+        <img class="creations-thumb" data-product="Winter Rose Cape Dress" src="assets/migrasi/winter-rose-cape-dress.webp" alt="Winter Rose Cape Dress" tabindex="0">
+        <img class="creations-thumb active" data-product="Ivory Wisteria Kimono" src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Ivory Wisteria Kimono" tabindex="0">
+        <img class="creations-thumb" data-product="Ivory Couture Floral Draped Blouse" src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt="Ivory Couture Floral Draped Blouse" tabindex="0">
+        <img class="creations-thumb" data-product="Blush Ruffle Corset Dress" src="assets/migrasi/blush-ruffle-corset-dress.webp" alt="Blush Ruffle Corset Dress" tabindex="0">
       </div>
       <p class="creations-note" id="creationsNote"></p>
     </div>
@@ -1607,7 +1610,7 @@
   </div>
 
   <section class="gift" id="gift" aria-label="Find the ideal gift Maison Reine">
-    <img class="gift-bg" id="giftBg" src="assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" alt="Find the ideal gift">
+    <img class="gift-bg" id="giftBg" src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Find the ideal gift">
     <div class="gift-overlay"></div>
     <div class="gift-inner">
       <div id="giftPanel">
@@ -1632,12 +1635,12 @@
 
   <section class="mixmatch" id="mixmatch" aria-label="Mix and Match">
     <div class="mixmatch-frame">
-      <img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt="">
+      <img src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt="">
       <div class="mixmatch-card" id="mixmatchCard">
       <div class="mixmatch-thumbs">
-        <button class="mixmatch-thumb" type="button" data-product="Sculpted Peplum Ensemble" aria-label="Sculpted Peplum Ensemble"><img src="assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" alt=""></button>
-        <button class="mixmatch-thumb" type="button" data-product="Celeste Asymmetric Jumpsuit" aria-label="Celeste Asymmetric Jumpsuit"><img src="assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" alt=""></button>
-        <button class="mixmatch-thumb" type="button" data-product="Opal Wrap Coat" aria-label="Opal Wrap Coat"><img src="assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" alt=""></button>
+        <button class="mixmatch-thumb" type="button" data-product="Ivory Couture Floral Draped Blouse" aria-label="Ivory Couture Floral Draped Blouse"><img src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt=""></button>
+        <button class="mixmatch-thumb" type="button" data-product="Blush Ruffle Corset Dress" aria-label="Blush Ruffle Corset Dress"><img src="assets/migrasi/blush-ruffle-corset-dress.webp" alt=""></button>
+        <button class="mixmatch-thumb" type="button" data-product="Ivory Bouclé Blazer with Gold Buttons" aria-label="Ivory Bouclé Blazer with Gold Buttons"><img src="assets/migrasi/ivory-boucle-blazer-gold-buttons.webp" alt=""></button>
         <button class="mixmatch-heart" type="button" id="mixmatchHeart" aria-label="Simpan look ini ke Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
       </div>
       </div>
@@ -2347,12 +2350,12 @@
 
   // Section 7 Gift Finder tanpa AI: 4 langkah seperti screenshot referensi, filter statis dengan skor
   var giftProducts = [
-    { name: "Aurelia Pleated Gown", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.100.000", photo: "assets/media-generation-hero-gold-aurelia-0-feaf86c5-bdd6-4c21-858e-e581f51f5041.webp" },
-    { name: "Sculpted Peplum Ensemble", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.150.000", photo: "assets/cards/media-generation-card-look-4-sculpted-0-7be2b26e-efa1-4801-9784-66dc65a74857.webp" },
-    { name: "Lumiere Cape Dress", collection: "Muse", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.200.000", photo: "assets/cards/media-generation-card-look-1-lumiere-0-00fc58d1-bcb1-49ea-b490-da9fdc0f3043.webp" },
-    { name: "Celeste Asymmetric Jumpsuit", collection: "Muse", category: "Ready to Wear", style: "Casual and urban", who: ["For her"], price: "Rp1.150.000", photo: "assets/cards/media-generation-card-look-2-celeste-0-9075254f-c355-4b4a-92cb-9ac313cea3c3.webp" },
-    { name: "Opal Wrap Coat", collection: "Muse", category: "Ready to Wear", style: "Elegant and refined", who: ["For her", "For him"], price: "Rp1.250.000", photo: "assets/cards/media-generation-card-look-3-opal-0-093389ac-7477-4b17-9d67-1ab17ddcd136.webp" },
-    { name: "Voyage Trench Coat", collection: "Voyage", category: "Lifestyle", style: "Casual and urban", who: ["For her", "For him"], price: "Rp1.050.000", photo: "assets/koleksi/media-generation-koleksi-voyage-0-eb2a6bed-fa70-4ccb-aa81-28a181f78007.webp" }
+    { name: "Ivory Crystal-Embellished Asymmetrical Gown", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.000.000", photo: "assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" },
+    { name: "Ivory Couture Floral Draped Blouse", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp650.000", photo: "assets/migrasi/ivory-couture-floral-draped-blouse.webp" },
+    { name: "Winter Rose Cape Dress", collection: "Voyage", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp900.000", photo: "assets/migrasi/winter-rose-cape-dress.webp" },
+    { name: "Blush Ruffle Corset Dress", collection: "Voyage", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp950.000", photo: "assets/migrasi/blush-ruffle-corset-dress.webp" },
+    { name: "Ivory Bouclé Blazer with Gold Buttons", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp900.000", photo: "assets/migrasi/ivory-boucle-blazer-gold-buttons.webp" },
+    { name: "Ivory Wisteria Kimono", collection: "Voyage", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp800.000", photo: "assets/migrasi/ivory-wisteria-kimono.webp" }
   ];
   var giftSteps = [
     { key: "who", title: "Find the ideal gift", sub: "Let us help you find the perfect gift.", options: ["For her", "For him", "For the little ones"] },
@@ -2595,7 +2598,7 @@
   /* Mix and Match baru: card muncul saat section terlihat, foto frame zoom pelan */
   var mixmatchSection = document.getElementById("mixmatch");
   var mixmatchHeart = document.getElementById("mixmatchHeart");
-  var mixmatchProducts = ["Sculpted Peplum Ensemble", "Celeste Asymmetric Jumpsuit", "Opal Wrap Coat"];
+  var mixmatchProducts = ["Ivory Couture Floral Draped Blouse", "Blush Ruffle Corset Dress", "Ivory Bouclé Blazer with Gold Buttons"];
   function mixmatchWishRead() {
     try { return JSON.parse(localStorage.getItem("maison-reine-wishlist") || "[]"); } catch (e) { return []; }
   }
@@ -2640,11 +2643,10 @@
     mixmatchSection.classList.add("visible");
   }
 
-  // Section 8 Katalog Belanja dan Detail Produk: pilihan A, 6 produk baru saja.
-  // Grid memakai placeholder, tanpa foto produk. Detail menampilkan foto asli
-  // untuk produk ring (Voyage digabung datanya supaya koleksi dan gayanya tetap
-  // ada), placeholder untuk 6 produk utama. Filter bahan dan warna, detail
-  // 3 foto, dan data MATERIALS ditunda karena datanya tidak ada.
+  // Section 8 Katalog Belanja dan Detail Produk: 6 produk hasil migrasi katalog lama.
+  // Grid dan detail menampilkan foto migrasi aslinya. Produk ring tetap tampil
+  // di section ring saja dan detailnya memakai foto ring. Filter bahan dan warna,
+  // detail 3 foto, dan data MATERIALS ditunda karena datanya tidak ada.
   var shopSection = document.getElementById("shop");
   var shopGrid = document.getElementById("shopGrid");
   function shopFindProduct(name) {
@@ -2665,7 +2667,7 @@
       style: base ? base.style : undefined,
       who: base ? base.who : undefined,
       desc: ring ? ring.desc : undefined,
-      photo: ring ? ring.photo : undefined
+      photo: ring ? ring.photo : (base ? base.photo : undefined)
     };
   }
   function shopPlaceholderHTML(name) {
@@ -2680,15 +2682,15 @@
   function renderShopGrid() {
     shopGrid.innerHTML = "";
     /* Tanpa filter dan tanpa caption, seperti referensi: hanya grid mosaik 6 produk
-       (urutan giftProducts: Aurelia kiri besar, Sculpted, Lumiere, Celeste, Opal
-       tengah 2x2, Voyage kanan besar) dengan tombol love di pojok tiap kartu. */
+       migrasi (urutan giftProducts: gaun kristal kiri besar, empat produk tengah
+       2x2, kimono wisteria kanan besar) dengan tombol love di pojok tiap kartu. */
     shopGrid.classList.add("mosaic");
     giftProducts.forEach(function(p, i) {
       var card = document.createElement("article");
       card.className = "shop-card " + mosaicAreas[i];
       card.tabIndex = 0;
       card.setAttribute("aria-label", p.name + ", " + p.price);
-      card.innerHTML = shopPlaceholderHTML(p.name);
+      card.innerHTML = "<img class=\"shop-card-photo\" src=\"" + p.photo + "\" alt=\"" + p.name + "\">";
       var love = document.createElement("button");
       love.className = "shop-love";
       love.type = "button";
@@ -2761,7 +2763,7 @@
       card.className = "shop-suggest-card";
       card.tabIndex = 0;
       card.setAttribute("aria-label", s.name + ", " + s.price);
-      card.innerHTML = shopPlaceholderHTML(s.name) +
+      card.innerHTML = "<div class=\"shop-suggest-photo\"><img src=\"" + s.photo + "\" alt=\"" + s.name + "\"></div>" +
         "<h4 class=\"shop-suggest-name\">" + s.name + "</h4>" +
         "<p class=\"shop-suggest-price\">" + s.price + "</p>";
       function openSug() { openShopDetail(s.name); }
