@@ -4587,12 +4587,16 @@
     return p.scrollTop <= 2;
   }
   window.addEventListener("wheel", function(e) {
-    if (lock) { e.preventDefault(); return; }
-    if (overlayOpen() || Math.abs(e.deltaY) < 8) return;
-    var dir = e.deltaY > 0 ? 1 : -1;
-    if (!atEdge(dir)) return;
-    if ((dir > 0 && index >= panels.length - 1) || (dir < 0 && index <= 0)) return;
+    if (overlayOpen()) return;
     e.preventDefault();
+    if (lock || Math.abs(e.deltaY) < 4) return;
+    var dir = e.deltaY > 0 ? 1 : -1;
+    var panel = panels[index];
+    if (!atEdge(dir)) {
+      panel.scrollTop += e.deltaY;
+      return;
+    }
+    if ((dir > 0 && index >= panels.length - 1) || (dir < 0 && index <= 0)) return;
     lock = true;
     go(index + dir);
     setTimeout(function() { lock = false; }, 1400);
