@@ -1854,38 +1854,38 @@
   .search-overlay {
     position: fixed; inset: 0; z-index: 200;
     background: rgba(17,17,17,0.30);
-    -webkit-backdrop-filter: blur(16px) saturate(1.15);
-    backdrop-filter: blur(16px) saturate(1.15);
+    -webkit-backdrop-filter: blur(9px);
+    backdrop-filter: blur(9px);
     clip-path: circle(0px at var(--sx, 92%) var(--sy, 48px));
     visibility: hidden;
-    transition: clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.95s;
+    transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.65s;
   }
   .search-overlay.open {
     clip-path: circle(150% at var(--sx, 92%) var(--sy, 48px));
     visibility: visible;
-    transition: clip-path 0.95s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+    transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
   }
   .search-ripple {
     position: fixed; z-index: 201; pointer-events: none;
     width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
-    border: 2.5px solid rgba(201,169,106,0.95);
+    border: 2px solid rgba(201,169,106,0.9);
     box-shadow: 0 0 0 1px rgba(250,247,242,0.35), inset 0 0 12px rgba(201,169,106,0.35);
-    animation: searchRipple 2.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: searchRipple 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   @keyframes searchRipple {
     0% { transform: scale(0.4); opacity: 1; }
     45% { opacity: 0.8; }
     75% { opacity: 0.45; }
-    100% { transform: scale(24); opacity: 0; }
+    100% { transform: scale(16); opacity: 0; }
   }
   .search-box {
     position: absolute; left: 50%; top: 50%;
     width: min(660px, calc(100vw - 36px));
-    transform: translate(-50%, calc(-50% + 26px)) scale(0.96);
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.55);
     opacity: 0;
-    transition: opacity 0.55s ease 0.6s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.6s;
+    transition: opacity 0.4s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); will-change: transform, opacity;
   }
-  .search-overlay.open .search-box { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  .search-overlay.open .search-box { transform: translate(-50%, -50%) scale(1); opacity: 1; transition-delay: 0.18s; }
   .search-bar {
     display: flex; align-items: center; gap: 14px;
     background: var(--ivory, #FAF7F2);
@@ -3951,13 +3951,13 @@
     }
   }
   function spawnRipples(x, y) {
-    [0, 380, 760].forEach(function(delay) {
+    [0, 200, 400].forEach(function(delay) {
       setTimeout(function() {
         var r = document.createElement("span");
         r.className = "search-ripple";
         r.style.left = x + "px"; r.style.top = y + "px";
         document.body.appendChild(r);
-        setTimeout(function() { r.remove(); }, 2700);
+        setTimeout(function() { r.remove(); }, 1500);
       }, delay);
     });
   }
@@ -3966,12 +3966,14 @@
     var x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
     overlay.style.setProperty("--sx", x + "px");
     overlay.style.setProperty("--sy", y + "px");
+    overlay.style.setProperty("--dx", ((x - window.innerWidth / 2) * 0.45) + "px");
+    overlay.style.setProperty("--dy", ((y - window.innerHeight / 2) * 0.45) + "px");
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     spawnRipples(x, y);
     if (!input.value.trim()) renderHint(); else renderResults();
-    setTimeout(function() { input.focus(); }, 750);
+    setTimeout(function() { input.focus(); }, 520);
   }
   function closeSearch(instant) {
     overlay.classList.remove("open");
