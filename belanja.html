@@ -564,6 +564,31 @@
   .wishlist-remove:hover { background: #111111; color: #FAF7F2; }
   .wishlist-empty { text-align: center; padding: 44px 10px; }
   .wishlist-empty p { font-family: Georgia, 'Times New Roman', serif; font-style: italic; font-size: 17px; color: #8A7D70; line-height: 1.7; margin: 0; }
+
+  /* Panel wishlist efek sama seperti keranjang: muncul dari arah ikon hati,
+     backdrop fade, teks reveal besar blur lalu membentuk berurutan. */
+  .wishlist-backdrop { background: rgba(17,17,17,0.5); transition: opacity 0.35s ease, visibility 0s linear 0.35s; }
+  .wishlist-backdrop.open { transition: opacity 0.35s ease; }
+  .wishlist-drawer {
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transform: translate(32px, -16px) scale(0.96);
+    transform-origin: calc(100% - 110px) 40px;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s linear 0.45s;
+  }
+  .wishlist-drawer.open {
+    opacity: 1; visibility: visible; pointer-events: auto;
+    transform: translate(0, 0) scale(1);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  }
+  .wishlist-drawer.animate-in .wishlist-items { overflow: hidden; }
+  .wishlist-drawer.animate-in .reveal {
+    animation: checkoutReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--d, 0s);
+  }
+  .wishlist-item.reveal { transform-origin: left center; }
+  @media (prefers-reduced-motion: reduce) {
+    .wishlist-drawer.animate-in .reveal { animation: none; }
+  }
   @media (max-width: 640px) { .wishlist-menu .wishlist-word { display: none; } }
 
 </style>
@@ -1461,8 +1486,20 @@
       });
     });
   }
-  function openDrawer() { render(); drawer.classList.add("open"); backdrop.classList.add("open"); drawer.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden"; }
-  function closeDrawer() { drawer.classList.remove("open"); backdrop.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
+  function openDrawer() {
+    render();
+    var revealEls = drawer.querySelectorAll(".wishlist-drawer-head, .wishlist-item, .wishlist-empty");
+    revealEls.forEach(function(el, i) {
+      el.classList.add("reveal");
+      el.style.setProperty("--d", (0.08 + i * 0.09) + "s");
+    });
+    drawer.classList.remove("animate-in");
+    void drawer.offsetWidth;
+    drawer.classList.add("open"); backdrop.classList.add("open"); drawer.classList.add("animate-in");
+    drawer.setAttribute("aria-hidden", "false"); document.body.style.overflow = "hidden";
+    setTimeout(function() { drawer.classList.remove("animate-in"); }, 1600);
+  }
+  function closeDrawer() { drawer.classList.remove("open"); drawer.classList.remove("animate-in"); backdrop.classList.remove("open"); drawer.setAttribute("aria-hidden", "true"); document.body.style.overflow = ""; }
   btn.addEventListener("click", openDrawer);
   backdrop.addEventListener("click", closeDrawer);
   document.getElementById("wishlistClose").addEventListener("click", closeDrawer);
