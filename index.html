@@ -3088,15 +3088,15 @@
 
   // Section 7 Gift Finder tanpa AI: 4 langkah seperti screenshot referensi, filter statis dengan skor
   var giftProducts = [
-    { name: "Ivory Crystal-Embellished Asymmetrical Gown", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp1.000.000", photo: "assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" },
-    { name: "Ivory Couture Floral Draped Blouse", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp650.000", photo: "assets/migrasi/ivory-couture-floral-draped-blouse.webp" },
-    { name: "Winter Rose Cape Dress", collection: "Voyage", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp900.000", photo: "assets/migrasi/winter-rose-cape-dress.webp" },
-    { name: "Blush Ruffle Corset Dress", collection: "Voyage", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp950.000", photo: "assets/migrasi/blush-ruffle-corset-dress.webp" },
-    { name: "Ivory Bouclé Blazer with Gold Buttons", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp900.000", photo: "assets/migrasi/ivory-boucle-blazer-gold-buttons.webp" },
-    { name: "Ivory Wisteria Kimono", collection: "Voyage", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp800.000", photo: "assets/migrasi/ivory-wisteria-kimono.webp" }
+    { name: "Ivory Crystal-Embellished Asymmetrical Gown", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her", "For myself", "For someone special"], price: "Rp1.000.000", photo: "assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" },
+    { name: "Ivory Couture Floral Draped Blouse", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her", "For myself", "For someone special"], price: "Rp650.000", photo: "assets/migrasi/ivory-couture-floral-draped-blouse.webp" },
+    { name: "Winter Rose Cape Dress", collection: "Voyage", category: "Ready to Wear", style: "Elegant and refined", who: ["For her", "For myself", "For someone special"], price: "Rp900.000", photo: "assets/migrasi/winter-rose-cape-dress.webp" },
+    { name: "Blush Ruffle Corset Dress", collection: "Voyage", category: "Ready to Wear", style: "Elegant and refined", who: ["For her", "For myself", "For someone special"], price: "Rp950.000", photo: "assets/migrasi/blush-ruffle-corset-dress.webp" },
+    { name: "Ivory Bouclé Blazer with Gold Buttons", collection: "Atelier", category: "Ready to Wear", style: "Elegant and refined", who: ["For her", "For myself", "For someone special"], price: "Rp900.000", photo: "assets/migrasi/ivory-boucle-blazer-gold-buttons.webp" },
+    { name: "Ivory Wisteria Kimono", collection: "Voyage", category: "Ready to Wear", style: "Elegant and refined", who: ["For her", "For myself", "For someone special"], price: "Rp800.000", photo: "assets/migrasi/ivory-wisteria-kimono.webp" }
   ];
   var giftSteps = [
-    { key: "who", title: "Find the ideal gift", sub: "Let us help you find the perfect gift.", options: ["For her", "For him", "For the little ones"] },
+    { key: "who", title: "Find the ideal gift", sub: "Let us help you find the perfect gift.", options: ["For her", "For myself", "For someone special"] },
     { key: "category", title: "What are you looking for?", sub: "Choose a category.", options: ["Ready to Wear", "Knitwear Creations", "Accessories", "Fragrances", "Lifestyle"] },
     { key: "style", title: "Which style fits best?", sub: "Choose a style.", options: ["Elegant and refined", "Casual and urban", "Active and dynamic"] }
   ];
@@ -3114,7 +3114,7 @@
     "Casual and urban": "blending everyday comfort with modern ease",
     "Active and dynamic": "blending freedom of movement with dynamic comfort"
   };
-  var giftWhoPhrase = { "For her": "her", "For him": "him", "For the little ones": "the little ones" };
+  var giftWhoPhrase = { "For her": "her", "For myself": "yourself", "For someone special": "someone special" };
   function giftSelectionDesc() {
     var cat = giftCategoryPhrase[giftAnswers.category] || "elegant ready-to-wear";
     var who = giftWhoPhrase[giftAnswers.who] || "her";
