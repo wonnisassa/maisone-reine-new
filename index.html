@@ -1632,6 +1632,70 @@
     .quote-section { min-height: 60vh; padding: 70px 22px; }
     .quote-text { margin: 34px 0; }
   }
+  .banner-carousel {
+    position: relative; width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+    min-height: 92vh; overflow: hidden; background: #111111;
+  }
+  .banner-slide {
+    position: absolute; inset: 0; opacity: 0; transition: opacity 1.1s ease;
+    pointer-events: none;
+  }
+  .banner-slide.active { opacity: 1; pointer-events: auto; }
+  .banner-slide img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block;
+    transform: scale(1.06); transition: transform 5.5s ease;
+  }
+  .banner-slide.active img { transform: scale(1); }
+  .banner-carousel::after {
+    content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(to right, rgba(17,17,17,0.72) 0%, rgba(17,17,17,0.38) 42%, rgba(17,17,17,0) 72%);
+  }
+  .banner-boxes {
+    position: absolute; z-index: 2; left: 6vw; top: 50%; transform: translateY(-50%);
+    width: min(520px, 86vw); color: #FAF7F2;
+  }
+  .banner-box-main {
+    position: relative; border: 1px solid rgba(201,169,106,0.65);
+    padding: 52px 48px 58px; background: rgba(17,17,17,0.34);
+    backdrop-filter: blur(3px);
+  }
+  .banner-box-main::before {
+    content: ""; position: absolute; inset: 0; transform: translate(22px, 22px);
+    border: 1px solid rgba(250,247,242,0.5); pointer-events: none;
+  }
+  .banner-box-main::after {
+    content: ""; position: absolute; inset: 0; transform: translate(-16px, -16px);
+    border: 1px solid rgba(201,169,106,0.35); pointer-events: none;
+  }
+  .banner-eyebrow {
+    font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.42em;
+    text-transform: uppercase; color: var(--champagne); margin: 0 0 20px;
+  }
+  .banner-box-main h2 {
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-size: clamp(40px, 4.6vw, 66px); font-weight: 500; line-height: 1.06; margin: 0;
+    text-shadow: 0 4px 28px rgba(0,0,0,0.55);
+  }
+  .banner-box-small {
+    position: absolute; right: -54px; bottom: -64px; width: 168px; height: 118px;
+    border: 1px solid rgba(201,169,106,0.8); overflow: hidden;
+    box-shadow: 0 24px 48px rgba(0,0,0,0.5);
+  }
+  .banner-box-small img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .banner-dots {
+    position: absolute; z-index: 3; left: 6vw; bottom: 34px; display: flex; gap: 10px;
+  }
+  .banner-dot {
+    width: 34px; height: 2px; border: none; padding: 0; cursor: pointer;
+    background: rgba(250,247,242,0.35); transition: background 0.4s ease;
+  }
+  .banner-dot.active { background: var(--champagne); }
+  @media (max-width: 768px) {
+    .banner-boxes { left: 7vw; }
+    .banner-box-main { padding: 38px 30px 44px; }
+    .banner-box-small { right: -8px; bottom: -52px; width: 128px; height: 92px; }
+  }
+
   .photo-section {
     position: relative; z-index: 7;
     width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
@@ -1873,16 +1937,22 @@
     </div>
   </section>
 
-  <section class="mixmatch" id="mixmatch" aria-label="Mix and Match">
-    <div class="mixmatch-frame">
-      <img src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt="">
-      <div class="mixmatch-card" id="mixmatchCard">
-      <div class="mixmatch-thumbs">
-        <button class="mixmatch-thumb" type="button" data-product="Ivory Couture Floral Draped Blouse" aria-label="Ivory Couture Floral Draped Blouse"><img src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt=""></button>
-        <button class="mixmatch-thumb" type="button" data-product="Blush Ruffle Corset Dress" aria-label="Blush Ruffle Corset Dress"><img src="assets/migrasi/blush-ruffle-corset-dress.webp" alt=""></button>
-        <button class="mixmatch-thumb" type="button" data-product="Ivory Bouclé Blazer with Gold Buttons" aria-label="Ivory Bouclé Blazer with Gold Buttons"><img src="assets/migrasi/ivory-boucle-blazer-gold-buttons.webp" alt=""></button>
-        <button class="mixmatch-heart" type="button" id="mixmatchHeart" aria-label="Simpan look ini ke Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+  <section class="mixmatch" id="mixmatch" aria-label="Banner Maison Reine">
+    <div class="banner-carousel" id="bannerCarousel">
+      <div class="banner-slide active"><img src="assets/banner-carousel-1.webp" alt="Gaun hitam Maison Reine"></div>
+      <div class="banner-slide"><img src="assets/banner-carousel-2.webp" alt="Gaun kristal Maison Reine"></div>
+      <div class="banner-slide"><img src="assets/banner-carousel-3.webp" alt="Gaun hitam studio Maison Reine"></div>
+      <div class="banner-boxes">
+        <div class="banner-box-main">
+          <p class="banner-eyebrow">Maison Reine</p>
+          <h2>The Art of<br>Quiet Luxury</h2>
+          <div class="banner-box-small"><img id="bannerSmallImg" src="assets/banner-carousel-2.webp" alt=""></div>
+        </div>
       </div>
+      <div class="banner-dots" id="bannerDots">
+        <button class="banner-dot active" type="button" aria-label="Banner 1"></button>
+        <button class="banner-dot" type="button" aria-label="Banner 2"></button>
+        <button class="banner-dot" type="button" aria-label="Banner 3"></button>
       </div>
     </div>
   </section>
@@ -3325,6 +3395,30 @@
     if (e.key === "Escape" && checkoutDrawer.classList.contains("open")) closeCheckout();
   });
   syncBagBadge();
+
+  /* Banner carousel: foto berganti otomatis, kotak kecil mengikuti foto berikutnya. */
+  var bannerSlides = document.querySelectorAll(".banner-slide");
+  var bannerDots = document.querySelectorAll(".banner-dot");
+  var bannerSmallImg = document.getElementById("bannerSmallImg");
+  var bannerSources = ["assets/banner-carousel-1.webp", "assets/banner-carousel-2.webp", "assets/banner-carousel-3.webp"];
+  var bannerIndex = 0;
+  var bannerTimer = null;
+  function bannerShow(i) {
+    bannerIndex = (i + bannerSlides.length) % bannerSlides.length;
+    bannerSlides.forEach(function(slide, j) { slide.classList.toggle("active", j === bannerIndex); });
+    bannerDots.forEach(function(dot, j) { dot.classList.toggle("active", j === bannerIndex); });
+    if (bannerSmallImg) bannerSmallImg.src = bannerSources[(bannerIndex + 1) % bannerSources.length];
+  }
+  function bannerAuto() {
+    clearInterval(bannerTimer);
+    bannerTimer = setInterval(function() { bannerShow(bannerIndex + 1); }, 4500);
+  }
+  if (bannerSlides.length) {
+    bannerDots.forEach(function(dot, j) {
+      dot.addEventListener("click", function() { bannerShow(j); bannerAuto(); });
+    });
+    bannerAuto();
+  }
 
   /* Reveal teks section kutipan saat masuk layar. */
   var quoteSection = document.getElementById("section9");
