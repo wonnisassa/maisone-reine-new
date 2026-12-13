@@ -2126,6 +2126,17 @@
   }
   .creations-bg-next.show { opacity: 1; transform: scale(1); }
   .creations-note { line-height: 1.7; min-height: 44px; }
+
+  /* Bintang jatuh hero: canvas di atas langit, di bawah isi hero. */
+  .hero { overflow: hidden; }
+  .shooting-stars {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    z-index: 0; pointer-events: none;
+  }
+  .hero .carousel, .hero .headline-block, .hero .spacer, .hero .hero-footer {
+    position: relative; z-index: 1;
+  }
 </style>
 </head>
 <body>
@@ -2140,6 +2151,7 @@
   </header>
   <div class="hero-dwell">
   <section class="hero" aria-label="Hero Maison Reine">
+    <canvas class="shooting-stars" id="shootingStars" aria-hidden="true"></canvas>
 
     <div class="carousel" id="carousel">
       <button class="nav prev" id="prevBtn" aria-label="Previous">&#8249;</button>
@@ -4353,6 +4365,91 @@
     }, 30);
   }, true);
   syncBadge(false);
+})();
+</script>
+
+<script>
+(function() {
+  var canvas = document.getElementById("shootingStars");
+  if (!canvas || !canvas.getContext) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ctx = canvas.getContext("2d");
+  var hero = canvas.parentElement;
+  var W = 0, H = 0, stars = [], running = false, visible = true, lastSpawn = 0, nextGap = 300;
+  function resize() {
+    var r = hero.getBoundingClientRect();
+    W = Math.max(1, Math.round(r.width));
+    H = Math.max(1, Math.round(r.height));
+    canvas.width = W; canvas.height = H;
+  }
+  resize();
+  window.addEventListener("resize", resize);
+  function spawn() {
+    var fromLeft = Math.random() < 0.5;
+    var angle = (Math.random() * 18 + 24) * Math.PI / 180;
+    var speed = Math.random() * 260 + 520;
+    stars.push({
+      x: fromLeft ? Math.random() * W * 0.55 : W * 0.45 + Math.random() * W * 0.55,
+      y: Math.random() * H * 0.45,
+      vx: (fromLeft ? 1 : -1) * Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      len: Math.random() * 130 + 170,
+      life: 0,
+      maxLife: Math.random() * 500 + 900,
+      warm: Math.random() < 0.35
+    });
+  }
+  function frame(now) {
+    if (!visible) { running = false; ctx.clearRect(0, 0, W, H); return; }
+    if (!lastSpawn) lastSpawn = now;
+    if (now - lastSpawn >= nextGap) {
+      spawn();
+      if (Math.random() < 0.35) spawn();
+      lastSpawn = now;
+      nextGap = 900 + Math.random() * 1100;
+    }
+    ctx.clearRect(0, 0, W, H);
+    var dt = 16.7;
+    stars = stars.filter(function(s) { return s.life < s.maxLife; });
+    stars.forEach(function(s) {
+      s.life += dt;
+      s.x += s.vx * dt / 1000;
+      s.y += s.vy * dt / 1000;
+      var fade = Math.sin(Math.PI * Math.min(1, s.life / s.maxLife));
+      var tailX = s.x - s.vx / Math.hypot(s.vx, s.vy) * s.len;
+      var tailY = s.y - s.vy / Math.hypot(s.vx, s.vy) * s.len;
+      var grad = ctx.createLinearGradient(s.x, s.y, tailX, tailY);
+      var head = s.warm ? "255,232,190" : "255,255,255";
+      grad.addColorStop(0, "rgba(" + head + "," + (0.95 * fade) + ")");
+      grad.addColorStop(0.35, "rgba(" + head + "," + (0.45 * fade) + ")");
+      grad.addColorStop(1, "rgba(" + head + ",0)");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = 2;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(s.x, s.y);
+      ctx.lineTo(tailX, tailY);
+      ctx.stroke();
+      ctx.fillStyle = "rgba(" + head + "," + fade + ")";
+      ctx.beginPath();
+      ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    if (running) return;
+    running = true; lastSpawn = 0;
+    requestAnimationFrame(frame);
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function(entries) {
+      visible = entries[0].isIntersecting;
+      if (visible) start();
+    }, { threshold: 0.05 }).observe(hero);
+  } else {
+    start();
+  }
 })();
 </script>
 </body>
