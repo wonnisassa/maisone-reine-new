@@ -437,30 +437,29 @@
   .page-header .search-icon:hover { color: var(--gold); }
   .search-overlay {
     position: fixed; inset: 0; z-index: 200;
-    background: rgba(17,17,17,0.30);
-    -webkit-backdrop-filter: blur(9px);
-    backdrop-filter: blur(9px);
-    clip-path: circle(0px at var(--sx, 92%) var(--sy, 48px));
+    background: rgba(17,17,17,0.34);
+    -webkit-backdrop-filter: blur(7px);
+    backdrop-filter: blur(7px);
+    opacity: 0;
     visibility: hidden;
-    transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.65s;
+    transition: opacity 0.45s ease, visibility 0s linear 0.45s;
   }
   .search-overlay.open {
-    clip-path: circle(150% at var(--sx, 92%) var(--sy, 48px));
+    opacity: 1;
     visibility: visible;
-    transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+    transition: opacity 0.45s ease, visibility 0s;
   }
   .search-ripple {
     position: fixed; z-index: 201; pointer-events: none;
     width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
     border: 2px solid rgba(201,169,106,0.9);
-    box-shadow: 0 0 0 1px rgba(250,247,242,0.35), inset 0 0 12px rgba(201,169,106,0.35);
-    animation: searchRipple 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: searchRipple 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   @keyframes searchRipple {
     0% { transform: scale(0.4); opacity: 1; }
     45% { opacity: 0.8; }
     75% { opacity: 0.45; }
-    100% { transform: scale(16); opacity: 0; }
+    100% { transform: scale(12); opacity: 0; }
   }
   .search-box {
     position: absolute; left: 50%; top: 50%;
@@ -1255,6 +1254,7 @@
   var isBelanja = /belanja\.html/.test(window.location.pathname);
   var lastResults = [];
   var activeIdx = -1;
+  var pausedVideos = [];
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
   function renderHint() {
@@ -1305,7 +1305,7 @@
         r.className = "search-ripple";
         r.style.left = x + "px"; r.style.top = y + "px";
         document.body.appendChild(r);
-        setTimeout(function() { r.remove(); }, 1500);
+        setTimeout(function() { r.remove(); }, 1200);
       }, delay);
     });
   }
@@ -1319,6 +1319,10 @@
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    pausedVideos = [];
+    document.querySelectorAll("video").forEach(function(v) {
+      if (!v.paused) { v.pause(); pausedVideos.push(v); }
+    });
     spawnRipples(x, y);
     if (!input.value.trim()) renderHint(); else renderResults();
     setTimeout(function() { input.focus(); }, 520);
@@ -1327,6 +1331,8 @@
     overlay.classList.remove("open");
     overlay.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
+    pausedVideos.forEach(function(v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function() {}); });
+    pausedVideos = [];
     if (!instant) btn.focus();
   }
   btn.addEventListener("click", openSearch);
