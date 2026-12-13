@@ -2143,6 +2143,37 @@
   .shop, .gift, .mixmatch, #section9, .photo-section, .footer {
     margin-top: 5px;
   }
+
+  /* Transisi cover pager seperti contoh: panel lama diam di belakang,
+     panel baru naik dari bawah menutupinya, satu gestur satu panel.
+     Section grid besar menyesuaikan dengan scroll di dalam panel. */
+  body.pager-on { overflow: hidden; height: 100dvh; }
+  .pager-panel {
+    position: fixed; inset: 0;
+    overflow-y: auto; overflow-x: hidden;
+    background: #FAF7F2;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 -18px 40px rgba(0,0,0,0.45);
+    will-change: transform;
+    scrollbar-width: none;
+  }
+  .pager-panel::-webkit-scrollbar { width: 0; height: 0; }
+  .pager-panel > section, .pager-panel > footer { margin-top: 0 !important; }
+  .pager-panel .hero, .pager-panel .creations { position: relative; top: auto; }
+  .pager-panel .quote-section { min-height: 100dvh; }
+  .pager-dots {
+    position: fixed; right: 16px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 10px; z-index: 60;
+  }
+  .pager-dots button {
+    width: 8px; height: 8px; border-radius: 50%; border: none; padding: 0;
+    background: rgba(138,125,112,0.45); cursor: pointer;
+    transition: transform 0.3s ease, background 0.3s ease;
+  }
+  .pager-dots button.on { background: #C9A96A; transform: scale(1.4); }
+  @media (prefers-reduced-motion: reduce) {
+    .pager-panel { transition: none; }
+  }
 </style>
 </head>
 <body>
@@ -2766,7 +2797,7 @@
   if (newArrivalsMore) newArrivalsMore.addEventListener("click", function(e) {
     e.stopPropagation();
     var shopEl = document.getElementById("shop");
-    if (shopEl) shopEl.scrollIntoView({ behavior: "smooth" });
+    if (shopEl) (window.maisonPagerGoTo ? window.maisonPagerGoTo("shop") : shopEl.scrollIntoView({ behavior: "smooth" }));
   });
 
   // Section 6 Discover the Look: klik look menampilkan Shop the Look
@@ -2786,7 +2817,7 @@
   var discoverMore = document.getElementById("discoverMore");
   if (discoverMore) discoverMore.addEventListener("click", function() {
     var shopEl = document.getElementById("shop");
-    if (shopEl) shopEl.scrollIntoView({ behavior: "smooth" });
+    if (shopEl) (window.maisonPagerGoTo ? window.maisonPagerGoTo("shop") : shopEl.scrollIntoView({ behavior: "smooth" }));
   });
 
   // Section Ring: cincin look 2D seperti Stillroom, sesudah Discover, sebelum Creations.
@@ -3089,7 +3120,7 @@
   });
   document.getElementById("creationsDiscover").addEventListener("click", function() {
     var shopEl = document.getElementById("shop");
-    if (shopEl) shopEl.scrollIntoView({ behavior: "smooth" });
+    if (shopEl) (window.maisonPagerGoTo ? window.maisonPagerGoTo("shop") : shopEl.scrollIntoView({ behavior: "smooth" }));
   });
 
   // Section 7 Gift Finder tanpa AI: 4 langkah seperti screenshot referensi, filter statis dengan skor
@@ -3982,7 +4013,7 @@
         if (entry.isIntersecting) darkVisible.add(entry.target);
         else darkVisible.delete(entry.target);
       });
-      siteHeader.classList.toggle("on-dark", darkVisible.size > 0);
+      siteHeader.classList.toggle("on-dark", document.body.dataset.pagerDark ? document.body.dataset.pagerDark === "1" : darkVisible.size > 0);
     }, { rootMargin: "0px 0px -82% 0px", threshold: 0 });
     darkSections.forEach(function(section) { darkObserver.observe(section); });
   }
@@ -4014,7 +4045,7 @@
   document.querySelectorAll("[data-footer-collection]").forEach(function(btn) {
     btn.addEventListener("click", function() {
       if (footerNote) footerNote.textContent = "";
-      if (shopSection) shopSection.scrollIntoView({ behavior: "smooth" });
+      if (shopSection) (window.maisonPagerGoTo ? window.maisonPagerGoTo("shop") : shopSection.scrollIntoView({ behavior: "smooth" }));
     });
   });
   document.querySelectorAll("[data-footer-menu]").forEach(function(btn) {
@@ -4487,6 +4518,106 @@
   } else {
     start();
   }
+})();
+</script>
+
+<script>
+(function() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var ids = ["heroPanel","new-arrivals","topQuote","discover","ring","creations","shop","gift","mixmatch","section9","section10","footer"];
+  var hero = document.querySelector(".hero");
+  if (hero && !hero.id) hero.id = "heroPanel";
+  var sections = ids.map(function(id) { return document.getElementById(id); }).filter(Boolean);
+  if (sections.length < 3) return;
+  var darkIds = { heroPanel:1, topQuote:1, creations:1, gift:1, mixmatch:1, section9:1, section10:1, footer:1 };
+  var panels = sections.map(function(section, i) {
+    var panel = document.createElement("div");
+    panel.className = "pager-panel";
+    panel.style.zIndex = String(10 + i);
+    panel.dataset.sectionId = section.id;
+    section.parentNode.insertBefore(panel, section);
+    panel.appendChild(section);
+    return panel;
+  });
+  document.querySelectorAll(".hero-dwell, .creations-dwell").forEach(function(w) { w.remove(); });
+  document.body.classList.add("pager-on");
+  var dots = document.createElement("nav");
+  dots.className = "pager-dots";
+  dots.setAttribute("aria-label", "Section navigation");
+  panels.forEach(function(panel, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Section " + (i + 1));
+    b.addEventListener("click", function() { go(i); });
+    dots.appendChild(b);
+  });
+  document.body.appendChild(dots);
+  var index = 0, lock = false;
+  function overlayOpen() {
+    return document.querySelector(".shop-detail-backdrop:not([hidden]), .menu-drawer.open, .checkout-sidebar.open, .wishlist-drawer.open, .search-overlay.open, .search-curtain.open");
+  }
+  function render() {
+    panels.forEach(function(panel, i) {
+      panel.style.transform = i <= index ? "translateY(0)" : "translateY(100%)";
+      panel.style.pointerEvents = i === index ? "auto" : "none";
+    });
+    Array.prototype.forEach.call(dots.children, function(d, i) { d.className = i === index ? "on" : ""; });
+    document.body.dataset.pagerDark = darkIds[panels[index].dataset.sectionId] ? "1" : "0";
+    var header = document.querySelector(".header");
+    if (header) header.classList.toggle("on-dark", document.body.dataset.pagerDark === "1");
+  }
+  function go(n) {
+    var next = Math.max(0, Math.min(panels.length - 1, n));
+    if (next === index) { render(); return; }
+    index = next;
+    if (next > 0) panels[index].scrollTop = 0;
+    render();
+  }
+  window.maisonPagerGoTo = function(id) {
+    var i = panels.findIndex(function(p) { return p.dataset.sectionId === id; });
+    if (i >= 0) go(i);
+  };
+  function atEdge(dir) {
+    var p = panels[index];
+    if (dir > 0) return p.scrollTop + p.clientHeight >= p.scrollHeight - 2;
+    return p.scrollTop <= 2;
+  }
+  window.addEventListener("wheel", function(e) {
+    if (overlayOpen() || lock || Math.abs(e.deltaY) < 8) return;
+    var dir = e.deltaY > 0 ? 1 : -1;
+    if (!atEdge(dir)) return;
+    if ((dir > 0 && index >= panels.length - 1) || (dir < 0 && index <= 0)) return;
+    e.preventDefault();
+    lock = true;
+    go(index + dir);
+    setTimeout(function() { lock = false; }, 1000);
+  }, { passive: false });
+  var touchY = null;
+  window.addEventListener("touchstart", function(e) { touchY = e.touches[0].clientY; }, { passive: true });
+  window.addEventListener("touchend", function(e) {
+    if (touchY === null || overlayOpen() || lock) return;
+    var dy = touchY - e.changedTouches[0].clientY;
+    touchY = null;
+    if (Math.abs(dy) < 60) return;
+    var dir = dy > 0 ? 1 : -1;
+    if (!atEdge(dir)) return;
+    lock = true;
+    go(index + dir);
+    setTimeout(function() { lock = false; }, 1000);
+  }, { passive: true });
+  window.addEventListener("keydown", function(e) {
+    if (overlayOpen() || lock) return;
+    if (e.key === "ArrowDown" || e.key === "PageDown") {
+      if (!atEdge(1)) return;
+      e.preventDefault(); lock = true; go(index + 1);
+      setTimeout(function() { lock = false; }, 1000);
+    } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+      if (!atEdge(-1)) return;
+      e.preventDefault(); lock = true; go(index - 1);
+      setTimeout(function() { lock = false; }, 1000);
+    }
+  });
+  render();
 })();
 </script>
 </body>
