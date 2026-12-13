@@ -1682,6 +1682,34 @@
     box-shadow: 0 24px 48px rgba(0,0,0,0.5);
   }
   .banner-box-small img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .banner-previews {
+    position: absolute; z-index: 3; right: 4vw; bottom: 36px;
+    display: flex; align-items: flex-end;
+  }
+  .banner-preview {
+    width: 168px; height: 112px; padding: 0; cursor: pointer; overflow: hidden;
+    border: 1px solid rgba(250,247,242,0.55); background: #111111;
+    box-shadow: 0 20px 44px rgba(0,0,0,0.5);
+    transition: transform 0.45s ease, border-color 0.45s ease;
+  }
+  .banner-preview + .banner-preview { margin-left: -26px; }
+  .banner-preview:nth-child(1) { transform: translateY(14px); }
+  .banner-preview:nth-child(2) { transform: translateY(0); }
+  .banner-preview:nth-child(3) { transform: translateY(22px); }
+  .banner-preview img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.78; transition: opacity 0.45s ease; }
+  .banner-preview:hover img, .banner-preview.active img { opacity: 1; }
+  .banner-preview.active { border-color: var(--champagne); z-index: 2; }
+  .banner-preview.active:nth-child(1) { transform: translateY(2px); }
+  .banner-preview.active:nth-child(2) { transform: translateY(-12px); }
+  .banner-preview.active:nth-child(3) { transform: translateY(10px); }
+  .banner-text-swap { transition: opacity 0.35s ease, transform 0.35s ease; }
+  .banner-text-swap.fading { opacity: 0; transform: translateY(8px); }
+  @media (max-width: 768px) {
+    .banner-previews { right: 5vw; bottom: 24px; }
+    .banner-preview { width: 108px; height: 74px; }
+    .banner-preview + .banner-preview { margin-left: -18px; }
+  }
+
   .banner-dots {
     position: absolute; z-index: 3; left: 6vw; bottom: 34px; display: flex; gap: 10px;
   }
@@ -1944,15 +1972,16 @@
       <div class="banner-slide"><img src="assets/banner-carousel-3.webp" alt="Gaun hitam studio Maison Reine"></div>
       <div class="banner-boxes">
         <div class="banner-box-main">
-          <p class="banner-eyebrow">Maison Reine</p>
-          <h2>The Art of<br>Quiet Luxury</h2>
-          <div class="banner-box-small"><img id="bannerSmallImg" src="assets/banner-carousel-2.webp" alt=""></div>
+          <div class="banner-text-swap" id="bannerTextSwap">
+            <p class="banner-eyebrow" id="bannerEyebrow">Noir Lace</p>
+            <h2 id="bannerTitle">Midnight<br>in Lace</h2>
+          </div>
         </div>
       </div>
-      <div class="banner-dots" id="bannerDots">
-        <button class="banner-dot active" type="button" aria-label="Banner 1"></button>
-        <button class="banner-dot" type="button" aria-label="Banner 2"></button>
-        <button class="banner-dot" type="button" aria-label="Banner 3"></button>
+      <div class="banner-previews" id="bannerPreviews">
+        <button class="banner-preview active" type="button" aria-label="Preview gaun hitam lace"><img src="assets/banner-carousel-1.webp" alt=""></button>
+        <button class="banner-preview" type="button" aria-label="Preview gaun kristal"><img src="assets/banner-carousel-2.webp" alt=""></button>
+        <button class="banner-preview" type="button" aria-label="Preview gaun hitam studio"><img src="assets/banner-carousel-3.webp" alt=""></button>
       </div>
     </div>
   </section>
@@ -3396,26 +3425,39 @@
   });
   syncBagBadge();
 
-  /* Banner carousel: foto berganti otomatis, kotak kecil mengikuti foto berikutnya. */
+  /* Banner carousel: foto berganti otomatis, preview kanan bawah, teks tiap foto berbeda. */
   var bannerSlides = document.querySelectorAll(".banner-slide");
-  var bannerDots = document.querySelectorAll(".banner-dot");
-  var bannerSmallImg = document.getElementById("bannerSmallImg");
-  var bannerSources = ["assets/banner-carousel-1.webp", "assets/banner-carousel-2.webp", "assets/banner-carousel-3.webp"];
+  var bannerPreviews = document.querySelectorAll(".banner-preview");
+  var bannerEyebrow = document.getElementById("bannerEyebrow");
+  var bannerTitle = document.getElementById("bannerTitle");
+  var bannerTextSwap = document.getElementById("bannerTextSwap");
+  var bannerTexts = [
+    { eyebrow: "Noir Lace", title: "Midnight<br>in Lace" },
+    { eyebrow: "Crystal Light", title: "Radiance<br>in Crystal" },
+    { eyebrow: "Studio Noir", title: "Bold<br>in Black" }
+  ];
   var bannerIndex = 0;
   var bannerTimer = null;
   function bannerShow(i) {
     bannerIndex = (i + bannerSlides.length) % bannerSlides.length;
     bannerSlides.forEach(function(slide, j) { slide.classList.toggle("active", j === bannerIndex); });
-    bannerDots.forEach(function(dot, j) { dot.classList.toggle("active", j === bannerIndex); });
-    if (bannerSmallImg) bannerSmallImg.src = bannerSources[(bannerIndex + 1) % bannerSources.length];
+    bannerPreviews.forEach(function(preview, j) { preview.classList.toggle("active", j === bannerIndex); });
+    if (bannerTextSwap && bannerEyebrow && bannerTitle) {
+      bannerTextSwap.classList.add("fading");
+      setTimeout(function() {
+        bannerEyebrow.textContent = bannerTexts[bannerIndex].eyebrow;
+        bannerTitle.innerHTML = bannerTexts[bannerIndex].title;
+        bannerTextSwap.classList.remove("fading");
+      }, 350);
+    }
   }
   function bannerAuto() {
     clearInterval(bannerTimer);
     bannerTimer = setInterval(function() { bannerShow(bannerIndex + 1); }, 4500);
   }
   if (bannerSlides.length) {
-    bannerDots.forEach(function(dot, j) {
-      dot.addEventListener("click", function() { bannerShow(j); bannerAuto(); });
+    bannerPreviews.forEach(function(preview, j) {
+      preview.addEventListener("click", function() { bannerShow(j); bannerAuto(); });
     });
     bannerAuto();
   }
