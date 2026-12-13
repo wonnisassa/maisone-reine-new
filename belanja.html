@@ -259,6 +259,44 @@
     overflow-y: auto; padding: 32px 16px;
   }
   .shop-detail-backdrop[hidden] { display: none; }
+  /* Popup deskripsi smooth: backdrop fade, dialog naik halus, loading skeleton shimmer. */
+  .shop-detail-backdrop { opacity: 0; transition: opacity 0.32s ease; }
+  .shop-detail-backdrop.show { opacity: 1; }
+  .shop-detail {
+    opacity: 0; transform: translateY(26px) scale(0.985);
+    transition: opacity 0.42s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .shop-detail-backdrop.show .shop-detail { opacity: 1; transform: translateY(0) scale(1); }
+  .shop-detail > *:not(.shop-skeleton):not(.shop-detail-close) {
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .shop-detail.is-loading > *:not(.shop-skeleton):not(.shop-detail-close) {
+    opacity: 0; transform: translateY(10px);
+  }
+  .shop-skeleton {
+    position: absolute; inset: 0; z-index: 3; background: var(--ivory);
+    padding: 28px; opacity: 0; pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .shop-detail.is-loading .shop-skeleton { opacity: 1; }
+  .shop-skel-block {
+    border-radius: 4px;
+    background: linear-gradient(100deg, #EFE7DA 40%, #FAF7F2 50%, #EFE7DA 60%);
+    background-size: 220% 100%;
+    animation: shopSkelShimmer 1.25s ease-in-out infinite;
+  }
+  @keyframes shopSkelShimmer {
+    from { background-position: 130% 0; }
+    to { background-position: -90% 0; }
+  }
+  .shop-skel-photo { width: min(420px, 100%); margin: 0 auto; aspect-ratio: 3 / 4; }
+  .shop-skel-line { height: 16px; margin: 22px auto 0; }
+  .shop-skel-line.w60 { width: 60%; }
+  .shop-skel-line.w35 { width: 35%; height: 13px; margin-top: 14px; }
+  .shop-skel-line.w45 { width: 45%; height: 11px; margin-top: 12px; }
+  .shop-skel-buttons { display: flex; gap: 12px; justify-content: center; margin-top: 26px; }
+  .shop-skel-btn { width: 150px; height: 42px; border-radius: 999px; }
+
   .shop-detail {
     position: relative;
     width: min(640px, 100%);
@@ -410,6 +448,16 @@
   <div class="shop-detail-backdrop" id="shopDetailBackdrop" hidden>
     <div class="shop-detail" role="dialog" aria-modal="true" aria-labelledby="shopDetailName">
       <button class="shop-detail-close" id="shopDetailClose" type="button" aria-label="Tutup">&times;</button>
+      <div class="shop-skeleton" aria-hidden="true">
+        <div class="shop-skel-block shop-skel-photo"></div>
+        <div class="shop-skel-block shop-skel-line w60"></div>
+        <div class="shop-skel-block shop-skel-line w35"></div>
+        <div class="shop-skel-block shop-skel-line w45"></div>
+        <div class="shop-skel-buttons">
+          <div class="shop-skel-block shop-skel-btn"></div>
+          <div class="shop-skel-block shop-skel-btn"></div>
+        </div>
+      </div>
       <div class="shop-detail-photo">
         <img class="shop-detail-photo-img" id="shopDetailPhotoImg" src="" alt="" hidden>
         <span class="shop-detail-photo-placeholder" id="shopDetailPhotoPlaceholder">
@@ -910,10 +958,29 @@
     });
     document.querySelectorAll(".shop-acc-body").forEach(function(body) { body.hidden = true; });
     shopRenderSuggest(p);
+    var shopDetailDialog = shopDetailBackdrop.querySelector(".shop-detail");
+    shopDetailDialog.classList.add("is-loading");
     shopDetailBackdrop.hidden = false;
+    requestAnimationFrame(function() {
+      requestAnimationFrame(function() { shopDetailBackdrop.classList.add("show"); });
+    });
+    var shopSkeletonDone = false;
+    function shopHideSkeleton() {
+      if (shopSkeletonDone) return;
+      shopSkeletonDone = true;
+      shopDetailDialog.classList.remove("is-loading");
+    }
+    if (p.photo && !shopDetailPhotoImg.complete) {
+      shopDetailPhotoImg.onload = function() { setTimeout(shopHideSkeleton, 420); };
+      shopDetailPhotoImg.onerror = function() { setTimeout(shopHideSkeleton, 420); };
+      setTimeout(shopHideSkeleton, 1800);
+    } else {
+      setTimeout(shopHideSkeleton, 650);
+    }
   }
   function closeShopDetail() {
-    shopDetailBackdrop.hidden = true;
+    shopDetailBackdrop.classList.remove("show");
+    setTimeout(function() { shopDetailBackdrop.hidden = true; }, 300);
   }
   document.getElementById("shopDetailClose").addEventListener("click", closeShopDetail);
   shopDetailBackdrop.addEventListener("click", function(e) {
