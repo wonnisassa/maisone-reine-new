@@ -443,14 +443,15 @@
   .search-ripple {
     position: fixed; z-index: 201; pointer-events: none;
     width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%;
-    border: 1.5px solid rgba(201,169,106,0.85);
+    border: 2.5px solid rgba(201,169,106,0.95);
     box-shadow: 0 0 0 1px rgba(250,247,242,0.35), inset 0 0 12px rgba(201,169,106,0.35);
-    animation: searchRipple 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: searchRipple 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
   @keyframes searchRipple {
-    0% { transform: scale(0.4); opacity: 0.95; }
-    55% { opacity: 0.55; }
-    100% { transform: scale(46); opacity: 0; }
+    0% { transform: scale(0.4); opacity: 1; }
+    45% { opacity: 0.8; }
+    75% { opacity: 0.45; }
+    100% { transform: scale(30); opacity: 0; }
   }
   .search-box {
     position: absolute; left: 50%; top: 50%;
@@ -1269,13 +1270,13 @@
     }
   }
   function spawnRipples(x, y) {
-    [0, 160, 340].forEach(function(delay) {
+    [0, 230, 480].forEach(function(delay) {
       setTimeout(function() {
         var r = document.createElement("span");
         r.className = "search-ripple";
         r.style.left = x + "px"; r.style.top = y + "px";
         document.body.appendChild(r);
-        setTimeout(function() { r.remove(); }, 1250);
+        setTimeout(function() { r.remove(); }, 1800);
       }, delay);
     });
   }
