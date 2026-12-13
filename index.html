@@ -4556,7 +4556,7 @@
     dots.appendChild(b);
   });
   document.body.appendChild(dots);
-  var index = 0, lock = false;
+  var index = 0, lock = false, lastWheelAt = 0, advanceAt = 0;
   function overlayOpen() {
     return document.querySelector(".shop-detail-backdrop:not([hidden]), .menu-drawer.open, .checkout-sidebar.open, .wishlist-drawer.open, .search-overlay.open, .search-curtain.open");
   }
@@ -4586,9 +4586,16 @@
     if (dir > 0) return p.scrollTop + p.clientHeight >= p.scrollHeight - 2;
     return p.scrollTop <= 2;
   }
+  function scheduleUnlock() {
+    setTimeout(function() {
+      if (Date.now() - lastWheelAt > 400 && Date.now() - advanceAt > 950) lock = false;
+      else scheduleUnlock();
+    }, 200);
+  }
   window.addEventListener("wheel", function(e) {
     if (overlayOpen()) return;
     e.preventDefault();
+    lastWheelAt = Date.now();
     if (lock || Math.abs(e.deltaY) < 4) return;
     var dir = e.deltaY > 0 ? 1 : -1;
     var panel = panels[index];
@@ -4598,8 +4605,9 @@
     }
     if ((dir > 0 && index >= panels.length - 1) || (dir < 0 && index <= 0)) return;
     lock = true;
+    advanceAt = Date.now();
     go(index + dir);
-    setTimeout(function() { lock = false; }, 1400);
+    scheduleUnlock();
   }, { passive: false });
   var touchY = null;
   window.addEventListener("touchstart", function(e) { touchY = e.touches[0].clientY; }, { passive: true });
