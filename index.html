@@ -2137,6 +2137,12 @@
   .hero .carousel, .hero .headline-block, .hero .spacer, .hero .hero-footer {
     position: relative; z-index: 1;
   }
+
+  /* Jarak antar section 5px di halaman utama. */
+  .new-arrivals, .top-quote, .discover, .ring, .creations-dwell,
+  .shop, .gift, .mixmatch, #section9, .photo-section, .footer {
+    margin-top: 5px;
+  }
 </style>
 </head>
 <body>
@@ -3230,7 +3236,7 @@
       var addBtn = document.createElement("button");
       addBtn.className = "gift-add-btn";
       addBtn.type = "button";
-      addBtn.setAttribute("aria-label", "Tambah " + p.name + " ke Tas");
+      addBtn.setAttribute("aria-label", "Add " + p.name + " to Bag");
       addBtn.innerHTML = "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M24 13v22M13 24h22\" stroke=\"#C9A96A\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/><rect x=\"20.4\" y=\"20.4\" width=\"7.2\" height=\"7.2\" transform=\"rotate(45 24 24)\" fill=\"#C9A96A\"/></svg>";
       try { if (JSON.parse(localStorage.getItem("maison-reine-cart") || "[]").indexOf(p.name) !== -1) addBtn.classList.add("added"); } catch (e) {}
       addBtn.addEventListener("click", function(e) {
@@ -4032,7 +4038,7 @@
   document.querySelectorAll("[data-footer-legal]").forEach(function(btn) {
     btn.addEventListener("click", function() {
       if (btn.getAttribute("data-footer-legal") === "privacy") {
-        if (footerNote) footerNote.textContent = "Privacy Policy akan ditambahkan.";
+        if (footerNote) footerNote.textContent = "Privacy Policy coming soon.";
       }
     });
   });
