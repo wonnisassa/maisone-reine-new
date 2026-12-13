@@ -47,7 +47,7 @@
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 119px 24px 30px;
+    padding: 104px 24px 26px;
     background: #14100c;
     overflow: hidden;
   }
@@ -61,12 +61,12 @@
   .hero::after {
     content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
     background:
-      radial-gradient(ellipse 80% 62% at 50% 42%, rgba(20,16,12,0.18), rgba(20,16,12,0.62) 78%),
+      radial-gradient(ellipse 80% 62% at 50% 42%, rgba(20,16,12,0.34), rgba(20,16,12,0.68) 78%),
       linear-gradient(to bottom, rgba(20,16,12,0.62) 0%, rgba(20,16,12,0.28) 34%, rgba(20,16,12,0.42) 68%, rgba(12,9,7,0.88) 100%);
   }
   .hero .headline-block { position: relative; }
   .hero .headline-block::before {
-    content: ""; display: block; width: 56px; height: 1px; margin: 0 auto 26px;
+    content: ""; display: block; width: 56px; height: 1px; margin: 0 auto 18px;
     background: linear-gradient(to right, transparent, var(--champagne), transparent);
   }
 
@@ -187,7 +187,7 @@
     position: relative;
     width: 100%;
     max-width: 920px;
-    margin-top: 50px;
+    margin-top: 14px;
     z-index: 2;
     cursor: grab;
     user-select: none;
@@ -234,7 +234,7 @@
     top: 50%; transform: translateY(-50%);
     width: 32px; height: 32px;
     border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.5);
+    border: 1px solid rgba(250,247,242,0.75);
     background: rgba(20,16,12,0.45);
     backdrop-filter: blur(6px);
     color: #fff;
@@ -249,13 +249,13 @@
 
   /* BLOK TEKS DI BAWAH CARD - celah 35 px dari bawah card, tanpa label di bawah card */
   .headline-block {
-    margin-top: 35px;
+    margin-top: 20px;
     text-align: center;
     z-index: 2;
   }
   h1 {
     font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-    font-size: clamp(38px, 4.6vw, 64px);
+    font-size: clamp(34px, 4vw, 56px);
     line-height: 1.08;
     font-weight: 500;
     letter-spacing: 0.01em;
@@ -264,7 +264,7 @@
     text-shadow: 0 4px 32px rgba(0,0,0,0.6);
   }
   .subheadline {
-    margin-top: 24px;
+    margin-top: 18px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 11px;
     letter-spacing: 0.42em;
@@ -1474,8 +1474,8 @@
   </header>
   <div class="hero-dwell">
   <section class="hero" aria-label="Hero Maison Reine">
-    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/hero-video/explore-fresh-designs.jpg" aria-hidden="true">
-      <source src="assets/hero-video/explore-fresh-designs.mp4" type="video/mp4">
+    <video class="hero-bg" autoplay muted loop playsinline preload="auto" poster="assets/hero-video/cut-and-stitched-by-hand.jpg" aria-hidden="true">
+      <source src="assets/hero-video/cut-and-stitched-by-hand.mp4" type="video/mp4">
     </video>
 
     <div class="carousel" id="carousel">
