@@ -328,6 +328,11 @@
   .shop-size-table th, .shop-size-table td { padding: 7px 6px; text-align: center; border-bottom: 1px solid rgba(185,151,91,0.25); }
   .shop-size-table th { font-family: Arial, Helvetica, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; font-size: 10.5px; color: var(--gold); }
   .shop-size-note { font-size: 12px; line-height: 1.6; color: var(--taupe); }
+  .shop-detail-card { min-width: 0; }
+  .shop-detail-scroll { overflow-x: hidden; }
+  .shop-size-table { table-layout: fixed; }
+  .shop-suggest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shop-suggest-card { min-width: 0; }
   .shop-skeleton { display: grid; grid-template-columns: 56% 44%; padding: 0; }
   .shop-skel-photo { width: 100%; height: 100%; margin: 0; aspect-ratio: auto; border-radius: 0; }
   @media (max-width: 768px) {
@@ -720,20 +725,7 @@
           <div class="shop-acc-item">
             <button class="shop-acc-head" type="button" aria-expanded="false">How to Style <span>+</span></button>
             <div class="shop-acc-body" id="shopStyleBody" hidden></div>
-            <div class="shop-acc-item">
-            <button class="shop-acc-head" type="button" aria-expanded="false">Panduan Ukuran <span>+</span></button>
-            <div class="shop-acc-body" hidden>
-              <table class="shop-size-table">
-                <tr><th>Ukuran</th><th>Dada</th><th>Pinggang</th><th>Pinggul</th></tr>
-                <tr><td>S</td><td>84 cm</td><td>66 cm</td><td>90 cm</td></tr>
-                <tr><td>M</td><td>88 cm</td><td>70 cm</td><td>94 cm</td></tr>
-                <tr><td>L</td><td>92 cm</td><td>74 cm</td><td>98 cm</td></tr>
-                <tr><td>XL</td><td>96 cm</td><td>78 cm</td><td>102 cm</td></tr>
-              </table>
-              <p class="shop-size-note">Ukur lingkar dada, pinggang, dan pinggul dengan pita ukur yang pas di badan. Bila berada di antara dua ukuran, pilih ukuran yang lebih besar untuk potongan yang lebih leluasa.</p>
-            </div>
           </div>
-        </div>
           <div class="shop-acc-item">
             <button class="shop-acc-head" type="button" aria-expanded="false">Panduan Ukuran <span>+</span></button>
             <div class="shop-acc-body" hidden>
