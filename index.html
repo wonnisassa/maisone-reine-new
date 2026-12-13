@@ -3218,11 +3218,11 @@
       shopDetailDialog.classList.remove("is-loading");
     }
     if (p.photo && !shopDetailPhotoImg.complete) {
-      shopDetailPhotoImg.onload = function() { setTimeout(shopHideSkeleton, 420); };
-      shopDetailPhotoImg.onerror = function() { setTimeout(shopHideSkeleton, 420); };
+      shopDetailPhotoImg.onload = function() { setTimeout(shopHideSkeleton, 700); };
+      shopDetailPhotoImg.onerror = function() { setTimeout(shopHideSkeleton, 700); };
       setTimeout(shopHideSkeleton, 1800);
     } else {
-      setTimeout(shopHideSkeleton, 650);
+      setTimeout(shopHideSkeleton, 950);
     }
   }
   function closeShopDetail() {
