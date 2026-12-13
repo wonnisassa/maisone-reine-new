@@ -4385,7 +4385,7 @@
   resize();
   window.addEventListener("resize", resize);
   function spawn() {
-    var fromLeft = Math.random() < 0.5;
+    var fromLeft = true;
     var angle = (Math.random() * 18 + 24) * Math.PI / 180;
     var speed = Math.random() * 260 + 520;
     stars.push({
