@@ -2214,6 +2214,10 @@
   .banner-carousel, .quote-section {
     width: 100%; margin-left: 0; margin-right: 0;
   }
+
+  /* Bagian atas panel rata dengan pinggir halaman, tanpa strip. */
+  .pager-panel:not([data-section-id="heroPanel"]) { padding-top: 0; }
+  .pager-panel .quote-section { min-height: 100dvh; }
 </style>
 </head>
 <body>
