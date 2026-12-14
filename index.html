@@ -4568,7 +4568,7 @@
 <script>
 (function() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var ids = ["heroPanel","new-arrivals","topQuote","discover","ring","creations","shop","gift","mixmatch","section9","section10","footer"];
+  var ids = ["heroPanel","new-arrivals","topQuote","discover","ring","creations","shop","gift","mixmatch","section9","section10"];
   var hero = document.querySelector(".hero");
   if (hero && !hero.id) hero.id = "heroPanel";
   var sections = ids.map(function(id) { return document.getElementById(id); }).filter(Boolean);
@@ -4588,6 +4588,8 @@
     panel.appendChild(section);
     return panel;
   });
+  var footerEl = document.getElementById("footer");
+  if (footerEl && panels.length) panels[panels.length - 1].appendChild(footerEl);
   document.body.classList.add("pager-on");
   var dots = document.createElement("nav");
   dots.className = "pager-dots";
@@ -4610,6 +4612,12 @@
       panel.style.pointerEvents = i === index ? "auto" : "none";
     });
     Array.prototype.forEach.call(dots.children, function(d, i) { d.className = i === index ? "on" : ""; });
+    panels.forEach(function(panel, i) {
+      panel.querySelectorAll("video").forEach(function(v) {
+        if (i === index) { if (v.paused) v.play().catch(function(){}); }
+        else if (!v.paused) v.pause();
+      });
+    });
     document.body.dataset.pagerDark = darkIds[panels[index].dataset.sectionId] ? "1" : "0";
     var header = document.querySelector(".header");
     if (header) header.classList.toggle("on-dark", document.body.dataset.pagerDark === "1");
