@@ -2187,6 +2187,14 @@
   }
   .ring-stage #ringPrev { left: 18px; }
   .ring-stage #ringNext { right: 18px; }
+
+  /* Footer tanpa efek cover, dan grid besar berjarak dari kotak section. */
+  .pager-panel[data-section-id="footer"] { transition: none; }
+  .new-arrivals-inner, .discover-inner, .shop-inner {
+    padding-left: 16px; padding-right: 16px; padding-bottom: 16px;
+    box-sizing: border-box;
+  }
+  .new-arrivals-grid, .discover-grid { margin-top: 16px; }
 </style>
 </head>
 <body>
