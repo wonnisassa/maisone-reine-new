@@ -2196,10 +2196,11 @@
   }
   .new-arrivals-grid, .discover-grid { margin-top: 16px; }
 
-  /* Frame grid besar juga berjarak dari kotak section. */
+  /* Frame banner section grid menyatu kiri kanan dengan pinggir halaman,
+     grid produk di bawahnya tetap berjarak. */
   .new-arrivals-frame, .discover-frame {
-    width: auto; max-width: 100%;
-    margin-left: 0; margin-right: 0;
+    width: 100vw; max-width: none;
+    margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
   }
 
   /* Selain section grid, kiri kanan menyatu dengan pinggir halaman. */
