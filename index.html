@@ -2218,6 +2218,9 @@
   /* Bagian atas panel rata dengan pinggir halaman, tanpa strip. */
   .pager-panel:not([data-section-id="heroPanel"]) { padding-top: 0; }
   .pager-panel .quote-section { min-height: 100dvh; }
+
+  .pager-panel { will-change: auto; }
+  .pager-panel.pager-active { will-change: transform; }
 </style>
 </head>
 <body>
@@ -2966,6 +2969,8 @@
     if (a < -180) a += 360;
     return a;
   }
+  var ringSoleCache = null;
+  window.addEventListener("resize", function() { ringSoleCache = null; ringRender(); });
   function ringRender() {
     var stageW = ringStage.clientWidth || 800;
     // Piringan bundar: lebar min(713px, 94%), rasio 950/300. Permukaan atas piringan
@@ -2979,10 +2984,13 @@
     var discCenter = discBottom + discH / 2;
     var footR = discH / 2 - 29;
     // Jarak telapak putih ke alas tombol, diukur dari posisi bayangan kontak.
-    var sole = 52;
-    if (ringShadowEls[0] && ringLookEls[0]) {
-      sole = ringLookEls[0].offsetHeight - (ringShadowEls[0].offsetTop + ringShadowEls[0].offsetHeight / 2);
+    if (ringSoleCache === null) {
+      ringSoleCache = 52;
+      if (ringShadowEls[0] && ringLookEls[0]) {
+        ringSoleCache = ringLookEls[0].offsetHeight - (ringShadowEls[0].offsetTop + ringShadowEls[0].offsetHeight / 2);
+      }
     }
+    var sole = ringSoleCache;
     var modelHalf = stageW <= 720 ? 77 : 100;
     var rx = Math.max(90, Math.min(discW / 2 - modelHalf, stageW * 0.28));
     var ry = footR + 0.25 * sole;
@@ -3015,6 +3023,7 @@
     if (ringIndexEl.textContent !== label) ringIndexEl.textContent = label;
   }
   var ringLastT = 0;
+  var ringRenderedOnce = false;
   function ringTick(now) {
     var dt = 0.016;
     if (ringLastT) dt = Math.min(0.05, (now - ringLastT) / 1000);
@@ -3034,7 +3043,10 @@
         }
       }
     }
-    ringRender();
+    if (ringDragging || ringTween || Math.abs(ringVel) > 5 || !ringRenderedOnce) {
+      ringRender();
+      ringRenderedOnce = true;
+    }
     requestAnimationFrame(ringTick);
   }
   requestAnimationFrame(ringTick);
@@ -4610,6 +4622,8 @@
     panels.forEach(function(panel, i) {
       panel.style.transform = i <= index ? "translateY(0)" : "translateY(100%)";
       panel.style.pointerEvents = i === index ? "auto" : "none";
+      panel.classList.toggle("pager-active", i === index);
+      panel.style.visibility = (i === index || i === index - 1 || i === index + 1) ? "visible" : "hidden";
     });
     Array.prototype.forEach.call(dots.children, function(d, i) { d.className = i === index ? "on" : ""; });
     panels.forEach(function(panel, i) {
@@ -4646,15 +4660,14 @@
   }
   window.addEventListener("wheel", function(e) {
     if (overlayOpen()) return;
+    var dir0 = e.deltaY > 0 ? 1 : -1;
+    if (!lock && Math.abs(e.deltaY) >= 4 && !atEdge(dir0)) return;
     e.preventDefault();
     lastWheelAt = Date.now();
     if (lock || Math.abs(e.deltaY) < 4) return;
-    var dir = e.deltaY > 0 ? 1 : -1;
+    var dir = dir0;
     var panel = panels[index];
-    if (!atEdge(dir)) {
-      panel.scrollTop += e.deltaY;
-      return;
-    }
+    if (!atEdge(dir)) return;
     if ((dir > 0 && index >= panels.length - 1) || (dir < 0 && index <= 0)) return;
     lock = true;
     advanceAt = Date.now();
