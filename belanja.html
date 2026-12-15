@@ -725,6 +725,12 @@
     background: rgba(250,247,242,0.92); color: #111111;
     box-shadow: 0 6px 18px rgba(17,17,17,0.18);
   }
+
+  .shop-filter { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:22px 4px 18px; }
+  .shop-filter-btn { font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:9px 20px; border-radius:999px; border:1px solid rgba(185,151,91,.55); background:transparent; color:#111; cursor:pointer; transition:all .3s ease; }
+  .shop-filter-btn:hover { border-color:#B9975B; color:#B9975B; }
+  .shop-filter-btn.active { background:#111; color:#FAF7F2; border-color:#111; }
+  .shop-filter-count { margin-left:auto; font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#8A7D70; }
 </style>
 </head>
 <body>
@@ -751,6 +757,13 @@
   <main>
     <section class="shop" id="shop" aria-label="Shop Maison Reine">
       <div class="shop-inner">
+        <div class="shop-filter" role="group" aria-label="Filter collection">
+          <button type="button" class="shop-filter-btn active" data-filter="All">All</button>
+          <button type="button" class="shop-filter-btn" data-filter="Atelier">Atelier</button>
+          <button type="button" class="shop-filter-btn" data-filter="Muse">Muse</button>
+          <button type="button" class="shop-filter-btn" data-filter="Voyage">Voyage</button>
+          <span class="shop-filter-count" id="shopFilterCount"></span>
+        </div>
         <div class="shop-grid" id="shopGrid"></div>
       </div>
     </section>
@@ -1118,12 +1131,16 @@
     if (on) { btn.classList.add("active"); btn.innerHTML = "&#9829;"; }
     else { btn.classList.remove("active"); btn.innerHTML = "&#9825;"; }
   }
+  var shopFilter = "All";
   function renderShopGrid() {
     shopGrid.innerHTML = "";
     /* Grid rata seperti marketplace: sel menempel dengan garis tipis. Nama
        dan harga muncul saat hover dengan animasi seperti Find the ideal
        gift. Klik kartu membuka popup detail. */
-    giftProducts.forEach(function(p) {
+    var shown = giftProducts.filter(function(p) { return shopFilter === "All" || p.collection === shopFilter; });
+    var countEl = document.getElementById("shopFilterCount");
+    if (countEl) countEl.textContent = shown.length + " pieces";
+    shown.forEach(function(p) {
       var card = document.createElement("article");
       card.className = "shop-card";
       card.tabIndex = 0;
@@ -1181,6 +1198,14 @@
       shopGrid.appendChild(card);
     });
   }
+  document.querySelectorAll(".shop-filter-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      document.querySelectorAll(".shop-filter-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      shopFilter = btn.getAttribute("data-filter");
+      renderShopGrid();
+    });
+  });
   var shopDetailBackdrop = document.getElementById("shopDetailBackdrop");
   var shopDetailPhotoImg = document.getElementById("shopDetailPhotoImg");
   var shopDetailPhotoPlaceholder = document.getElementById("shopDetailPhotoPlaceholder");
