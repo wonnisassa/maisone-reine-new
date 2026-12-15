@@ -741,6 +741,23 @@
   .shop-type-pill { font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:7px 16px; border-radius:999px; border:1px solid rgba(138,125,112,.45); background:transparent; color:#111; cursor:pointer; }
   .shop-type-pill.active { background:#B9975B; border-color:#B9975B; color:#fff; }
   .shop-empty { text-align:center; padding:60px 20px; font-family:Georgia,serif; font-style:italic; color:#8A7D70; }
+
+  .shop-filter-toggle-wrap { display:flex; justify-content:center; padding:26px 0 6px; }
+  .shop-filter-toggle { display:inline-flex; align-items:center; gap:10px; background:#111; color:#FAF7F2; border:1px solid #C9A96A; border-radius:999px; padding:13px 34px; font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.28em; text-transform:uppercase; cursor:pointer; transition:transform .35s ease, box-shadow .35s ease; }
+  .shop-filter-toggle:hover { transform:translateY(-1px); box-shadow:0 12px 28px rgba(138,125,112,.25); }
+  .shop-filter-toggle-dot { width:7px; height:7px; border-radius:50%; background:#C9A96A; transition:transform .45s cubic-bezier(.22,1,.36,1); }
+  .shop-filter-toggle.open .shop-filter-toggle-dot { transform:scale(1.7); }
+  .shop-filter-panel { max-width:920px; margin:0 auto; background:#fffdf8; border:1px solid rgba(201,169,106,.65); border-radius:22px; box-shadow:0 18px 45px rgba(138,125,112,.16); text-align:center; overflow:hidden; max-height:0; opacity:0; transform:translateY(-14px) scale(.985); padding:0 28px; margin-top:0; pointer-events:none; transition:max-height .65s cubic-bezier(.22,1,.36,1), opacity .5s ease, transform .65s cubic-bezier(.22,1,.36,1), padding .65s cubic-bezier(.22,1,.36,1), margin .65s ease; }
+  .shop-filter-panel.open { max-height:640px; opacity:1; transform:translateY(0) scale(1); padding:26px 28px 20px; margin-top:16px; margin-bottom:8px; pointer-events:auto; }
+  .shop-filter-eyebrow { font-family:'Jost',Arial,sans-serif; font-size:10px; letter-spacing:.34em; text-transform:uppercase; color:#B9975B; margin:0; }
+  .shop-filter-title { font-family:'Cormorant Garamond',Georgia,serif; font-size:30px; font-weight:500; margin:6px 0 4px; }
+  .shop-filter-line { width:54px; height:1px; background:linear-gradient(90deg,transparent,#C9A96A,transparent); margin:10px auto 6px; }
+  .shop-filter { justify-content:center; }
+  .shop-filter-count { margin-left:0; width:100%; text-align:center; }
+  .shop-type-pills { justify-content:center; width:100%; }
+  .shop-skel-card { aspect-ratio:3/4; background:linear-gradient(100deg,#EDE8E0 40%,#F7F2E8 50%,#EDE8E0 60%); background-size:200% 100%; animation:shopShimmer 1.1s ease-in-out infinite; }
+  @keyframes shopShimmer { from{background-position:120% 0} to{background-position:-80% 0} }
+  @media (prefers-reduced-motion: reduce) { .shop-filter-panel, .shop-filter-toggle { transition:none; } .shop-skel-card{animation:none} }
 </style>
 </head>
 <body>
@@ -767,6 +784,13 @@
   <main>
     <section class="shop" id="shop" aria-label="Shop Maison Reine">
       <div class="shop-inner">
+        <div class="shop-filter-toggle-wrap">
+          <button type="button" class="shop-filter-toggle" id="shopFilterToggle" aria-expanded="false" aria-controls="shopFilterPanel">Filter <span class="shop-filter-toggle-dot"></span></button>
+        </div>
+        <div class="shop-filter-panel" id="shopFilterPanel">
+          <p class="shop-filter-eyebrow">Maison Reine</p>
+          <h2 class="shop-filter-title">Refine Your Selection</h2>
+          <div class="shop-filter-line"></div>
         <div class="shop-filter" role="group" aria-label="Filter collection">
           <button type="button" class="shop-filter-btn active" data-filter="All">All <span class="shop-filter-badge">70</span></button>
           <button type="button" class="shop-filter-btn" data-filter="Atelier">Atelier <span class="shop-filter-badge">31</span></button>
@@ -795,6 +819,7 @@
               <option value="name-asc">Name A to Z</option>
             </select></label>
           <button type="button" class="shop-filter-btn" id="shopFilterReset">Reset</button>
+        </div>
         </div>
         <div class="shop-grid" id="shopGrid"></div>
         <div class="shop-empty" id="shopEmpty" hidden><p>No pieces match your filters.</p><button type="button" class="shop-filter-btn" id="shopEmptyReset">Reset filters</button></div>
@@ -1206,7 +1231,19 @@
       row.appendChild(b);
     });
   }
-  function renderShopGrid() {
+  var shopSkeletonTimer = null;
+  function renderShopGrid(withSkeleton) {
+    if (withSkeleton) {
+      shopGrid.innerHTML = "";
+      for (var s = 0; s < 6; s++) {
+        var sk = document.createElement("div");
+        sk.className = "shop-skel-card";
+        shopGrid.appendChild(sk);
+      }
+      clearTimeout(shopSkeletonTimer);
+      shopSkeletonTimer = setTimeout(function() { renderShopGrid(false); }, 650);
+      return;
+    }
     shopGrid.innerHTML = "";
     /* Grid rata seperti marketplace: sel menempel dengan garis tipis. Nama
        dan harga muncul saat hover dengan animasi seperti Find the ideal
@@ -1297,12 +1334,12 @@
       btn.classList.add("active");
       shopFilter = btn.getAttribute("data-filter");
       renderTypePills();
-      renderShopGrid();
+      renderShopGrid(true);
     });
   });
   ["shopPriceFilter","shopSortFilter"].forEach(function(id) {
     var el = document.getElementById(id);
-    if (el) el.addEventListener("change", renderShopGrid);
+    if (el) el.addEventListener("change", function(){ renderShopGrid(true); });
   });
   var resetBtn = document.getElementById("shopFilterReset");
   if (resetBtn) resetBtn.addEventListener("click", function() {
@@ -1317,10 +1354,17 @@
     renderShopGrid();
   });
   var searchEl = document.getElementById("shopSearchFilter");
-  if (searchEl) searchEl.addEventListener("input", renderShopGrid);
+  if (searchEl) searchEl.addEventListener("input", function(){ renderShopGrid(true); });
   var emptyReset = document.getElementById("shopEmptyReset");
   if (emptyReset) emptyReset.addEventListener("click", function(){ document.getElementById("shopFilterReset").click(); });
   renderTypePills();
+  var filterToggle = document.getElementById("shopFilterToggle");
+  var filterPanel = document.getElementById("shopFilterPanel");
+  if (filterToggle && filterPanel) filterToggle.addEventListener("click", function() {
+    var open = filterPanel.classList.toggle("open");
+    filterToggle.classList.toggle("open", open);
+    filterToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
   var shopDetailBackdrop = document.getElementById("shopDetailBackdrop");
   var shopDetailPhotoImg = document.getElementById("shopDetailPhotoImg");
   var shopDetailPhotoPlaceholder = document.getElementById("shopDetailPhotoPlaceholder");
