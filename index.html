@@ -4653,7 +4653,11 @@
     return p.scrollTop <= 2;
   }
   function scheduleUnlock() {
-    setTimeout(function() { lock = false; }, 950);
+    setTimeout(function() {
+      var elapsed = Date.now() - advanceAt;
+      if ((elapsed > 950 && Date.now() - lastWheelAt > 180) || elapsed > 1700) lock = false;
+      else scheduleUnlock();
+    }, 120);
   }
   window.addEventListener("wheel", function(e) {
     if (overlayOpen()) return;
