@@ -429,6 +429,12 @@
               <input class="form-input" type="text" id="care-name" placeholder="e.g. Eleanor Vance" required></div>
             <div class="form-group"><label for="care-number">Your Number</label>
               <input class="form-input" type="tel" id="care-number" placeholder="e.g. +62 812-3456-7890" required></div>
+            <div class="form-group"><label for="care-category">Category</label>
+              <select class="form-input" id="care-category" required>
+                <option value="">Select a category</option>
+                <option value="Complaint">Complaint</option>
+                <option value="Suggestion">Suggestion</option>
+              </select></div>
             <div class="form-group"><label for="care-subject">Subject</label>
               <input class="form-input" type="text" id="care-subject" placeholder="e.g. Size Consultation / Custom Inquiry" required></div>
             <div class="form-group"><label for="care-message">Message</label>
@@ -763,9 +769,10 @@
     e.preventDefault();
     var name = document.getElementById("care-name").value.trim();
     var number = document.getElementById("care-number").value.trim();
+    var category = document.getElementById("care-category").value;
     var subject = document.getElementById("care-subject").value.trim();
     var message = document.getElementById("care-message").value.trim();
-    var text = "Hello Maison Reine,\n\n" + "Name: " + name + "\n" + "Number: " + number + "\n" + "Subject: " + subject + "\n\n" + message;
+    var text = "Hello Maison Reine,\n\n" + "Name: " + name + "\n" + "Number: " + number + "\n" + "Category: " + category + "\n" + "Subject: " + subject + "\n\n" + message;
     window.open("https://wa.me/62882007282358?text=" + encodeURIComponent(text), "_blank");
     form.reset();
   });
