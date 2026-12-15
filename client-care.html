@@ -386,6 +386,17 @@
   .care-form-tabs { display:flex; gap:10px; margin:18px 0 22px; flex-wrap:wrap; }
   .care-form-tab { font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:11px 24px; border-radius:999px; border:1px solid rgba(185,151,91,.6); background:transparent; color:#111; cursor:pointer; transition:all .3s ease; }
   .care-form-tab.active { background:#111; color:#FAF7F2; border-color:#111; }
+
+  .product-dropdown { position:relative; }
+  .product-dropdown-btn { display:flex; align-items:center; gap:12px; text-align:left; cursor:pointer; background:#fff; }
+  .product-dropdown-btn img { width:38px; height:48px; object-fit:cover; border-radius:6px; }
+  .product-dropdown-arrow { margin-left:auto; color:#B9975B; }
+  .product-dropdown-list { position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:50; max-height:340px; overflow-y:auto; background:#fffdf8; border:1px solid rgba(201,169,106,.7); border-radius:14px; box-shadow:0 22px 50px rgba(138,125,112,.28); padding:6px; }
+  .product-dropdown-item { display:flex; align-items:center; gap:12px; width:100%; text-align:left; background:none; border:none; padding:7px 9px; border-radius:10px; cursor:pointer; font-family:'Jost',Arial,sans-serif; }
+  .product-dropdown-item:hover { background:#FAF3E6; }
+  .product-dropdown-item img { width:42px; height:54px; object-fit:cover; border-radius:7px; flex:none; }
+  .product-dropdown-name { display:block; font-size:14px; color:#111; }
+  .product-dropdown-meta { display:block; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#8A7D70; margin-top:2px; }
 </style>
 </head>
 <body>
@@ -455,79 +466,15 @@
             <div class="form-group"><label for="complaint-number">Your Number</label>
               <input class="form-input" type="tel" id="complaint-number" placeholder="e.g. +62 812-3456-7890" required></div>
             <div class="form-group"><label for="complaint-product">Product</label>
-              <select class="form-input" id="complaint-product" required>
-                <option value="">Select a product</option>
-                <option value="Ivory Tweed Cropped Blazer">Ivory Tweed Cropped Blazer</option>
-                <option value="Ivory Wisteria Kimono">Ivory Wisteria Kimono</option>
-                <option value="Ivory Crystal-Embellished Asymmetrical Gown">Ivory Crystal-Embellished Asymmetrical Gown</option>
-                <option value="Noir Single-Button Blazer">Noir Single-Button Blazer</option>
-                <option value="Crimson Peony Kimono Dress">Crimson Peony Kimono Dress</option>
-                <option value="Jeweled Halter Gown Elegance">Jeweled Halter Gown Elegance</option>
-                <option value="Ivory Satin Bow Blouse">Ivory Satin Bow Blouse</option>
-                <option value="Maroon Satin Jacquard Qipao Gown">Maroon Satin Jacquard Qipao Gown</option>
-                <option value="Sakura Harmony Kimono">Sakura Harmony Kimono</option>
-                <option value="Navy Double-Breasted Crest Blazer">Navy Double-Breasted Crest Blazer</option>
-                <option value="Icy Blue Floral Ruffle Ball Gown">Icy Blue Floral Ruffle Ball Gown</option>
-                <option value="Midnight Crane Kimono">Midnight Crane Kimono</option>
-                <option value="Blush Tweed Cropped Blazer">Blush Tweed Cropped Blazer</option>
-                <option value="Pastel Pink Lace Cascade Gown">Pastel Pink Lace Cascade Gown</option>
-                <option value="Blush Bow Ruffle Dress">Blush Bow Ruffle Dress</option>
-                <option value="Noir Elegance Dress">Noir Elegance Dress</option>
-                <option value="Victorian Black Blazer with Pearl Details">Victorian Black Blazer with Pearl Details</option>
-                <option value="Noir Dame Harness Dress">Noir Dame Harness Dress</option>
-                <option value="Ivory Belted Tailored Blazer">Ivory Belted Tailored Blazer</option>
-                <option value="Ivory Ruffled Capelet on Black Gown">Ivory Ruffled Capelet on Black Gown</option>
-                <option value="Winter Rose Cape Dress">Winter Rose Cape Dress</option>
-                <option value="Sky Bow Tie Blouse">Sky Bow Tie Blouse</option>
-                <option value="Chocolate Brown Couture Suit Ensemble">Chocolate Brown Couture Suit Ensemble</option>
-                <option value="Burgundy Floral Embroidered Dress">Burgundy Floral Embroidered Dress</option>
-                <option value="Midnight Grace Dress">Midnight Grace Dress</option>
-                <option value="Midnight Siren Gown">Midnight Siren Gown</option>
-                <option value="Rose Pearl Evening Gown">Rose Pearl Evening Gown</option>
-                <option value="Ivory Classic Shirt">Ivory Classic Shirt</option>
-                <option value="Ivory Bouclé Blazer with Gold Buttons">Ivory Bouclé Blazer with Gold Buttons</option>
-                <option value="Blush Ruffle Corset Dress">Blush Ruffle Corset Dress</option>
-                <option value="Ivory Silk Scarf">Ivory Silk Scarf</option>
-                <option value="Champagne Silk Scarf">Champagne Silk Scarf</option>
-                <option value="Sakura Silk Scarf">Sakura Silk Scarf</option>
-                <option value="Luna Flow Skirt">Luna Flow Skirt</option>
-                <option value="Ivory Brocade Wrap Skirt">Ivory Brocade Wrap Skirt</option>
-                <option value="Noir Belted Pleated Skirt">Noir Belted Pleated Skirt</option>
-                <option value="Blush Ruffle Peplum Blouse">Blush Ruffle Peplum Blouse</option>
-                <option value="Ivory Couture Floral Draped Blouse">Ivory Couture Floral Draped Blouse</option>
-                <option value="Ivory Ruffle Ribbon Blouse">Ivory Ruffle Ribbon Blouse</option>
-                <option value="Ivory Pleated Collar Blouse">Ivory Pleated Collar Blouse</option>
-                <option value="Black Satin Halter Top with Lace Hem">Black Satin Halter Top with Lace Hem</option>
-                <option value="Blush Bow Wrap Skirt">Blush Bow Wrap Skirt</option>
-                <option value="Sky Striped Shirt">Sky Striped Shirt</option>
-                <option value="Ivory Pocket Shirt">Ivory Pocket Shirt</option>
-                <option value="Noir Classic Shirt">Noir Classic Shirt</option>
-                <option value="Ivory Pleated Button Skirt">Ivory Pleated Button Skirt</option>
-                <option value="Ivory Jeweled Pleated Skirt">Ivory Jeweled Pleated Skirt</option>
-                <option value="Navy Gold-Button Pleated Skirt">Navy Gold-Button Pleated Skirt</option>
-                <option value="Ivory Floral Ruffled Blouse">Ivory Floral Ruffled Blouse</option>
-                <option value="Ivory Mandarin Collar Jacket with Gold Closures">Ivory Mandarin Collar Jacket with Gold Closures</option>
-                <option value="Lace Blouse and Black Corset">Lace Blouse and Black Corset</option>
-                <option value="Blush Satin Scalloped Jacket Ensemble">Blush Satin Scalloped Jacket Ensemble</option>
-                <option value="Ivory Double-Breasted Gold-Button Jacket">Ivory Double-Breasted Gold-Button Jacket</option>
-                <option value="Pastel Cape-Sleeve Tailored Blazer">Pastel Cape-Sleeve Tailored Blazer</option>
-                <option value="Black Satin Maxi Skirt with Lace Hem">Black Satin Maxi Skirt with Lace Hem</option>
-                <option value="Elegant Brown Lace Mermaid Skirt">Elegant Brown Lace Mermaid Skirt</option>
-                <option value="Ivory Lace on Black Velvet Skirt">Ivory Lace on Black Velvet Skirt</option>
-                <option value="Ivory Embroidered Pocket Shirt">Ivory Embroidered Pocket Shirt</option>
-                <option value="Ivory Satin Skirt with Black Lace Detail">Ivory Satin Skirt with Black Lace Detail</option>
-                <option value="Ivory Satin Skirt with Blush Lace Overlay">Ivory Satin Skirt with Blush Lace Overlay</option>
-                <option value="Crimson Empress Cheongsam Set">Crimson Empress Cheongsam Set</option>
-                <option value="Blossom Pearl Qipao Dress">Blossom Pearl Qipao Dress</option>
-                <option value="Black Embroidered Cheongsam Dress">Black Embroidered Cheongsam Dress</option>
-                <option value="Floral Red Toile Cheongsam Dress">Floral Red Toile Cheongsam Dress</option>
-                <option value="Pastel Pink Embroidered Qipao">Pastel Pink Embroidered Qipao</option>
-                <option value="Voyage Trench Coat">Voyage Trench Coat</option>
-                <option value="Bordeaux Pleated Gown">Bordeaux Pleated Gown</option>
-                <option value="Emerald Cape Dress">Emerald Cape Dress</option>
-                <option value="Midnight Sculpted Ensemble">Midnight Sculpted Ensemble</option>
-                <option value="Rose Asymmetric Jumpsuit">Rose Asymmetric Jumpsuit</option>
-              </select></div>
+              <div class="product-dropdown" id="productDropdown">
+                <button type="button" class="form-input product-dropdown-btn" id="productDropdownBtn" aria-expanded="false">
+                  <img id="productDropdownImg" alt="" hidden>
+                  <span id="productDropdownLabel">Select a product</span>
+                  <span class="product-dropdown-arrow">&#9662;</span>
+                </button>
+                <div class="product-dropdown-list" id="productDropdownList" hidden></div>
+                <input type="hidden" id="complaint-product" required>
+              </div></div>
             <div class="form-group"><label for="complaint-message">Complaint Details</label>
               <textarea class="form-textarea" id="complaint-message" rows="5" placeholder="Tell us what happened with this product..." required></textarea></div>
             <button class="form-submit" type="submit">Send Complaint via WhatsApp</button>
@@ -875,6 +822,39 @@
       document.getElementById("complaint-form").hidden = !complaint;
     });
   });
+  var COMPLAINT_PRODUCTS = [{"name": "Ivory Tweed Cropped Blazer", "collection": "Atelier", "price": "Rp700.000", "photo": "assets/migrasi/ivory-tweed-cropped-blazer.webp"}, {"name": "Ivory Wisteria Kimono", "collection": "Voyage", "price": "Rp800.000", "photo": "assets/migrasi/ivory-wisteria-kimono.webp"}, {"name": "Ivory Crystal-Embellished Asymmetrical Gown", "collection": "Atelier", "price": "Rp1.000.000", "photo": "assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp"}, {"name": "Noir Single-Button Blazer", "collection": "Atelier", "price": "Rp700.000", "photo": "assets/migrasi/noir-single-button-blazer.webp"}, {"name": "Crimson Peony Kimono Dress", "collection": "Voyage", "price": "Rp800.000", "photo": "assets/migrasi/crimson-peony-kimono-dress.webp"}, {"name": "Jeweled Halter Gown Elegance", "collection": "Atelier", "price": "Rp1.000.000", "photo": "assets/migrasi/jeweled-halter-gown-elegance.webp"}, {"name": "Ivory Satin Bow Blouse", "collection": "Muse", "price": "Rp600.000", "photo": "assets/migrasi/ivory-satin-bow-blouse.webp"}, {"name": "Maroon Satin Jacquard Qipao Gown", "collection": "Voyage", "price": "Rp900.000", "photo": "assets/migrasi/maroon-satin-jacquard-qipao-gown-asia.webp"}, {"name": "Sakura Harmony Kimono", "collection": "Voyage", "price": "Rp800.000", "photo": "assets/migrasi/sakura-harmony-kimono.webp"}, {"name": "Navy Double-Breasted Crest Blazer", "collection": "Atelier", "price": "Rp700.000", "photo": "assets/migrasi/navy-double-breasted-crest-blazer.webp"}, {"name": "Icy Blue Floral Ruffle Ball Gown", "collection": "Atelier", "price": "Rp1.000.000", "photo": "assets/migrasi/icy-blue-floral-ruffle-ball-gown.webp"}, {"name": "Midnight Crane Kimono", "collection": "Voyage", "price": "Rp800.000", "photo": "assets/migrasi/midnight-crane-kimono.webp"}, {"name": "Blush Tweed Cropped Blazer", "collection": "Muse", "price": "Rp700.000", "photo": "assets/migrasi/blush-tweed-cropped-blazer.webp"}, {"name": "Pastel Pink Lace Cascade Gown", "collection": "Muse", "price": "Rp1.000.000", "photo": "assets/migrasi/pastel-pink-lace-cascade-gown.webp"}, {"name": "Blush Bow Ruffle Dress", "collection": "Voyage", "price": "Rp950.000", "photo": "assets/migrasi/blush-bow-ruffle-dress.webp"}, {"name": "Noir Elegance Dress", "collection": "Atelier", "price": "Rp850.000", "photo": "assets/migrasi/noir-elegance-dress.webp"}, {"name": "Victorian Black Blazer with Pearl Details", "collection": "Atelier", "price": "Rp900.000", "photo": "assets/migrasi/victorian-black-blazer-pearl.webp"}, {"name": "Noir Dame Harness Dress", "collection": "Voyage", "price": "Rp750.000", "photo": "assets/migrasi/noir-dame-harness-dress.webp"}, {"name": "Ivory Belted Tailored Blazer", "collection": "Atelier", "price": "Rp700.000", "photo": "assets/migrasi/ivory-belted-tailored-blazer.webp"}, {"name": "Ivory Ruffled Capelet on Black Gown", "collection": "Atelier", "price": "Rp1.000.000", "photo": "assets/migrasi/ivory-ruffled-capelet-black-gown.webp"}, {"name": "Winter Rose Cape Dress", "collection": "Voyage", "price": "Rp900.000", "photo": "assets/migrasi/winter-rose-cape-dress.webp"}, {"name": "Sky Bow Tie Blouse", "collection": "Muse", "price": "Rp600.000", "photo": "assets/migrasi/sky-bow-tie-blouse.webp"}, {"name": "Chocolate Brown Couture Suit Ensemble", "collection": "Atelier", "price": "Rp900.000", "photo": "assets/migrasi/chocolate-brown-couture-suit.webp"}, {"name": "Burgundy Floral Embroidered Dress", "collection": "Voyage", "price": "Rp950.000", "photo": "assets/migrasi/burgundy-floral-embroidered-dress.webp"}, {"name": "Midnight Grace Dress", "collection": "Atelier", "price": "Rp700.000", "photo": "assets/migrasi/midnight-grace-dress.webp"}, {"name": "Midnight Siren Gown", "collection": "Atelier", "price": "Rp1.000.000", "photo": "assets/migrasi/midnight-siren-gown.webp"}, {"name": "Rose Pearl Evening Gown", "collection": "Voyage", "price": "Rp950.000", "photo": "assets/migrasi/rose-pearl-evening-gown.webp"}, {"name": "Ivory Classic Shirt", "collection": "Muse", "price": "Rp600.000", "photo": "assets/migrasi/ivory-classic-shirt.webp"}, {"name": "Ivory Bouclé Blazer with Gold Buttons", "collection": "Atelier", "price": "Rp900.000", "photo": "assets/migrasi/ivory-boucle-blazer-gold-buttons.webp"}, {"name": "Blush Ruffle Corset Dress", "collection": "Voyage", "price": "Rp950.000", "photo": "assets/migrasi/blush-ruffle-corset-dress.webp"}, {"name": "Ivory Silk Scarf", "collection": "Muse", "price": "Rp350.000", "photo": "assets/migrasi/ivory-silk-scarf.webp"}, {"name": "Champagne Silk Scarf", "collection": "Atelier", "price": "Rp450.000", "photo": "assets/migrasi/champagne-silk-scarf.webp"}, {"name": "Sakura Silk Scarf", "collection": "Voyage", "price": "Rp450.000", "photo": "assets/migrasi/sakura-silk-scarf.webp"}, {"name": "Luna Flow Skirt", "collection": "Muse", "price": "Rp500.000", "photo": "assets/migrasi/luna-flow-skirt.webp"}, {"name": "Ivory Brocade Wrap Skirt", "collection": "Atelier", "price": "Rp550.000", "photo": "assets/migrasi/ivory-brocade-wrap-skirt.webp"}, {"name": "Noir Belted Pleated Skirt", "collection": "Muse", "price": "Rp500.000", "photo": "assets/migrasi/noir-belted-pleated-skirt.webp"}, {"name": "Blush Ruffle Peplum Blouse", "collection": "Muse", "price": "Rp600.000", "photo": "assets/migrasi/blush-ruffle-peplum-blouse.webp"}, {"name": "Ivory Couture Floral Draped Blouse", "collection": "Atelier", "price": "Rp650.000", "photo": "assets/migrasi/ivory-couture-floral-draped-blouse.webp"}, {"name": "Ivory Ruffle Ribbon Blouse", "collection": "Muse", "price": "Rp600.000", "photo": "assets/migrasi/ivory-ruffle-ribbon-blouse.webp"}, {"name": "Ivory Pleated Collar Blouse", "collection": "Muse", "price": "Rp600.000", "photo": "assets/migrasi/ivory-pleated-collar-blouse.webp"}, {"name": "Black Satin Halter Top with Lace Hem", "collection": "Atelier", "price": "Rp650.000", "photo": "assets/migrasi/black-satin-halter-top-lace-hem.webp"}, {"name": "Blush Bow Wrap Skirt", "collection": "Muse", "price": "Rp500.000", "photo": "assets/migrasi/blush-bow-wrap-skirt.webp"}, {"name": "Sky Striped Shirt", "collection": "Muse", "price": "Rp600.000", "photo": "assets/migrasi/sky-striped-shirt.webp"}, {"name": "Ivory Pocket Shirt", "collection": "Muse", "price": "Rp600.000", "photo": "assets/migrasi/ivory-pocket-shirt.webp"}, {"name": "Noir Classic Shirt", "collection": "Muse", "price": "Rp600.000", "photo": "assets/migrasi/noir-classic-shirt.webp"}, {"name": "Ivory Pleated Button Skirt", "collection": "Muse", "price": "Rp500.000", "photo": "assets/migrasi/ivory-pleated-button-skirt.webp"}, {"name": "Ivory Jeweled Pleated Skirt", "collection": "Atelier", "price": "Rp500.000", "photo": "assets/migrasi/ivory-jeweled-pleated-skirt.webp"}, {"name": "Navy Gold-Button Pleated Skirt", "collection": "Muse", "price": "Rp500.000", "photo": "assets/migrasi/navy-gold-button-pleated-skirt.webp"}, {"name": "Ivory Floral Ruffled Blouse", "collection": "Atelier", "price": "Rp650.000", "photo": "assets/migrasi/ivory-floral-ruffled-blouse.webp"}, {"name": "Ivory Mandarin Collar Jacket with Gold Closures", "collection": "Atelier", "price": "Rp650.000", "photo": "assets/migrasi/ivory-mandarin-collar-jacket.webp"}, {"name": "Lace Blouse and Black Corset", "collection": "Atelier", "price": "Rp650.000", "photo": "assets/migrasi/lace-blouse-black-corset.webp"}, {"name": "Blush Satin Scalloped Jacket Ensemble", "collection": "Muse", "price": "Rp900.000", "photo": "assets/migrasi/blush-satin-scalloped-jacket.webp"}, {"name": "Ivory Double-Breasted Gold-Button Jacket", "collection": "Atelier", "price": "Rp900.000", "photo": "assets/migrasi/ivory-double-breasted-jacket.webp"}, {"name": "Pastel Cape-Sleeve Tailored Blazer", "collection": "Muse", "price": "Rp900.000", "photo": "assets/migrasi/pastel-cape-sleeve-blazer.webp"}, {"name": "Black Satin Maxi Skirt with Lace Hem", "collection": "Atelier", "price": "Rp550.000", "photo": "assets/migrasi/black-satin-maxi-skirt.webp"}, {"name": "Elegant Brown Lace Mermaid Skirt", "collection": "Atelier", "price": "Rp550.000", "photo": "assets/migrasi/brown-lace-mermaid-skirt.webp"}, {"name": "Ivory Lace on Black Velvet Skirt", "collection": "Atelier", "price": "Rp550.000", "photo": "assets/migrasi/ivory-lace-black-velvet-skirt.webp"}, {"name": "Ivory Embroidered Pocket Shirt", "collection": "Muse", "price": "Rp600.000", "photo": "assets/migrasi/ivory-embroidered-pocket-shirt.webp"}, {"name": "Ivory Satin Skirt with Black Lace Detail", "collection": "Atelier", "price": "Rp550.000", "photo": "assets/migrasi/ivory-satin-black-lace-skirt.webp"}, {"name": "Ivory Satin Skirt with Blush Lace Overlay", "collection": "Muse", "price": "Rp550.000", "photo": "assets/migrasi/ivory-satin-blush-lace-skirt.webp"}, {"name": "Crimson Empress Cheongsam Set", "collection": "Voyage", "price": "Rp900.000", "photo": "assets/migrasi/crimson-empress-cheongsam.webp"}, {"name": "Blossom Pearl Qipao Dress", "collection": "Voyage", "price": "Rp800.000", "photo": "assets/migrasi/blossom-pearl-qipao.webp"}, {"name": "Black Embroidered Cheongsam Dress", "collection": "Voyage", "price": "Rp900.000", "photo": "assets/migrasi/black-embroidered-cheongsam.webp"}, {"name": "Floral Red Toile Cheongsam Dress", "collection": "Voyage", "price": "Rp900.000", "photo": "assets/migrasi/floral-red-toile-cheongsam.webp"}, {"name": "Pastel Pink Embroidered Qipao", "collection": "Voyage", "price": "Rp900.000", "photo": "assets/migrasi/pastel-pink-embroidered-qipao.webp"}, {"name": "Voyage Trench Coat", "collection": "Voyage", "price": "Rp1.050.000", "photo": "assets/ring-model/voyage-trench-coat.webp"}, {"name": "Bordeaux Pleated Gown", "collection": "Atelier", "price": "Rp1.100.000", "photo": "assets/ring-model/bordeaux-pleated-gown.webp"}, {"name": "Emerald Cape Dress", "collection": "Atelier", "price": "Rp1.200.000", "photo": "assets/ring-model/emerald-cape-dress.webp"}, {"name": "Midnight Sculpted Ensemble", "collection": "Atelier", "price": "Rp1.150.000", "photo": "assets/ring-model/midnight-sculpted-ensemble.webp"}, {"name": "Rose Asymmetric Jumpsuit", "collection": "Atelier", "price": "Rp1.150.000", "photo": "assets/ring-model/rose-asymmetric-jumpsuit.webp"}];
+  var pdBtn = document.getElementById("productDropdownBtn");
+  var pdList = document.getElementById("productDropdownList");
+  if (pdBtn && pdList) {
+    COMPLAINT_PRODUCTS.forEach(function(p) {
+      var item = document.createElement("button");
+      item.type = "button";
+      item.className = "product-dropdown-item";
+      var img = document.createElement("img");
+      img.src = p.photo; img.alt = p.name; img.loading = "lazy";
+      var box = document.createElement("span");
+      var nm = document.createElement("span"); nm.className = "product-dropdown-name"; nm.textContent = p.name;
+      var meta = document.createElement("span"); meta.className = "product-dropdown-meta"; meta.textContent = p.collection + " · " + p.price;
+      box.appendChild(nm); box.appendChild(meta);
+      item.appendChild(img); item.appendChild(box);
+      item.addEventListener("click", function() {
+        document.getElementById("complaint-product").value = p.name;
+        document.getElementById("productDropdownLabel").textContent = p.name;
+        var selImg = document.getElementById("productDropdownImg");
+        selImg.src = p.photo; selImg.alt = p.name; selImg.hidden = false;
+        pdList.hidden = true;
+        pdBtn.setAttribute("aria-expanded", "false");
+      });
+      pdList.appendChild(item);
+    });
+    pdBtn.addEventListener("click", function() {
+      pdList.hidden = !pdList.hidden;
+      pdBtn.setAttribute("aria-expanded", pdList.hidden ? "false" : "true");
+    });
+    document.addEventListener("click", function(e) {
+      if (!document.getElementById("productDropdown").contains(e.target)) pdList.hidden = true;
+    });
+  }
   var complaintForm = document.getElementById("complaint-form");
   if (complaintForm) complaintForm.addEventListener("submit", function(e) {
     e.preventDefault();
