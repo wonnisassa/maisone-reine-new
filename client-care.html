@@ -382,6 +382,10 @@
     .journal-card:hover h2, .pillar:hover h3, .pillar:hover .pillar-photo img { transform: none; }
   }
 
+
+  .care-form-tabs { display:flex; gap:10px; margin:18px 0 22px; flex-wrap:wrap; }
+  .care-form-tab { font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.18em; text-transform:uppercase; padding:11px 24px; border-radius:999px; border:1px solid rgba(185,151,91,.6); background:transparent; color:#111; cursor:pointer; transition:all .3s ease; }
+  .care-form-tab.active { background:#111; color:#FAF7F2; border-color:#111; }
 </style>
 </head>
 <body>
@@ -424,6 +428,10 @@
           <p class="eyebrow">Write to Us</p>
           <h2 class="section-h">Send Us a Message</h2>
           <p class="form-intro">Have something in mind? Leave your note below and our client care concierge will reply within 24 hours. Your message opens in WhatsApp, ready to send.</p>
+          <div class="care-form-tabs" role="tablist" aria-label="Choose form">
+            <button type="button" class="care-form-tab active" data-care-tab="service">Customer Service</button>
+            <button type="button" class="care-form-tab" data-care-tab="complaint">Complaint</button>
+          </div>
           <form id="contact-form">
             <div class="form-group"><label for="care-name">Your Name</label>
               <input class="form-input" type="text" id="care-name" placeholder="e.g. Eleanor Vance" required></div>
@@ -440,6 +448,89 @@
             <div class="form-group"><label for="care-message">Message</label>
               <textarea class="form-textarea" id="care-message" rows="5" placeholder="Write your message here..." required></textarea></div>
             <button class="form-submit" type="submit">Send Message via WhatsApp</button>
+          </form>
+          <form id="complaint-form" hidden>
+            <div class="form-group"><label for="complaint-name">Your Name</label>
+              <input class="form-input" type="text" id="complaint-name" placeholder="e.g. Eleanor Vance" required></div>
+            <div class="form-group"><label for="complaint-number">Your Number</label>
+              <input class="form-input" type="tel" id="complaint-number" placeholder="e.g. +62 812-3456-7890" required></div>
+            <div class="form-group"><label for="complaint-product">Product</label>
+              <select class="form-input" id="complaint-product" required>
+                <option value="">Select a product</option>
+                <option value="Ivory Tweed Cropped Blazer">Ivory Tweed Cropped Blazer</option>
+                <option value="Ivory Wisteria Kimono">Ivory Wisteria Kimono</option>
+                <option value="Ivory Crystal-Embellished Asymmetrical Gown">Ivory Crystal-Embellished Asymmetrical Gown</option>
+                <option value="Noir Single-Button Blazer">Noir Single-Button Blazer</option>
+                <option value="Crimson Peony Kimono Dress">Crimson Peony Kimono Dress</option>
+                <option value="Jeweled Halter Gown Elegance">Jeweled Halter Gown Elegance</option>
+                <option value="Ivory Satin Bow Blouse">Ivory Satin Bow Blouse</option>
+                <option value="Maroon Satin Jacquard Qipao Gown">Maroon Satin Jacquard Qipao Gown</option>
+                <option value="Sakura Harmony Kimono">Sakura Harmony Kimono</option>
+                <option value="Navy Double-Breasted Crest Blazer">Navy Double-Breasted Crest Blazer</option>
+                <option value="Icy Blue Floral Ruffle Ball Gown">Icy Blue Floral Ruffle Ball Gown</option>
+                <option value="Midnight Crane Kimono">Midnight Crane Kimono</option>
+                <option value="Blush Tweed Cropped Blazer">Blush Tweed Cropped Blazer</option>
+                <option value="Pastel Pink Lace Cascade Gown">Pastel Pink Lace Cascade Gown</option>
+                <option value="Blush Bow Ruffle Dress">Blush Bow Ruffle Dress</option>
+                <option value="Noir Elegance Dress">Noir Elegance Dress</option>
+                <option value="Victorian Black Blazer with Pearl Details">Victorian Black Blazer with Pearl Details</option>
+                <option value="Noir Dame Harness Dress">Noir Dame Harness Dress</option>
+                <option value="Ivory Belted Tailored Blazer">Ivory Belted Tailored Blazer</option>
+                <option value="Ivory Ruffled Capelet on Black Gown">Ivory Ruffled Capelet on Black Gown</option>
+                <option value="Winter Rose Cape Dress">Winter Rose Cape Dress</option>
+                <option value="Sky Bow Tie Blouse">Sky Bow Tie Blouse</option>
+                <option value="Chocolate Brown Couture Suit Ensemble">Chocolate Brown Couture Suit Ensemble</option>
+                <option value="Burgundy Floral Embroidered Dress">Burgundy Floral Embroidered Dress</option>
+                <option value="Midnight Grace Dress">Midnight Grace Dress</option>
+                <option value="Midnight Siren Gown">Midnight Siren Gown</option>
+                <option value="Rose Pearl Evening Gown">Rose Pearl Evening Gown</option>
+                <option value="Ivory Classic Shirt">Ivory Classic Shirt</option>
+                <option value="Ivory Bouclé Blazer with Gold Buttons">Ivory Bouclé Blazer with Gold Buttons</option>
+                <option value="Blush Ruffle Corset Dress">Blush Ruffle Corset Dress</option>
+                <option value="Ivory Silk Scarf">Ivory Silk Scarf</option>
+                <option value="Champagne Silk Scarf">Champagne Silk Scarf</option>
+                <option value="Sakura Silk Scarf">Sakura Silk Scarf</option>
+                <option value="Luna Flow Skirt">Luna Flow Skirt</option>
+                <option value="Ivory Brocade Wrap Skirt">Ivory Brocade Wrap Skirt</option>
+                <option value="Noir Belted Pleated Skirt">Noir Belted Pleated Skirt</option>
+                <option value="Blush Ruffle Peplum Blouse">Blush Ruffle Peplum Blouse</option>
+                <option value="Ivory Couture Floral Draped Blouse">Ivory Couture Floral Draped Blouse</option>
+                <option value="Ivory Ruffle Ribbon Blouse">Ivory Ruffle Ribbon Blouse</option>
+                <option value="Ivory Pleated Collar Blouse">Ivory Pleated Collar Blouse</option>
+                <option value="Black Satin Halter Top with Lace Hem">Black Satin Halter Top with Lace Hem</option>
+                <option value="Blush Bow Wrap Skirt">Blush Bow Wrap Skirt</option>
+                <option value="Sky Striped Shirt">Sky Striped Shirt</option>
+                <option value="Ivory Pocket Shirt">Ivory Pocket Shirt</option>
+                <option value="Noir Classic Shirt">Noir Classic Shirt</option>
+                <option value="Ivory Pleated Button Skirt">Ivory Pleated Button Skirt</option>
+                <option value="Ivory Jeweled Pleated Skirt">Ivory Jeweled Pleated Skirt</option>
+                <option value="Navy Gold-Button Pleated Skirt">Navy Gold-Button Pleated Skirt</option>
+                <option value="Ivory Floral Ruffled Blouse">Ivory Floral Ruffled Blouse</option>
+                <option value="Ivory Mandarin Collar Jacket with Gold Closures">Ivory Mandarin Collar Jacket with Gold Closures</option>
+                <option value="Lace Blouse and Black Corset">Lace Blouse and Black Corset</option>
+                <option value="Blush Satin Scalloped Jacket Ensemble">Blush Satin Scalloped Jacket Ensemble</option>
+                <option value="Ivory Double-Breasted Gold-Button Jacket">Ivory Double-Breasted Gold-Button Jacket</option>
+                <option value="Pastel Cape-Sleeve Tailored Blazer">Pastel Cape-Sleeve Tailored Blazer</option>
+                <option value="Black Satin Maxi Skirt with Lace Hem">Black Satin Maxi Skirt with Lace Hem</option>
+                <option value="Elegant Brown Lace Mermaid Skirt">Elegant Brown Lace Mermaid Skirt</option>
+                <option value="Ivory Lace on Black Velvet Skirt">Ivory Lace on Black Velvet Skirt</option>
+                <option value="Ivory Embroidered Pocket Shirt">Ivory Embroidered Pocket Shirt</option>
+                <option value="Ivory Satin Skirt with Black Lace Detail">Ivory Satin Skirt with Black Lace Detail</option>
+                <option value="Ivory Satin Skirt with Blush Lace Overlay">Ivory Satin Skirt with Blush Lace Overlay</option>
+                <option value="Crimson Empress Cheongsam Set">Crimson Empress Cheongsam Set</option>
+                <option value="Blossom Pearl Qipao Dress">Blossom Pearl Qipao Dress</option>
+                <option value="Black Embroidered Cheongsam Dress">Black Embroidered Cheongsam Dress</option>
+                <option value="Floral Red Toile Cheongsam Dress">Floral Red Toile Cheongsam Dress</option>
+                <option value="Pastel Pink Embroidered Qipao">Pastel Pink Embroidered Qipao</option>
+                <option value="Voyage Trench Coat">Voyage Trench Coat</option>
+                <option value="Bordeaux Pleated Gown">Bordeaux Pleated Gown</option>
+                <option value="Emerald Cape Dress">Emerald Cape Dress</option>
+                <option value="Midnight Sculpted Ensemble">Midnight Sculpted Ensemble</option>
+                <option value="Rose Asymmetric Jumpsuit">Rose Asymmetric Jumpsuit</option>
+              </select></div>
+            <div class="form-group"><label for="complaint-message">Complaint Details</label>
+              <textarea class="form-textarea" id="complaint-message" rows="5" placeholder="Tell us what happened with this product..." required></textarea></div>
+            <button class="form-submit" type="submit">Send Complaint via WhatsApp</button>
           </form>
         </div>
         <aside class="atelier-card">
@@ -775,6 +866,25 @@
     var text = "Hello Maison Reine,\n\n" + "Name: " + name + "\n" + "Number: " + number + "\n" + "Category: " + category + "\n" + "Subject: " + subject + "\n\n" + message;
     window.open("https://wa.me/62882007282358?text=" + encodeURIComponent(text), "_blank");
     form.reset();
+  });
+  document.querySelectorAll(".care-form-tab").forEach(function(tab) {
+    tab.addEventListener("click", function() {
+      document.querySelectorAll(".care-form-tab").forEach(function(t){ t.classList.toggle("active", t === tab); });
+      var complaint = tab.getAttribute("data-care-tab") === "complaint";
+      document.getElementById("contact-form").hidden = complaint;
+      document.getElementById("complaint-form").hidden = !complaint;
+    });
+  });
+  var complaintForm = document.getElementById("complaint-form");
+  if (complaintForm) complaintForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    var text = "Hello Maison Reine, I would like to submit a complaint.\n\n"
+      + "Name: " + document.getElementById("complaint-name").value.trim() + "\n"
+      + "Number: " + document.getElementById("complaint-number").value.trim() + "\n"
+      + "Product: " + document.getElementById("complaint-product").value + "\n\n"
+      + document.getElementById("complaint-message").value.trim();
+    window.open("https://wa.me/62882007282358?text=" + encodeURIComponent(text), "_blank");
+    complaintForm.reset();
   });
 })();
 </script>
