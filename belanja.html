@@ -731,6 +731,10 @@
   .shop-filter-btn:hover { border-color:#B9975B; color:#B9975B; }
   .shop-filter-btn.active { background:#111; color:#FAF7F2; border-color:#111; }
   .shop-filter-count { margin-left:auto; font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:#8A7D70; }
+
+  .shop-filter-row2 { padding-top:0; }
+  .shop-filter-label { font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#8A7D70; display:flex; align-items:center; gap:8px; }
+  .shop-filter-select { font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.08em; padding:8px 12px; border-radius:999px; border:1px solid rgba(185,151,91,.55); background:#FAF7F2; color:#111; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -763,6 +767,30 @@
           <button type="button" class="shop-filter-btn" data-filter="Muse">Muse</button>
           <button type="button" class="shop-filter-btn" data-filter="Voyage">Voyage</button>
           <span class="shop-filter-count" id="shopFilterCount"></span>
+        </div>
+        <div class="shop-filter shop-filter-row2">
+          <label class="shop-filter-label">Type
+            <select id="shopTypeFilter" class="shop-filter-select">
+              <option value="All">All types</option><option>Gown</option><option>Dress</option>
+              <option>Blazer</option><option>Blouse</option><option>Kimono</option>
+              <option>Cheongsam</option><option>Qipao</option><option>Coat</option>
+              <option>Jumpsuit</option><option>Scarf</option><option>Skirt</option><option>Ensemble</option>
+            </select></label>
+          <label class="shop-filter-label">Price
+            <select id="shopPriceFilter" class="shop-filter-select">
+              <option value="All">All prices</option>
+              <option value="0-600000">Under Rp600.000</option>
+              <option value="600000-900000">Rp600.000 to Rp900.000</option>
+              <option value="900000-99999999">Above Rp900.000</option>
+            </select></label>
+          <label class="shop-filter-label">Sort
+            <select id="shopSortFilter" class="shop-filter-select">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price low to high</option>
+              <option value="price-desc">Price high to low</option>
+              <option value="name-asc">Name A to Z</option>
+            </select></label>
+          <button type="button" class="shop-filter-btn" id="shopFilterReset">Reset</button>
         </div>
         <div class="shop-grid" id="shopGrid"></div>
       </div>
@@ -1137,7 +1165,22 @@
     /* Grid rata seperti marketplace: sel menempel dengan garis tipis. Nama
        dan harga muncul saat hover dengan animasi seperti Find the ideal
        gift. Klik kartu membuka popup detail. */
-    var shown = giftProducts.filter(function(p) { return shopFilter === "All" || p.collection === shopFilter; });
+    var typeVal = (document.getElementById("shopTypeFilter") || {}).value || "All";
+    var priceVal = (document.getElementById("shopPriceFilter") || {}).value || "All";
+    var sortVal = (document.getElementById("shopSortFilter") || {}).value || "featured";
+    function priceNum(p) { return parseInt(String(p.price).replace(/[^0-9]/g, ""), 10) || 0; }
+    var shown = giftProducts.filter(function(p) {
+      if (shopFilter !== "All" && p.collection !== shopFilter) return false;
+      if (typeVal !== "All" && p.name.toLowerCase().indexOf(typeVal.toLowerCase()) === -1) return false;
+      if (priceVal !== "All") {
+        var parts = priceVal.split("-"), n = priceNum(p);
+        if (n < Number(parts[0]) || n > Number(parts[1])) return false;
+      }
+      return true;
+    });
+    if (sortVal === "price-asc") shown.sort(function(a,b){ return priceNum(a)-priceNum(b); });
+    else if (sortVal === "price-desc") shown.sort(function(a,b){ return priceNum(b)-priceNum(a); });
+    else if (sortVal === "name-asc") shown.sort(function(a,b){ return a.name.localeCompare(b.name); });
     var countEl = document.getElementById("shopFilterCount");
     if (countEl) countEl.textContent = shown.length + " pieces";
     shown.forEach(function(p) {
@@ -1205,6 +1248,20 @@
       shopFilter = btn.getAttribute("data-filter");
       renderShopGrid();
     });
+  });
+  ["shopTypeFilter","shopPriceFilter","shopSortFilter"].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("change", renderShopGrid);
+  });
+  var resetBtn = document.getElementById("shopFilterReset");
+  if (resetBtn) resetBtn.addEventListener("click", function() {
+    shopFilter = "All";
+    document.querySelectorAll(".shop-filter-btn[data-filter]").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-filter") === "All");
+    });
+    ["shopTypeFilter","shopPriceFilter"].forEach(function(id){ document.getElementById(id).value = "All"; });
+    document.getElementById("shopSortFilter").value = "featured";
+    renderShopGrid();
   });
   var shopDetailBackdrop = document.getElementById("shopDetailBackdrop");
   var shopDetailPhotoImg = document.getElementById("shopDetailPhotoImg");
