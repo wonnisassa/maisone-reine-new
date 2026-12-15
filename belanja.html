@@ -735,6 +735,12 @@
   .shop-filter-row2 { padding-top:0; }
   .shop-filter-label { font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#8A7D70; display:flex; align-items:center; gap:8px; }
   .shop-filter-select { font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.08em; padding:8px 12px; border-radius:999px; border:1px solid rgba(185,151,91,.55); background:#FAF7F2; color:#111; cursor:pointer; }
+
+  .shop-filter-badge { opacity:.65; font-size:11px; margin-left:4px; }
+  .shop-type-pills { display:flex; gap:8px; flex-wrap:wrap; }
+  .shop-type-pill { font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:7px 16px; border-radius:999px; border:1px solid rgba(138,125,112,.45); background:transparent; color:#111; cursor:pointer; }
+  .shop-type-pill.active { background:#B9975B; border-color:#B9975B; color:#fff; }
+  .shop-empty { text-align:center; padding:60px 20px; font-family:Georgia,serif; font-style:italic; color:#8A7D70; }
 </style>
 </head>
 <body>
@@ -762,20 +768,15 @@
     <section class="shop" id="shop" aria-label="Shop Maison Reine">
       <div class="shop-inner">
         <div class="shop-filter" role="group" aria-label="Filter collection">
-          <button type="button" class="shop-filter-btn active" data-filter="All">All</button>
-          <button type="button" class="shop-filter-btn" data-filter="Atelier">Atelier</button>
-          <button type="button" class="shop-filter-btn" data-filter="Muse">Muse</button>
-          <button type="button" class="shop-filter-btn" data-filter="Voyage">Voyage</button>
+          <button type="button" class="shop-filter-btn active" data-filter="All">All <span class="shop-filter-badge">70</span></button>
+          <button type="button" class="shop-filter-btn" data-filter="Atelier">Atelier <span class="shop-filter-badge">31</span></button>
+          <button type="button" class="shop-filter-btn" data-filter="Muse">Muse <span class="shop-filter-badge">21</span></button>
+          <button type="button" class="shop-filter-btn" data-filter="Voyage">Voyage <span class="shop-filter-badge">18</span></button>
           <span class="shop-filter-count" id="shopFilterCount"></span>
         </div>
         <div class="shop-filter shop-filter-row2">
-          <label class="shop-filter-label">Type
-            <select id="shopTypeFilter" class="shop-filter-select">
-              <option value="All">All types</option><option>Gown</option><option>Dress</option>
-              <option>Blazer</option><option>Blouse</option><option>Kimono</option>
-              <option>Cheongsam</option><option>Qipao</option><option>Coat</option>
-              <option>Jumpsuit</option><option>Scarf</option><option>Skirt</option><option>Ensemble</option>
-            </select></label>
+          <div class="shop-type-pills" id="shopTypePills" role="tablist" aria-label="Filter type"></div>
+          <label class="shop-filter-label">Search <input type="text" id="shopSearchFilter" class="shop-filter-select" placeholder="Search pieces..."></label>
           <label class="shop-filter-label">Price
             <select id="shopPriceFilter" class="shop-filter-select">
               <option value="All">All prices</option>
@@ -793,6 +794,7 @@
           <button type="button" class="shop-filter-btn" id="shopFilterReset">Reset</button>
         </div>
         <div class="shop-grid" id="shopGrid"></div>
+        <div class="shop-empty" id="shopEmpty" hidden><p>No pieces match your filters.</p><button type="button" class="shop-filter-btn" id="shopEmptyReset">Reset filters</button></div>
       </div>
     </section>
   </main>
@@ -1160,18 +1162,57 @@
     else { btn.classList.remove("active"); btn.innerHTML = "&#9825;"; }
   }
   var shopFilter = "All";
+  var shopType = "all";
+  function shopProductType(p) {
+    var n = p.name.toLowerCase();
+    if (n.indexOf("kimono") !== -1) return "kimono";
+    if (n.indexOf("cheongsam") !== -1 || n.indexOf("qipao") !== -1) return "cheongsam";
+    if (n.indexOf("scarf") !== -1) return "scarf";
+    if (n.indexOf("blazer") !== -1) return "blazer";
+    if (n.indexOf("blouse") !== -1) return "blouse";
+    if (n.indexOf("shirt") !== -1) return "shirt";
+    if (n.indexOf("skirt") !== -1) return "skirt";
+    if (n.indexOf("coat") !== -1 || n.indexOf("cape") !== -1) return "outerwear";
+    return "dress";
+  }
+  var SHOP_TYPES = {
+    All: ["blouse","blazer","shirt","skirt","dress","cheongsam","kimono","outerwear","scarf"],
+    Atelier: ["blouse","blazer","shirt","skirt","scarf"],
+    Muse: ["blouse","dress","cheongsam","skirt","blazer","scarf"],
+    Voyage: ["kimono","dress","outerwear","scarf"]
+  };
+  function renderTypePills() {
+    shopType = "all";
+    var row = document.getElementById("shopTypePills");
+    if (!row) return;
+    row.innerHTML = "";
+    ["all"].concat(SHOP_TYPES[shopFilter] || SHOP_TYPES.All).forEach(function(t) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "shop-type-pill" + (t === "all" ? " active" : "");
+      b.textContent = t === "all" ? "All types" : t;
+      b.addEventListener("click", function() {
+        shopType = t;
+        row.querySelectorAll(".shop-type-pill").forEach(function(x){ x.classList.toggle("active", x === b); });
+        renderShopGrid();
+      });
+      row.appendChild(b);
+    });
+  }
   function renderShopGrid() {
     shopGrid.innerHTML = "";
     /* Grid rata seperti marketplace: sel menempel dengan garis tipis. Nama
        dan harga muncul saat hover dengan animasi seperti Find the ideal
        gift. Klik kartu membuka popup detail. */
-    var typeVal = (document.getElementById("shopTypeFilter") || {}).value || "All";
+    var typeVal = shopType;
     var priceVal = (document.getElementById("shopPriceFilter") || {}).value || "All";
     var sortVal = (document.getElementById("shopSortFilter") || {}).value || "featured";
     function priceNum(p) { return parseInt(String(p.price).replace(/[^0-9]/g, ""), 10) || 0; }
     var shown = giftProducts.filter(function(p) {
       if (shopFilter !== "All" && p.collection !== shopFilter) return false;
-      if (typeVal !== "All" && p.name.toLowerCase().indexOf(typeVal.toLowerCase()) === -1) return false;
+      if (typeVal !== "all" && shopProductType(p) !== typeVal) return false;
+      var q = ((document.getElementById("shopSearchFilter") || {}).value || "").trim().toLowerCase();
+      if (q && p.name.toLowerCase().indexOf(q) === -1) return false;
       if (priceVal !== "All") {
         var parts = priceVal.split("-"), n = priceNum(p);
         if (n < Number(parts[0]) || n > Number(parts[1])) return false;
@@ -1182,7 +1223,9 @@
     else if (sortVal === "price-desc") shown.sort(function(a,b){ return priceNum(b)-priceNum(a); });
     else if (sortVal === "name-asc") shown.sort(function(a,b){ return a.name.localeCompare(b.name); });
     var countEl = document.getElementById("shopFilterCount");
-    if (countEl) countEl.textContent = shown.length + " pieces";
+    if (countEl) countEl.textContent = shown.length + " of " + giftProducts.length + " pieces";
+    var emptyEl = document.getElementById("shopEmpty");
+    if (emptyEl) emptyEl.hidden = shown.length !== 0;
     shown.forEach(function(p) {
       var card = document.createElement("article");
       card.className = "shop-card";
@@ -1246,10 +1289,11 @@
       document.querySelectorAll(".shop-filter-btn").forEach(function(b) { b.classList.remove("active"); });
       btn.classList.add("active");
       shopFilter = btn.getAttribute("data-filter");
+      renderTypePills();
       renderShopGrid();
     });
   });
-  ["shopTypeFilter","shopPriceFilter","shopSortFilter"].forEach(function(id) {
+  ["shopPriceFilter","shopSortFilter"].forEach(function(id) {
     var el = document.getElementById(id);
     if (el) el.addEventListener("change", renderShopGrid);
   });
@@ -1259,10 +1303,17 @@
     document.querySelectorAll(".shop-filter-btn[data-filter]").forEach(function(b) {
       b.classList.toggle("active", b.getAttribute("data-filter") === "All");
     });
-    ["shopTypeFilter","shopPriceFilter"].forEach(function(id){ document.getElementById(id).value = "All"; });
+    document.getElementById("shopPriceFilter").value = "All";
+    document.getElementById("shopSearchFilter").value = "";
+    renderTypePills();
     document.getElementById("shopSortFilter").value = "featured";
     renderShopGrid();
   });
+  var searchEl = document.getElementById("shopSearchFilter");
+  if (searchEl) searchEl.addEventListener("input", renderShopGrid);
+  var emptyReset = document.getElementById("shopEmptyReset");
+  if (emptyReset) emptyReset.addEventListener("click", function(){ document.getElementById("shopFilterReset").click(); });
+  renderTypePills();
   var shopDetailBackdrop = document.getElementById("shopDetailBackdrop");
   var shopDetailPhotoImg = document.getElementById("shopDetailPhotoImg");
   var shopDetailPhotoPlaceholder = document.getElementById("shopDetailPhotoPlaceholder");
