@@ -107,23 +107,25 @@
 // Pelacakan pose MediaPipe di perangkat, warp mesh pakaian mengikuti badan.
 // Video tidak pernah diupload.
 
-// Kalibrasi jangkar per produk, diukur dari cutout dan dibuktikan pada
-// foto model offline. lebarFaktor: lebar gambar baju dibagi jarak sendi
-// bahu. Jahitan bahu baju lebih lebar dari sendi bahu MediaPipe, jadi
-// faktornya sekitar 2. jangkarV: pasangan [fraksi vertikal gambar,
-// fraksi panjang torso dari garis bahu] untuk kerah, jahitan bahu,
-// pinggang, hem, dan manset. Kerah duduk di pangkal leher, sekitar
-// 0.13 torso di atas garis sendi bahu.
+// Kalibrasi jangkar per produk, diukur dari cutout, foto model offline,
+// dan foto uji kamera dekat. lebarFaktor: lebar gambar baju dibagi jarak
+// sendi bahu. Faktor lama sekitar 2 membuat ujung bahu menjorok jauh
+// keluar dan bukaan kerah terlalu lebar, jadi faktor diturunkan sekitar
+// 12 persen untuk semua produk. jangkarV: pasangan [fraksi vertikal
+// gambar, fraksi panjang torso dari garis bahu] untuk kerah, jahitan
+// bahu, pinggang, hem, dan manset. Kerah dinaikkan ke pangkal leher,
+// jahitan bahu diturunkan mendekati garis sendi bahu supaya tidak
+// terlihat seperti bantalan bahu terangkat, dan hem sedikit dinaikkan.
 const PRODUK = [
   { nama: "Ivory Tweed Cropped Blazer", harga: "Rp700.000", gambar: "assets/ar/ivory-tweed-cropped-blazer.webp",
-    lebarFaktor: 2.06,
-    jangkarV: [[0, -0.16], [0.09, -0.06], [0.50, 0.55], [0.785, 0.98], [1, 1.12]] },
+    lebarFaktor: 1.82,
+    jangkarV: [[0, -0.18], [0.09, -0.025], [0.50, 0.55], [0.785, 0.95], [1, 1.10]] },
   { nama: "Noir Single-Button Blazer", harga: "Rp700.000", gambar: "assets/ar/noir-single-button-blazer.webp",
-    lebarFaktor: 1.96,
-    jangkarV: [[0, -0.17], [0.11, -0.06], [0.55, 0.60], [0.91, 1.04], [1, 1.12]] },
+    lebarFaktor: 1.73,
+    jangkarV: [[0, -0.18], [0.11, -0.025], [0.55, 0.60], [0.91, 1.01], [1, 1.10]] },
   { nama: "Ivory Satin Bow Blouse", harga: "Rp600.000", gambar: "assets/ar/ivory-satin-bow-blouse.webp",
-    lebarFaktor: 2.02,
-    jangkarV: [[0, -0.16], [0.10, -0.06], [0.45, 0.52], [0.74, 1.00], [1, 1.12]] }
+    lebarFaktor: 1.78,
+    jangkarV: [[0, -0.18], [0.10, -0.025], [0.45, 0.52], [0.74, 0.97], [1, 1.10]] }
 ];
 
 const video = document.getElementById("kamera");
@@ -369,14 +371,40 @@ function titikInterpolasi(t) {
 const KOLOM = 14, BARIS = 16;
 
 function profilLebar(v) {
-  // Faktor lebar gambar dari bahu ke hem, halus saja: lebar gambar
-  // hampir konstan, pinggang sedikit menyempit, hem sedikit melebar.
-  // Lebar tidak lagi dicampur ke jarak pinggul landmark, karena jarak
-  // sendi pinggul jauh lebih sempit dari lebar luar badan dan membuat
-  // bagian bawah baju menyempit berlebihan.
-  if (v < 0.5) return campur(1.0, 0.96, v / 0.5);
-  if (v < 0.8) return campur(0.96, 1.02, (v - 0.5) / 0.3);
-  return campur(1.02, 1.0, (v - 0.8) / 0.2);
+  // Faktor lebar gambar dari kerah ke manset. Baris atas dipersempit
+  // supaya bukaan kerah dan ujung bahu tidak menjorok keluar, lalu
+  // lebar naik bertahap ke dada dan pinggang. Profil pinggang dibuat
+  // lebih lebar dari sebelumnya untuk mengimbangi penyempitan bawaan
+  // cutout, sehingga siluet tidak menyempit seperti jam pasir buatan.
+  // Lebar tidak dicampur ke jarak pinggul landmark, karena jarak sendi
+  // pinggul jauh lebih sempit dari lebar luar badan.
+  const titik = [[0, 0.90], [0.10, 0.945], [0.22, 0.985], [0.40, 1.03],
+    [0.58, 1.055], [0.82, 1.04], [1, 1.0]];
+  if (v <= titik[0][0]) return titik[0][1];
+  for (let i = 1; i < titik.length; i++) {
+    if (v <= titik[i][0]) {
+      const t = (v - titik[i - 1][0]) / (titik[i][0] - titik[i - 1][0]);
+      return campur(titik[i - 1][1], titik[i][1], t);
+    }
+  }
+  return titik[titik.length - 1][1];
+}
+
+// Kompensasi jarak dekat. Saat bahu memenuhi sebagian besar lebar
+// frame, landmark bahu cenderung lebih masuk ke dalam siluet badan
+// dan baju terlihat terlalu besar. Faktor lebar dikurangi bertahap
+// dengan kurva halus mulai rasio bahu 0.40 sampai 0.56, maksimum
+// 10 persen. Nilai dihaluskan antar frame supaya baju tidak berdenyut
+// saat user maju mundur melewati batas jarak.
+let faktorDekatHalus = null;
+function faktorJarakDekat(jarakBahu) {
+  const rasio = jarakBahu / Math.max(1, canvas.width);
+  const t = jepit((rasio - 0.40) / 0.16, 0, 1);
+  const halus = t * t * (3 - 2 * t);
+  const target = 1 - 0.10 * halus;
+  if (faktorDekatHalus === null) faktorDekatHalus = target;
+  else faktorDekatHalus += (target - faktorDekatHalus) * 0.08;
+  return faktorDekatHalus;
 }
 
 // Petakan fraksi vertikal gambar ke fraksi torso badan, piecewise
@@ -442,7 +470,8 @@ function bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal) {
   const sumbuX = { x: Math.cos(sudut), y: Math.sin(sudut) };
   const sumbuY = { x: -Math.sin(sudut), y: Math.cos(sudut) };
 
-  const lebarGambar = jarakBahu * p.lebarFaktor * faktorUkuran;
+  const faktorDekat = faktorJarakDekat(jarakBahu);
+  const lebarGambar = jarakBahu * p.lebarFaktor * faktorDekat * faktorUkuran;
   const asal = {
     x: tengahBahu.x + sumbuY.x * geserVertikal * panjangTorso
       + sumbuX.x * geserHorizontal * jarakBahu,
@@ -505,7 +534,7 @@ function bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal) {
     }
     grid.push(baris);
   }
-  return { grid: grid, jarakBahu: jarakBahu };
+  return { grid: grid, jarakBahu: jarakBahu, faktorDekat: faktorDekat };
 }
 
 function gambarSegitiga(img, s0, s1, s2, d0, d1, d2) {
