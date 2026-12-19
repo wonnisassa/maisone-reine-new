@@ -81,11 +81,15 @@
 
     <div class="slider">
       <label for="ukuran">Size adjustment</label>
-      <input type="range" id="ukuran" min="80" max="125" value="100">
+      <input type="range" id="ukuran" min="70" max="140" value="100">
     </div>
     <div class="slider">
       <label for="posisiVertikal">Vertical position</label>
-      <input type="range" id="posisiVertikal" min="-12" max="12" value="0">
+      <input type="range" id="posisiVertikal" min="-20" max="20" value="0">
+    </div>
+    <div class="slider">
+      <label for="posisiHorizontal">Horizontal position</label>
+      <input type="range" id="posisiHorizontal" min="-15" max="15" value="0">
     </div>
 
     <div class="catatan">
@@ -103,13 +107,23 @@
 // Pelacakan pose MediaPipe di perangkat, warp mesh pakaian mengikuti badan.
 // Video tidak pernah diupload.
 
+// Kalibrasi jangkar per produk, diukur dari cutout dan dibuktikan pada
+// foto model offline. lebarFaktor: lebar gambar baju dibagi jarak sendi
+// bahu. Jahitan bahu baju lebih lebar dari sendi bahu MediaPipe, jadi
+// faktornya sekitar 2. jangkarV: pasangan [fraksi vertikal gambar,
+// fraksi panjang torso dari garis bahu] untuk kerah, jahitan bahu,
+// pinggang, hem, dan manset. Kerah duduk di pangkal leher, sekitar
+// 0.13 torso di atas garis sendi bahu.
 const PRODUK = [
   { nama: "Ivory Tweed Cropped Blazer", harga: "Rp700.000", gambar: "assets/ar/ivory-tweed-cropped-blazer.webp",
-    bahuY: 0.055, rentangBahu: 0.50, panjangTorso: 1.28, lebarPinggul: 1.55 },
+    lebarFaktor: 2.06,
+    jangkarV: [[0, -0.16], [0.09, -0.06], [0.50, 0.55], [0.785, 0.98], [1, 1.12]] },
   { nama: "Noir Single-Button Blazer", harga: "Rp700.000", gambar: "assets/ar/noir-single-button-blazer.webp",
-    bahuY: 0.045, rentangBahu: 0.52, panjangTorso: 1.34, lebarPinggul: 1.50 },
+    lebarFaktor: 1.96,
+    jangkarV: [[0, -0.17], [0.11, -0.06], [0.55, 0.60], [0.91, 1.04], [1, 1.12]] },
   { nama: "Ivory Satin Bow Blouse", harga: "Rp600.000", gambar: "assets/ar/ivory-satin-bow-blouse.webp",
-    bahuY: 0.050, rentangBahu: 0.51, panjangTorso: 1.30, lebarPinggul: 1.52 }
+    lebarFaktor: 2.02,
+    jangkarV: [[0, -0.16], [0.10, -0.06], [0.45, 0.52], [0.74, 1.00], [1, 1.12]] }
 ];
 
 const video = document.getElementById("kamera");
@@ -122,6 +136,7 @@ const btnKamera = document.getElementById("btnKamera");
 const btnFoto = document.getElementById("btnFoto");
 const sliderUkuran = document.getElementById("ukuran");
 const sliderVertikal = document.getElementById("posisiVertikal");
+const sliderHorizontal = document.getElementById("posisiHorizontal");
 
 let produkAktif = 0;
 let gambarBaju = new Image();
@@ -293,18 +308,22 @@ function tengah(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
 function jepit(v, min, maks) { return Math.max(min, Math.min(maks, v)); }
 function campur(a, b, t) { return a + (b - a) * t; }
 
-// Ambil titik badan mentah dari landmark, sisi layar setelah mirror:
-// bahu kiri layar adalah landmark 12, bahu kanan layar landmark 11.
+// Ambil titik badan mentah dari landmark, sisi layar setelah mirror.
+// petakan() mencerminkan x, jadi landmark sisi kiri orang (11, 13, 15, 23)
+// jatuh di sisi kiri layar, dan sisi kanan orang (12, 14, 16, 24) di
+// sisi kanan layar. Urutan kiri ke kanan ini penting: sudut garis bahu
+// dihitung dari bahuKiri ke bahuKanan, bila tertukar sudutnya mendekati
+// 180 derajat dan baju miring diagonal.
 function titikDariLandmark(lm) {
   return {
-    bahuKiri: petakan(lm[12]), bahuKanan: petakan(lm[11]),
-    sikuKiri: petakan(lm[14]), sikuKanan: petakan(lm[13]),
-    pergelanganKiri: petakan(lm[16]), pergelanganKanan: petakan(lm[15]),
-    pinggulKiri: petakan(lm[24]), pinggulKanan: petakan(lm[23]),
+    bahuKiri: petakan(lm[11]), bahuKanan: petakan(lm[12]),
+    sikuKiri: petakan(lm[13]), sikuKanan: petakan(lm[14]),
+    pergelanganKiri: petakan(lm[15]), pergelanganKanan: petakan(lm[16]),
+    pinggulKiri: petakan(lm[23]), pinggulKanan: petakan(lm[24]),
     vis: {
       bahu: Math.min(lm[11].visibility ?? 1, lm[12].visibility ?? 1),
-      sikuKiri: lm[14].visibility ?? 1, sikuKanan: lm[13].visibility ?? 1,
-      pergelanganKiri: lm[16].visibility ?? 1, pergelanganKanan: lm[15].visibility ?? 1,
+      sikuKiri: lm[13].visibility ?? 1, sikuKanan: lm[14].visibility ?? 1,
+      pergelanganKiri: lm[15].visibility ?? 1, pergelanganKanan: lm[16].visibility ?? 1,
       pinggul: Math.min(lm[23].visibility ?? 1, lm[24].visibility ?? 1)
     }
   };
@@ -350,11 +369,29 @@ function titikInterpolasi(t) {
 const KOLOM = 14, BARIS = 16;
 
 function profilLebar(v) {
-  // Faktor lebar badan dari bahu ke hem: bahu 1, pinggang menyempit,
-  // pinggul dan hem sedikit melebar.
-  if (v < 0.5) return campur(1.0, 0.90, v / 0.5);
-  if (v < 0.78) return campur(0.90, 1.03, (v - 0.5) / 0.28);
-  return campur(1.03, 1.06, (v - 0.78) / 0.22);
+  // Faktor lebar gambar dari bahu ke hem, halus saja: lebar gambar
+  // hampir konstan, pinggang sedikit menyempit, hem sedikit melebar.
+  // Lebar tidak lagi dicampur ke jarak pinggul landmark, karena jarak
+  // sendi pinggul jauh lebih sempit dari lebar luar badan dan membuat
+  // bagian bawah baju menyempit berlebihan.
+  if (v < 0.5) return campur(1.0, 0.96, v / 0.5);
+  if (v < 0.8) return campur(0.96, 1.02, (v - 0.5) / 0.3);
+  return campur(1.02, 1.0, (v - 0.8) / 0.2);
+}
+
+// Petakan fraksi vertikal gambar ke fraksi torso badan, piecewise
+// linear mengikuti jangkar produk. Ini yang membuat kerah duduk di
+// pangkal leher, hem di pinggul, dan manset di pergelangan sekaligus,
+// walau proporsi gambar cutout berbeda dari proporsi badan.
+function petaVertikal(v, jangkar) {
+  if (v <= jangkar[0][0]) return jangkar[0][1];
+  for (let i = 1; i < jangkar.length; i++) {
+    if (v <= jangkar[i][0]) {
+      const t = (v - jangkar[i - 1][0]) / (jangkar[i][0] - jangkar[i - 1][0]);
+      return campur(jangkar[i - 1][1], jangkar[i][1], t);
+    }
+  }
+  return jangkar[jangkar.length - 1][1];
 }
 
 function titikLengan(bahu, siku, pergelangan, v, visSiku, visPergelangan) {
@@ -380,7 +417,8 @@ function titikLengan(bahu, siku, pergelangan, v, visSiku, visPergelangan) {
   return { titik: titik, kekuatan: kekuatan };
 }
 
-function bangunMesh(tk, p, faktorUkuran, geserVertikal) {
+function bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal) {
+  geserHorizontal = geserHorizontal || 0;
   const tengahBahu = tengah(tk.bahuKiri, tk.bahuKanan);
   const tengahPinggul = tengah(tk.pinggulKiri, tk.pinggulKanan);
   const jarakBahu = Math.max(10, jarak(tk.bahuKiri, tk.bahuKanan));
@@ -404,22 +442,25 @@ function bangunMesh(tk, p, faktorUkuran, geserVertikal) {
   const sumbuX = { x: Math.cos(sudut), y: Math.sin(sudut) };
   const sumbuY = { x: -Math.sin(sudut), y: Math.cos(sudut) };
 
-  const tinggiBaju = panjangTorso * p.panjangTorso * faktorUkuran;
-  const lebarBahuBaju = (jarakBahu / p.rentangBahu) * faktorUkuran;
-  const lebarPinggulBaju = (tk.vis.pinggul > 0.4 && jarakPinggul > 10)
-    ? jarakPinggul * p.lebarPinggul * faktorUkuran
-    : lebarBahuBaju * 1.03;
+  const lebarGambar = jarakBahu * p.lebarFaktor * faktorUkuran;
   const asal = {
-    x: tengahBahu.x + sumbuY.x * geserVertikal * panjangTorso,
+    x: tengahBahu.x + sumbuY.x * geserVertikal * panjangTorso
+      + sumbuX.x * geserHorizontal * jarakBahu,
     y: tengahBahu.y + sumbuY.y * geserVertikal * panjangTorso
+      + sumbuX.y * geserHorizontal * jarakBahu
   };
 
   // Titik dasar grid dalam koordinat badan, lalu ubah ke canvas.
   function titikDasar(u, v) {
-    const lebarDiV = campur(lebarBahuBaju, lebarPinggulBaju,
-      jepit((v - 0.45) / 0.45, 0, 1)) * profilLebar(v);
-    const lokalX = (u - 0.5) * lebarDiV;
-    const lokalY = (v - p.bahuY) * tinggiBaju;
+    const lebarDiV = lebarGambar * profilLebar(v);
+    let lokalX = (u - 0.5) * lebarDiV;
+    if (v > 0.85 && Math.abs(u - 0.5) > 0.32) {
+      // Persempit kolom tepi dekat manset agar lengan tidak melebar
+      // seperti lonceng akibat warp.
+      const t = (v - 0.85) / 0.15;
+      lokalX *= 1 - 0.13 * t;
+    }
+    const lokalY = petaVertikal(v, p.jangkarV) * panjangTorso * faktorUkuran;
     return {
       x: asal.x + sumbuX.x * lokalX + sumbuY.x * lokalY,
       y: asal.y + sumbuX.y * lokalX + sumbuY.y * lokalY
@@ -457,7 +498,7 @@ function bangunMesh(tk, p, faktorUkuran, geserVertikal) {
           geserX *= batasGeser / besar;
           geserY *= batasGeser / besar;
         }
-        const w = bobotU * bobotV * 0.82 * s.lengan.kekuatan;
+        const w = bobotU * bobotV * 0.68 * s.lengan.kekuatan;
         titik = { x: titik.x + geserX * w, y: titik.y + geserY * w };
       }
       baris.push(titik);
@@ -536,6 +577,7 @@ function loop() {
   const p = PRODUK[produkAktif];
   const faktorUkuran = sliderUkuran.value / 100;
   const geserVertikal = sliderVertikal.value / 100;
+  const geserHorizontal = sliderHorizontal.value / 100;
 
   if (poseLandmarker && video.currentTime !== terakhirVideoTime) {
     terakhirVideoTime = video.currentTime;
@@ -565,7 +607,7 @@ function loop() {
   }
 
   if (tk) {
-    gambarWarp(bangunMesh(tk, p, faktorUkuran, geserVertikal));
+    gambarWarp(bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal));
   }
   requestAnimationFrame(loop);
 }
