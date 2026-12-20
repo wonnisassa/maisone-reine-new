@@ -59,7 +59,7 @@
   .mm-stage { position:relative; background:radial-gradient(ellipse at 50% 30%, #fffdf8 0%, #F3EDE2 70%, #EDE4D4 100%); border:1px solid rgba(201,169,106,.5); border-radius:18px; overflow:hidden; aspect-ratio:52/100; max-height:80vh; margin:0 auto; width:min(100%, calc(80vh * 0.52)); }
   .mm-disc { position:absolute; left:50%; bottom:2.5%; width:74%; aspect-ratio:3.4/1; transform:translateX(-50%); background:radial-gradient(ellipse at center, rgba(201,169,106,.55), rgba(201,169,106,.12) 70%, transparent); border-radius:50%; }
   .mm-layer { position:absolute; left:50%; transform:translateX(-50%); pointer-events:none; transition:opacity .35s ease; }
-  .mm-stage-reset { display:block; margin:12px auto 0; padding:11px 26px; }
+  .mm-stage-reset { display:block; margin:0 auto 14px; padding:11px 26px; background:#fffdf8; }
   .mm-stage-caption { text-align:center; margin-top:14px; font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--taupe); }
 
   .mm-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
@@ -208,11 +208,11 @@
 
 <main class="mm-main">
   <div class="mm-stage-wrap">
+    <button class="mm-btn mm-btn-plain mm-stage-reset" id="resetBtnStage" type="button">Reset Mannequin</button>
     <div class="mm-stage" id="stage">
       <div class="mm-disc"></div>
     </div>
     <p class="mm-stage-caption">Tap a piece again to take it off</p>
-    <button class="mm-btn mm-btn-plain mm-stage-reset" id="resetBtnStage" type="button">Reset Mannequin</button>
   </div>
 
   <section aria-label="Choose pieces">
