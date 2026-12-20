@@ -124,7 +124,12 @@ const PRODUK = [
     lebarFaktor: 1.73,
     jangkarV: [[0, -0.18], [0.11, -0.025], [0.55, 0.60], [0.91, 1.01], [1, 1.10]] },
   { nama: "Ivory Satin Bow Blouse", harga: "Rp600.000", gambar: "assets/ar/ivory-satin-bow-blouse.webp",
-    lebarFaktor: 1.78,
+    // Diukur dari foto uji duduk jarak normal: bahu blouse sekitar
+    // 354px dibanding jarak sendi bahu 279px dan lebar luar bahu
+    // badan sekitar 335px, lengan blouse sekitar 110px dibanding
+    // lengan badan sekitar 60px. Faktor lebar diturunkan dan lengan
+    // dipersempit khusus produk ini, kerah dan pita tidak diubah.
+    lebarFaktor: 1.60, lebarLengan: 0.64,
     jangkarV: [[0, -0.18], [0.10, -0.025], [0.45, 0.52], [0.74, 0.97], [1, 1.10]] }
 ];
 
@@ -548,6 +553,20 @@ function bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal, waktu) 
   function titikDasar(u, v) {
     const lebarDiV = lebarGambar * profilLebar(v);
     let lokalX = (u - 0.5) * lebarDiV;
+    // Persempit lengan khusus produk berlengan mengembang, misalnya
+    // blouse pita yang lengannya melebar seperti balon ke bawah.
+    // Kolom lengan ditarik ke garis tengah lengannya, menguat dari
+    // bahu ke manset, sedangkan torso dan kerah tidak berubah.
+    if (p.lebarLengan && p.lebarLengan < 1) {
+      const pusatU = u < 0.5 ? 0.13 : 0.87;
+      const bobotU = jepit((Math.abs(u - 0.5) - 0.20) / 0.10, 0, 1);
+      const bobotV = jepit((v - 0.10) / 0.30, 0, 1);
+      const halusU = bobotU * bobotU * (3 - 2 * bobotU);
+      const halusV = bobotV * bobotV * (3 - 2 * bobotV);
+      const faktor = 1 - (1 - p.lebarLengan) * halusU * halusV;
+      const pusatX = (pusatU - 0.5) * lebarDiV;
+      lokalX = pusatX + (lokalX - pusatX) * faktor;
+    }
     // Bungkus silinder halus: tepi torso ditarik masuk sangat sedikit
     // di pertengahan badan supaya baju terasa membungkus lekuk badan,
     // bukan bidang datar. Bahu, kerah, dan hem hampir tidak berubah.
