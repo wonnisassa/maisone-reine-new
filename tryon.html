@@ -322,6 +322,9 @@ function titikDariLandmark(lm) {
     sikuKiri: petakan(lm[13]), sikuKanan: petakan(lm[14]),
     pergelanganKiri: petakan(lm[15]), pergelanganKanan: petakan(lm[16]),
     pinggulKiri: petakan(lm[23]), pinggulKanan: petakan(lm[24]),
+    // Selisih kedalaman bahu kiri dan kanan untuk perspektif halus.
+    // z lebih kecil berarti lebih dekat ke kamera.
+    zSelisih: (lm[11].z ?? 0) - (lm[12].z ?? 0),
     vis: {
       bahu: Math.min(lm[11].visibility ?? 1, lm[12].visibility ?? 1),
       sikuKiri: lm[13].visibility ?? 1, sikuKanan: lm[14].visibility ?? 1,
@@ -332,7 +335,7 @@ function titikDariLandmark(lm) {
 }
 
 function saringTitik(mentah, t) {
-  const hasil = { vis: mentah.vis };
+  const hasil = { vis: mentah.vis, zSelisih: mentah.zSelisih || 0 };
   kecepatanTitik = {};
   NAMA_TITIK.forEach((n) => {
     hasil[n] = {
@@ -354,7 +357,7 @@ function titikInterpolasi(t) {
   const dt = Math.min(0.09, Math.max(0, (t - waktuDeteksiTerakhir) / 1000));
   if (dt === 0 || !kecepatanTitik) return titikHalus;
   const luruh = Math.exp(-dt * 14);
-  const hasil = { vis: titikHalus.vis };
+  const hasil = { vis: titikHalus.vis, zSelisih: titikHalus.zSelisih || 0 };
   NAMA_TITIK.forEach((n) => {
     hasil[n] = {
       x: titikHalus[n].x + kecepatanTitik[n].x * dt * luruh,
@@ -422,30 +425,79 @@ function petaVertikal(v, jangkar) {
   return jangkar[jangkar.length - 1][1];
 }
 
+function splineKain(p0, p1, p2, p3, t) {
+  // Catmull-Rom: kurva melewati p1 dan p2 dengan tekukan membulat,
+  // bukan garis patah di siku.
+  const t2 = t * t, t3 = t2 * t;
+  return {
+    x: 0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t
+      + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2
+      + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3),
+    y: 0.5 * ((2 * p1.y) + (-p0.y + p2.y) * t
+      + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2
+      + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3)
+  };
+}
+
 function titikLengan(bahu, siku, pergelangan, v, visSiku, visPergelangan) {
   // Posisi garis tengah lengan pada fraksi vertikal baju v.
-  // v 0.10 di bahu, 0.55 di siku, 0.97 di pergelangan.
+  // v 0.10 di bahu, 0.55 di siku, 0.97 di pergelangan. Jalurnya
+  // spline membulat lewat siku supaya lengan baju menekuk mengikuti
+  // lengan badan, bukan lurus kaku dari bahu ke pergelangan.
   if (visSiku < 0.35) return null;
   // Lengan terangkat tinggi: jangan ikuti penuh, biar tidak melintir.
   const angkat = jepit((bahu.y - siku.y) / Math.max(1, jarak(bahu, siku)), 0, 1);
   const kekuatan = 1 - angkat * 0.75;
-  let titik;
-  if (v <= 0.55) {
-    const t = jepit((v - 0.10) / 0.45, 0, 1);
-    titik = { x: campur(bahu.x, siku.x, t), y: campur(bahu.y, siku.y, t) };
-  } else {
-    if (visPergelangan < 0.35) {
-      const t = jepit((v - 0.55) / 0.42, 0, 1);
-      titik = { x: siku.x, y: siku.y + t * jarak(bahu, siku) * 0.8 };
-    } else {
-      const t = jepit((v - 0.55) / 0.42, 0, 1);
-      titik = { x: campur(siku.x, pergelangan.x, t), y: campur(siku.y, pergelangan.y, t) };
-    }
-  }
-  return { titik: titik, kekuatan: kekuatan };
+  const ujung = visPergelangan < 0.35
+    ? { x: siku.x + (siku.x - bahu.x) * 0.15, y: siku.y + jarak(bahu, siku) * 0.8 }
+    : pergelangan;
+  const t = jepit((v - 0.10) / 0.87, 0, 1);
+  const titik = t < 0.5
+    ? splineKain(bahu, bahu, siku, ujung, t * 2)
+    : splineKain(bahu, siku, ujung, ujung, (t - 0.5) * 2);
+  // Besar tekukan siku: 0 lurus, mendekati 1 saat menekuk 90 derajat.
+  const a1 = { x: siku.x - bahu.x, y: siku.y - bahu.y };
+  const a2 = { x: ujung.x - siku.x, y: ujung.y - siku.y };
+  const cosTekuk = (a1.x * a2.x + a1.y * a2.y)
+    / Math.max(1, Math.hypot(a1.x, a1.y) * Math.hypot(a2.x, a2.y));
+  const tekuk = jepit(1 - cosTekuk, 0, 1);
+  return { titik: titik, kekuatan: kekuatan, tekuk: tekuk };
 }
 
-function bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal) {
+// ---------- Lag kain ----------
+// Hem dan manset mengikuti gerakan badan dengan pegas redaman ringan,
+// seperti kain yang tertinggal sepersekian detik lalu menyusul dan
+// berayun kecil. Bahu dan kerah tidak ikut bergeser, jadi fitting
+// jangkar tidak berubah. Offset dibatasi kecil supaya baju tidak
+// pernah lepas dari badan atau berdenyut.
+const pegasKain = { x: 0, y: 0, vx: 0, vy: 0, velX: 0, velY: 0, pusatPrev: null, tPrev: null };
+function lagKain(pusat, jarakBahu, waktu) {
+  if (waktu == null) waktu = performance.now();
+  if (pegasKain.tPrev === null || waktu - pegasKain.tPrev > 250) {
+    pegasKain.x = 0; pegasKain.y = 0; pegasKain.vx = 0; pegasKain.vy = 0;
+    pegasKain.velX = 0; pegasKain.velY = 0;
+    pegasKain.pusatPrev = pusat; pegasKain.tPrev = waktu;
+    return { x: 0, y: 0 };
+  }
+  const dt = jepit((waktu - pegasKain.tPrev) / 1000, 0, 0.05);
+  if (dt <= 0) return { x: pegasKain.x, y: pegasKain.y };
+  const haluskan = Math.min(1, dt * 10);
+  pegasKain.velX += ((pusat.x - pegasKain.pusatPrev.x) / dt - pegasKain.velX) * haluskan;
+  pegasKain.velY += ((pusat.y - pegasKain.pusatPrev.y) / dt - pegasKain.velY) * haluskan;
+  // Target lag berlawanan arah gerakan, dibatasi 4 persen jarak bahu.
+  const targetX = jepit(-pegasKain.velX * 0.06, -jarakBahu * 0.04, jarakBahu * 0.04);
+  const targetY = jepit(-pegasKain.velY * 0.035, -jarakBahu * 0.025, jarakBahu * 0.025);
+  const k = 55, c = 11; // pegas agak kurang redam, ayunan kecil lalu tenang
+  pegasKain.vx += ((targetX - pegasKain.x) * k - pegasKain.vx * c) * dt;
+  pegasKain.vy += ((targetY - pegasKain.y) * k - pegasKain.vy * c) * dt;
+  pegasKain.x = jepit(pegasKain.x + pegasKain.vx * dt, -jarakBahu * 0.05, jarakBahu * 0.05);
+  pegasKain.y = jepit(pegasKain.y + pegasKain.vy * dt, -jarakBahu * 0.035, jarakBahu * 0.035);
+  pegasKain.pusatPrev = pusat;
+  pegasKain.tPrev = waktu;
+  return { x: pegasKain.x, y: pegasKain.y };
+}
+
+function bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal, waktu) {
   geserHorizontal = geserHorizontal || 0;
   const tengahBahu = tengah(tk.bahuKiri, tk.bahuKanan);
   const tengahPinggul = tengah(tk.pinggulKiri, tk.pinggulKanan);
@@ -479,10 +531,35 @@ function bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal) {
       + sumbuX.y * geserHorizontal * jarakBahu
   };
 
+  // Drape ke pinggul: bila tengah pinggul bergeser dari tengah bahu
+  // (badan miring atau bergeser), bagian bawah baju ikut condong
+  // sebagian ke arah pinggul, seperti kain jatuh mengikuti badan.
+  const geserPinggul = tk.vis.pinggul > 0.4
+    ? jepit((tengahPinggul.x - tengahBahu.x) * sumbuX.x
+        + (tengahPinggul.y - tengahBahu.y) * sumbuX.y,
+        -jarakBahu * 0.30, jarakBahu * 0.30)
+    : 0;
+  const zSelisih = jepit(tk.zSelisih || 0, -0.25, 0.25);
+  const lag = lagKain(tengahBahu, jarakBahu, waktu);
+  const ayunHalus = Math.sin((waktu == null ? performance.now() : waktu) / 1100)
+    * jarakBahu * 0.0012;
+
   // Titik dasar grid dalam koordinat badan, lalu ubah ke canvas.
   function titikDasar(u, v) {
     const lebarDiV = lebarGambar * profilLebar(v);
     let lokalX = (u - 0.5) * lebarDiV;
+    // Bungkus silinder halus: tepi torso ditarik masuk sangat sedikit
+    // di pertengahan badan supaya baju terasa membungkus lekuk badan,
+    // bukan bidang datar. Bahu, kerah, dan hem hampir tidak berubah.
+    const fraksiX = jepit(Math.abs(lokalX) / Math.max(1, lebarGambar / 2), 0, 1);
+    const bobotBungkus = Math.sin(Math.PI * jepit((v - 0.08) / 0.80, 0, 1));
+    lokalX *= 1 - 0.02 * fraksiX * fraksiX * bobotBungkus;
+    // Perspektif kedalaman: sisi bahu yang lebih dekat ke kamera
+    // tampil sedikit lebih lebar, sisi jauh sedikit lebih sempit.
+    lokalX *= 1 + (lokalX < 0 ? -zSelisih : zSelisih) * 0.10;
+    // Drape pinggul menguat ke bawah.
+    const bobotDrape = jepit((v - 0.35) / 0.60, 0, 1);
+    lokalX += geserPinggul * 0.30 * bobotDrape * bobotDrape;
     if (v > 0.85 && Math.abs(u - 0.5) > 0.32) {
       // Persempit kolom tepi dekat manset agar lengan tidak melebar
       // seperti lonceng akibat warp.
@@ -498,7 +575,7 @@ function bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal) {
 
   const lenganKiri = (v) => titikLengan(tk.bahuKiri, tk.sikuKiri, tk.pergelanganKiri, v, tk.vis.sikuKiri, tk.vis.pergelanganKiri);
   const lenganKanan = (v) => titikLengan(tk.bahuKanan, tk.sikuKanan, tk.pergelanganKanan, v, tk.vis.sikuKanan, tk.vis.pergelanganKanan);
-  const batasGeser = jarakBahu * 0.55;
+  const batasGeser = jarakBahu * 0.68;
 
   const grid = [];
   for (let j = 0; j <= BARIS; j++) {
@@ -516,8 +593,12 @@ function bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal) {
       for (const s of sisi) {
         if (!s.lengan) continue;
         const du = Math.abs(u - s.uTengah);
-        if (du > 0.20) continue;
-        const bobotU = Math.exp(-(du * du) / (2 * 0.085 * 0.085));
+        // Di lengan bawah pengaruh tarikan dilebarkan bertahap supaya
+        // kolom sebelah lengan ikut menekuk. Tanpa ini manset tertarik
+        // sendiri dan melebar runcing saat siku menekuk.
+        const sebar = v > 0.55 ? campur(0.085, 0.125, jepit((v - 0.55) / 0.42, 0, 1)) : 0.085;
+        if (du > sebar * 2.4) continue;
+        const bobotU = Math.exp(-(du * du) / (2 * sebar * sebar));
         const bobotV = jepit((v - 0.10) / 0.20, 0, 1) * jepit((1.02 - v) / 0.08, 0, 1);
         const dasarTengah = titikDasar(s.uTengah, v);
         let geserX = s.lengan.titik.x - dasarTengah.x;
@@ -527,17 +608,39 @@ function bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal) {
           geserX *= batasGeser / besar;
           geserY *= batasGeser / besar;
         }
-        const w = bobotU * bobotV * 0.68 * s.lengan.kekuatan;
+        const w = bobotU * bobotV * 0.85 * s.lengan.kekuatan;
         titik = { x: titik.x + geserX * w, y: titik.y + geserY * w };
+        // Saat siku menekuk, lengan bawah dipersempit ke garis
+        // tengahnya supaya berbentuk tabung lengan, bukan pita
+        // kain lebar yang terlipat di depan pinggang.
+        if (v > 0.55 && s.lengan.tekuk > 0.12) {
+          const pusat = {
+            x: dasarTengah.x + geserX * 0.85 * s.lengan.kekuatan,
+            y: dasarTengah.y + geserY * 0.85 * s.lengan.kekuatan
+          };
+          const sempit = 1 - 0.5 * s.lengan.tekuk
+            * jepit((v - 0.55) / 0.42, 0, 1) * bobotU;
+          titik = {
+            x: pusat.x + (titik.x - pusat.x) * sempit,
+            y: pusat.y + (titik.y - pusat.y) * sempit
+          };
+        }
       }
+      // Lag kain: nol di kerah dan bahu, penuh di hem dan manset.
+      const bobotLagMentah = jepit((v - 0.30) / 0.65, 0, 1);
+      const bobotLag = bobotLagMentah * bobotLagMentah * (3 - 2 * bobotLagMentah);
+      titik = {
+        x: titik.x + (lag.x + ayunHalus) * bobotLag,
+        y: titik.y + lag.y * bobotLag
+      };
       baris.push(titik);
     }
     grid.push(baris);
   }
-  return { grid: grid, jarakBahu: jarakBahu, faktorDekat: faktorDekat };
+  return { grid: grid, jarakBahu: jarakBahu, faktorDekat: faktorDekat, sudut: sudut, lag: lag };
 }
 
-function gambarSegitiga(img, s0, s1, s2, d0, d1, d2) {
+function gambarSegitiga(tujuan, img, s0, s1, s2, d0, d1, d2) {
   // Pemetaan affine tekstur segitiga sumber ke segitiga tujuan.
   const denom = (s1.x - s0.x) * (s2.y - s0.y) - (s2.x - s0.x) * (s1.y - s0.y);
   if (Math.abs(denom) < 0.001) return;
@@ -554,23 +657,62 @@ function gambarSegitiga(img, s0, s1, s2, d0, d1, d2) {
   const d = ((e2.y - e0.y) * (s1.x - s0.x) - (e1.y - e0.y) * (s2.x - s0.x)) / denom;
   const e = e0.x - a * s0.x - c * s0.y;
   const f = e0.y - b * s0.x - d * s0.y;
-  ctx.save();
-  ctx.beginPath();
-  ctx.moveTo(e0.x, e0.y);
-  ctx.lineTo(e1.x, e1.y);
-  ctx.lineTo(e2.x, e2.y);
-  ctx.closePath();
-  ctx.clip();
-  ctx.transform(a, b, c, d, e, f);
-  ctx.drawImage(img, 0, 0);
-  ctx.restore();
+  tujuan.save();
+  tujuan.beginPath();
+  tujuan.moveTo(e0.x, e0.y);
+  tujuan.lineTo(e1.x, e1.y);
+  tujuan.lineTo(e2.x, e2.y);
+  tujuan.closePath();
+  tujuan.clip();
+  tujuan.transform(a, b, c, d, e, f);
+  tujuan.drawImage(img, 0, 0);
+  tujuan.restore();
 }
 
+// Sumber baju dengan tepi dilembutkan sekali per produk. Alpha tepi
+// dikalikan versi blur dari dirinya, jadi tepi cutout menyatu dengan
+// video tanpa membuat seluruh baju buram atau berhalo.
+let sumberLembut = { src: null, kanvas: null };
+function siapkanSumberLembut() {
+  if (!gambarBaju.complete || !gambarBaju.naturalWidth) return null;
+  if (sumberLembut.src === gambarBaju.src && sumberLembut.kanvas) return sumberLembut.kanvas;
+  const k = document.createElement("canvas");
+  k.width = gambarBaju.naturalWidth;
+  k.height = gambarBaju.naturalHeight;
+  const kctx = k.getContext("2d");
+  kctx.drawImage(gambarBaju, 0, 0);
+  try {
+    kctx.globalCompositeOperation = "destination-in";
+    kctx.filter = "blur(3px)";
+    kctx.drawImage(gambarBaju, 0, 0);
+  } catch (e) { /* filter tidak didukung, tepi asli tetap dipakai */ }
+  sumberLembut = { src: gambarBaju.src, kanvas: k };
+  return k;
+}
+
+// Lapisan baju terpisah supaya bayangan dan shading bisa ditambahkan
+// sebelum baju ditempel ke video.
+let lapisanBaju = null;
 function gambarWarp(mesh) {
-  if (!gambarBaju.complete || !gambarBaju.naturalWidth) return;
-  const iw = gambarBaju.naturalWidth, ih = gambarBaju.naturalHeight;
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = "high";
+  const sumber = siapkanSumberLembut();
+  if (!sumber) return;
+  if (!lapisanBaju) lapisanBaju = document.createElement("canvas");
+  if (lapisanBaju.width !== canvas.width || lapisanBaju.height !== canvas.height) {
+    lapisanBaju.width = canvas.width;
+    lapisanBaju.height = canvas.height;
+  }
+  const lctx = lapisanBaju.getContext("2d");
+  lctx.clearRect(0, 0, lapisanBaju.width, lapisanBaju.height);
+  const iw = sumber.width, ih = sumber.height;
+  lctx.imageSmoothingEnabled = true;
+  lctx.imageSmoothingQuality = "high";
+  let minX = Infinity, maksX = -Infinity, minY = Infinity, maksY = -Infinity;
+  for (const baris of mesh.grid) for (const t of baris) {
+    if (t.x < minX) minX = t.x;
+    if (t.x > maksX) maksX = t.x;
+    if (t.y < minY) minY = t.y;
+    if (t.y > maksY) maksY = t.y;
+  }
   for (let j = 0; j < BARIS; j++) {
     for (let i = 0; i < KOLOM; i++) {
       const u0 = i / KOLOM, u1 = (i + 1) / KOLOM;
@@ -579,10 +721,49 @@ function gambarWarp(mesh) {
       const s01 = { x: u0 * iw, y: v1 * ih }, s11 = { x: u1 * iw, y: v1 * ih };
       const d00 = mesh.grid[j][i], d10 = mesh.grid[j][i + 1];
       const d01 = mesh.grid[j + 1][i], d11 = mesh.grid[j + 1][i + 1];
-      gambarSegitiga(gambarBaju, s00, s10, s01, d00, d10, d01);
-      gambarSegitiga(gambarBaju, s10, s11, s01, d10, d11, d01);
+      gambarSegitiga(lctx, sumber, s00, s10, s01, d00, d10, d01);
+      gambarSegitiga(lctx, sumber, s10, s11, s01, d10, d11, d01);
     }
   }
+
+  // Shading lekuk torso: sisi gelap halus, tengah dada sedikit
+  // terang, bawah kerah dan hem sedikit gelap. Hanya menempel pada
+  // piksel baju (source-atop), warna produk tidak berubah mencolok.
+  const lebarKotak = Math.max(1, maksX - minX), tinggiKotak = Math.max(1, maksY - minY);
+  lctx.save();
+  lctx.globalCompositeOperation = "source-atop";
+  const gradSisi = lctx.createLinearGradient(minX, 0, maksX, 0);
+  gradSisi.addColorStop(0, "rgba(43,32,22,0.20)");
+  gradSisi.addColorStop(0.16, "rgba(43,32,22,0.08)");
+  gradSisi.addColorStop(0.36, "rgba(43,32,22,0)");
+  gradSisi.addColorStop(0.50, "rgba(255,252,245,0.07)");
+  gradSisi.addColorStop(0.64, "rgba(43,32,22,0)");
+  gradSisi.addColorStop(0.84, "rgba(43,32,22,0.08)");
+  gradSisi.addColorStop(1, "rgba(43,32,22,0.20)");
+  lctx.fillStyle = gradSisi;
+  lctx.fillRect(minX, minY, lebarKotak, tinggiKotak);
+  const gradTegak = lctx.createLinearGradient(0, minY, 0, maksY);
+  gradTegak.addColorStop(0, "rgba(43,32,22,0.10)");
+  gradTegak.addColorStop(0.14, "rgba(43,32,22,0)");
+  gradTegak.addColorStop(0.78, "rgba(43,32,22,0)");
+  gradTegak.addColorStop(1, "rgba(43,32,22,0.14)");
+  lctx.fillStyle = gradTegak;
+  lctx.fillRect(minX, minY, lebarKotak, tinggiKotak);
+  lctx.restore();
+
+  // Bayangan lembut di bawah baju supaya tidak terlihat seperti
+  // stiker kertas. Lapisan digambar di luar canvas dan hanya
+  // bayangannya yang jatuh ke posisi baju, lalu baju digambar normal.
+  const jb = mesh.jarakBahu || canvas.width * 0.3;
+  ctx.save();
+  ctx.shadowColor = "rgba(30,22,15,0.34)";
+  ctx.shadowBlur = Math.max(6, jb * 0.05);
+  const geserJauh = canvas.width + 200;
+  ctx.shadowOffsetX = geserJauh + jb * 0.018;
+  ctx.shadowOffsetY = jb * 0.032;
+  ctx.drawImage(lapisanBaju, -geserJauh, 0);
+  ctx.restore();
+  ctx.drawImage(lapisanBaju, 0, 0);
 }
 
 // Titik sintetis untuk cadangan tanpa pelacak dan untuk simulasi uji.
@@ -636,7 +817,7 @@ function loop() {
   }
 
   if (tk) {
-    gambarWarp(bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal));
+    gambarWarp(bangunMesh(tk, p, faktorUkuran, geserVertikal, geserHorizontal, sekarang));
   }
   requestAnimationFrame(loop);
 }
