@@ -12,7 +12,7 @@
   }
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:var(--ivory);color:var(--hitam);font-family:'Jost',sans-serif;font-weight:300;min-height:100vh}
-  header{text-align:center;padding:28px 16px 8px}
+  header{position:relative;text-align:center;padding:28px 16px 8px}
   .mahkota{color:var(--gold);font-size:20px;line-height:1}
   .wordmark{font-family:'Cormorant Garamond',serif;font-size:34px;letter-spacing:.32em;text-indent:.32em;font-weight:500}
   .wordmark span{color:var(--gold)}
@@ -47,14 +47,53 @@
     main{grid-template-columns:minmax(0,560px)}
     .wordmark{font-size:26px}
   }
+
+  .menu-btn{position:absolute;top:26px;left:24px;display:inline-flex;align-items:center;gap:10px;background:none;border:none;font-family:Arial,Helvetica,sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--hitam);cursor:pointer}
+  .menu-btn:hover{color:var(--gold-rich)}
+  .menu-btn .burger{display:inline-flex;flex-direction:column;gap:3px}
+  .menu-btn .burger span{display:block;width:16px;height:1px;background:currentColor}
+  .menu-backdrop{position:fixed;inset:0;z-index:230;background:rgba(17,17,17,.5);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+  .menu-backdrop.open{opacity:1;visibility:visible;transition:opacity .4s ease}
+  .menu-drawer{position:fixed;top:0;left:0;bottom:0;z-index:231;width:min(340px,85vw);background:#FAF7F2;color:#111;padding:28px 28px 24px;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-32px,-16px) scale(.96);transform-origin:40px 40px;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease,visibility 0s linear .45s;overflow-y:auto;scrollbar-width:none}
+  .menu-drawer::-webkit-scrollbar{display:none}
+  .menu-drawer.open{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,0) scale(1);transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .35s ease}
+  .menu-drawer-close{position:absolute;top:12px;right:16px;background:none;border:none;font-size:26px;line-height:1;color:#8A7D70;cursor:pointer}
+  .menu-drawer-close:hover{color:#111}
+  .menu-drawer-title{font-family:Arial,sans-serif;font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:#8A7D70;margin:8px 0 20px}
+  .menu-drawer-item{display:block;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid rgba(185,151,91,.35);font-family:Georgia,serif;font-size:24px;color:#111;padding:14px 0;cursor:pointer;text-decoration:none}
+  .menu-drawer-item:hover,.menu-drawer-item.active{color:#B9975B}
+  .menu-drawer-title,.menu-drawer-item{opacity:0;transform:translateY(14px);transition:opacity .4s ease,transform .4s cubic-bezier(.22,1,.36,1),color .25s ease}
+  .menu-drawer.open .menu-drawer-title,.menu-drawer.open .menu-drawer-item{opacity:1;transform:translateY(0)}
+  .menu-drawer.open .menu-drawer-title{transition-delay:.08s}
+  .menu-drawer.open .menu-drawer-item:nth-child(3){transition-delay:.14s}
+  .menu-drawer.open .menu-drawer-item:nth-child(4){transition-delay:.20s}
+  .menu-drawer.open .menu-drawer-item:nth-child(5){transition-delay:.26s}
+  .menu-drawer.open .menu-drawer-item:nth-child(6){transition-delay:.32s}
+  .menu-drawer.open .menu-drawer-item:nth-child(7){transition-delay:.38s}
+  .menu-drawer.open .menu-drawer-item:nth-child(8){transition-delay:.44s}
+  .menu-drawer.open .menu-drawer-item:nth-child(9){transition-delay:.50s}
 </style>
 </head>
 <body>
 <header>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"><span class="burger"><span></span><span></span><span></span></span><span>Menu</span></button>
   <div class="mahkota">&#9819;</div>
   <div class="wordmark">MAISON REINE<span>.</span></div>
   <div class="garis"></div>
 </header>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<nav class="menu-drawer" id="menuDrawer" aria-label="Site menu">
+  <button class="menu-drawer-close" id="menuDrawerClose" type="button" aria-label="Close menu">&times;</button>
+  <p class="menu-drawer-title">Menu</p>
+  <a class="menu-drawer-item" href="index.html">Home</a>
+  <a class="menu-drawer-item" href="belanja.html">Shop</a>
+  <a class="menu-drawer-item" href="mixmatch.html">Mix and Match</a>
+  <a class="menu-drawer-item" href="artikel.html">Journal</a>
+  <a class="menu-drawer-item" href="our-story.html">Our Story</a>
+  <a class="menu-drawer-item" href="client-care.html">Client Care</a>
+  <a class="menu-drawer-item active" href="tryon.html">AR Try-On</a>
+</nav>
+
 
 <h1>Live AR Try-On</h1>
 <p class="sub">Turn on your camera and watch our collection follow your movement.</p>
@@ -862,6 +901,20 @@ btnFoto.addEventListener("click", () => {
   a.click();
 });
 
+</script>
+
+<script>
+  (function() {
+    var menuBtn = document.getElementById("menuBtn");
+    var menuDrawer = document.getElementById("menuDrawer");
+    var menuBackdrop = document.getElementById("menuBackdrop");
+    function openMenu() { menuBackdrop.classList.add("open"); menuDrawer.classList.add("open"); document.body.style.overflow = "hidden"; }
+    function closeMenu() { menuBackdrop.classList.remove("open"); menuDrawer.classList.remove("open"); document.body.style.overflow = ""; }
+    menuBtn.addEventListener("click", openMenu);
+    document.getElementById("menuDrawerClose").addEventListener("click", closeMenu);
+    menuBackdrop.addEventListener("click", closeMenu);
+    document.addEventListener("keydown", function(e) { if (e.key === "Escape") closeMenu(); });
+  })();
 </script>
 </body>
 </html>

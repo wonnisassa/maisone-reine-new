@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maison Reine - Mix and Match</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Cg fill='none' stroke='%23C9A96A' stroke-width='3' stroke-linejoin='round'%3E%3Cpath d='M14 22 L24 32 L32 18 L40 32 L50 22 L46 44 L18 44 Z'/%3E%3Cpath d='M18 50 H46'/%3E%3C/g%3E%3Ccircle cx='14' cy='17' r='3' fill='%23C9A96A'/%3E%3Ccircle cx='32' cy='13' r='3.4' fill='%23C9A96A'/%3E%3Ccircle cx='50' cy='17' r='3' fill='%23C9A96A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root { --ivory:#FAF7F2; --champagne:#C9A96A; --gold:#B9975B; --black:#111111; --taupe:#8A7D70; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:Georgia,'Times New Roman',serif; background:var(--ivory); color:var(--black); }
+  button { font-family:inherit; }
+  .page-header { position:sticky; top:0; z-index:40; background:var(--ivory); border-bottom:1px solid #EFE9E0; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; padding:16px 24px; }
+  .page-header a, .page-header button { background:none; border:none; padding:0; font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:.2em; text-transform:uppercase; color:var(--black); text-decoration:none; cursor:pointer; white-space:nowrap; }
+  .page-header a:hover, .page-header button:hover { color:var(--gold); }
+  .page-header-brand { font-family:Georgia,serif; font-size:16px; letter-spacing:.42em; text-indent:.42em; display:flex; flex-direction:column; align-items:center; gap:4px; justify-self:center; }
+  .page-header-brand .logo-crown { width:38px; height:auto; display:block; color:var(--gold); }
+  .menu-btn { justify-self:start; display:inline-flex; align-items:center; gap:10px; }
+  .menu-btn .burger { display:inline-flex; flex-direction:column; gap:3px; }
+  .menu-btn .burger span { display:block; width:16px; height:1px; background:currentColor; }
+  .page-header-right { display:flex; gap:18px; align-items:center; justify-self:end; }
+  .bag-icon { position:relative; display:inline-flex; color:var(--black); cursor:pointer; }
+  .bag-icon svg { width:20px; height:20px; display:block; }
+  .bag-icon:hover { color:var(--gold); }
+  .bag-count { position:absolute; top:-7px; right:-9px; min-width:16px; height:16px; padding:0 4px; border-radius:999px; background:var(--gold); color:#fff; font-family:Arial,sans-serif; font-size:10px; line-height:1; display:none; align-items:center; justify-content:center; }
+
+  .menu-backdrop { position:fixed; inset:0; z-index:230; background:rgba(17,17,17,.5); opacity:0; visibility:hidden; transition:opacity .4s ease, visibility 0s linear .4s; }
+  .menu-backdrop.open { opacity:1; visibility:visible; transition:opacity .4s ease; }
+  .menu-drawer { position:fixed; top:0; left:0; bottom:0; z-index:231; width:min(340px,85vw); background:#FAF7F2; color:#111; padding:28px 28px 24px; opacity:0; visibility:hidden; pointer-events:none; transform:translate(-32px,-16px) scale(.96); transform-origin:40px 40px; transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease, visibility 0s linear .45s; overflow-y:auto; scrollbar-width:none; }
+  .menu-drawer::-webkit-scrollbar { display:none; }
+  .menu-drawer.open { opacity:1; visibility:visible; pointer-events:auto; transform:translate(0,0) scale(1); transition:transform .45s cubic-bezier(.22,1,.36,1), opacity .35s ease; }
+  .menu-drawer-close { position:absolute; top:12px; right:16px; background:none; border:none; font-size:26px; line-height:1; color:#8A7D70; cursor:pointer; }
+  .menu-drawer-close:hover { color:#111; }
+  .menu-drawer-title { font-family:Arial,sans-serif; font-size:13px; letter-spacing:.25em; text-transform:uppercase; color:#8A7D70; margin:8px 0 20px; }
+  .menu-drawer-item { display:block; width:100%; text-align:left; background:none; border:none; border-bottom:1px solid rgba(185,151,91,.35); font-family:Georgia,serif; font-size:24px; color:#111; padding:14px 0; cursor:pointer; text-decoration:none; }
+  .menu-drawer-item:hover, .menu-drawer-item.active { color:#B9975B; }
+  .menu-drawer-title, .menu-drawer-item { opacity:0; transform:translateY(14px); transition:opacity .4s ease, transform .4s cubic-bezier(.22,1,.36,1), color .25s ease; }
+  .menu-drawer.open .menu-drawer-title, .menu-drawer.open .menu-drawer-item { opacity:1; transform:translateY(0); }
+  .menu-drawer.open .menu-drawer-title { transition-delay:.08s; }
+  .menu-drawer.open .menu-drawer-item:nth-child(3) { transition-delay:.14s; }
+  .menu-drawer.open .menu-drawer-item:nth-child(4) { transition-delay:.20s; }
+  .menu-drawer.open .menu-drawer-item:nth-child(5) { transition-delay:.26s; }
+  .menu-drawer.open .menu-drawer-item:nth-child(6) { transition-delay:.32s; }
+  .menu-drawer.open .menu-drawer-item:nth-child(7) { transition-delay:.38s; }
+  .menu-drawer.open .menu-drawer-item:nth-child(8) { transition-delay:.44s; }
+  .menu-drawer.open .menu-drawer-item:nth-child(9) { transition-delay:.50s; }
+
+  .mm-hero { text-align:center; padding:44px 20px 8px; }
+  .mm-eyebrow { font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.34em; text-transform:uppercase; color:var(--gold); }
+  .mm-hero h1 { font-family:'Cormorant Garamond',Georgia,serif; font-size:52px; font-weight:500; margin:8px 0 6px; }
+  .mm-hero p { color:var(--taupe); font-style:italic; font-size:16px; }
+  .mm-line { width:64px; height:1px; background:linear-gradient(90deg,transparent,#C9A96A,transparent); margin:16px auto 0; }
+
+  .mm-main { max-width:1400px; margin:0 auto; padding:28px 24px 70px; display:grid; grid-template-columns:350px minmax(0,1fr) 330px; gap:34px; align-items:start; }
+  .mm-stage-wrap { position:sticky; top:110px; }
+  .mm-stage { position:relative; background:radial-gradient(ellipse at 50% 30%, #fffdf8 0%, #F3EDE2 70%, #EDE4D4 100%); border:1px solid rgba(201,169,106,.5); border-radius:18px; overflow:hidden; aspect-ratio:52/100; max-height:80vh; margin:0 auto; width:min(100%, calc(80vh * 0.52)); }
+  .mm-disc { position:absolute; left:50%; bottom:2.5%; width:74%; aspect-ratio:3.4/1; transform:translateX(-50%); background:radial-gradient(ellipse at center, rgba(201,169,106,.55), rgba(201,169,106,.12) 70%, transparent); border-radius:50%; }
+  .mm-layer { position:absolute; left:50%; transform:translateX(-50%); pointer-events:none; transition:opacity .35s ease; }
+  .mm-stage-caption { text-align:center; margin-top:14px; font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--taupe); }
+
+  .mm-tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .mm-tab { font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.16em; text-transform:uppercase; padding:10px 18px; border-radius:999px; border:1px solid rgba(185,151,91,.55); background:transparent; color:#111; cursor:pointer; transition:all .3s ease; }
+  .mm-tab:hover { border-color:#B9975B; color:#B9975B; }
+  .mm-tab.active { background:#111; color:#FAF7F2; border-color:#111; }
+  .mm-tab .n { opacity:.6; font-size:11px; margin-left:5px; }
+  .mm-tools { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px; }
+  .mm-chip { font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.14em; text-transform:uppercase; padding:7px 15px; border-radius:999px; border:1px solid rgba(138,125,112,.45); background:transparent; color:#111; cursor:pointer; }
+  .mm-chip.active { background:#B9975B; border-color:#B9975B; color:#fff; }
+  .mm-search { flex:1; min-width:160px; padding:9px 16px; border-radius:999px; border:1px solid rgba(185,151,91,.55); background:#fffdf8; font-family:'Jost',Arial,sans-serif; font-size:13px; color:#111; outline:none; }
+  .mm-search:focus { border-color:#B9975B; }
+  .mm-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:16px; }
+  .mm-card { background:#fffdf8; border:1px solid rgba(201,169,106,.4); border-radius:14px; overflow:hidden; cursor:pointer; text-align:left; padding:0; transition:transform .3s ease, box-shadow .3s ease, border-color .3s ease; position:relative; }
+  .mm-card:hover { transform:translateY(-3px); box-shadow:0 14px 30px rgba(138,125,112,.18); }
+  .mm-card.wearing { border-color:#B9975B; box-shadow:0 0 0 2px #B9975B inset; }
+  .mm-card img { width:100%; aspect-ratio:3/4; object-fit:cover; display:block; background:#EDE8E0; }
+  .mm-card-body { padding:10px 12px 12px; }
+  .mm-card-name { font-size:13.5px; line-height:1.35; min-height:36px; }
+  .mm-card-meta { font-family:'Jost',Arial,sans-serif; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--taupe); margin-top:4px; }
+  .mm-card-price { font-size:13px; color:var(--gold); margin-top:5px; }
+  .mm-wearing-badge { position:absolute; top:10px; left:10px; background:#111; color:#FAF7F2; font-family:'Jost',Arial,sans-serif; font-size:10px; letter-spacing:.18em; text-transform:uppercase; padding:5px 10px; border-radius:999px; display:none; }
+  .mm-card.wearing .mm-wearing-badge { display:block; }
+  .mm-empty { text-align:center; padding:50px 20px; font-style:italic; color:var(--taupe); }
+
+  .mm-summary { position:sticky; top:110px; background:#fffdf8; border:1px solid rgba(201,169,106,.55); border-radius:18px; padding:24px 22px; }
+  .mm-summary h2 { font-family:'Cormorant Garamond',Georgia,serif; font-size:28px; font-weight:500; }
+  .mm-summary-sub { font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--taupe); margin:4px 0 16px; }
+  .mm-outfit-empty { font-style:italic; color:var(--taupe); font-size:14px; line-height:1.6; padding:8px 0 4px; }
+  .mm-item { border-top:1px solid rgba(185,151,91,.3); padding:13px 0; }
+  .mm-item-top { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+  .mm-item-name { font-size:14.5px; line-height:1.4; }
+  .mm-item-cat { font-family:'Jost',Arial,sans-serif; font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--taupe); margin-top:3px; }
+  .mm-item-price { font-size:14px; white-space:nowrap; }
+  .mm-item-remove { background:none; border:none; color:var(--taupe); font-size:17px; cursor:pointer; line-height:1; padding:2px; }
+  .mm-item-remove:hover { color:#111; }
+  .mm-size-row { display:flex; align-items:center; gap:6px; margin-top:9px; flex-wrap:wrap; }
+  .mm-size-label { font-family:'Jost',Arial,sans-serif; font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:var(--taupe); margin-right:2px; }
+  .mm-size { font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.08em; min-width:34px; padding:6px 9px; border-radius:999px; border:1px solid rgba(138,125,112,.5); background:transparent; color:#111; cursor:pointer; transition:all .25s ease; }
+  .mm-size:hover { border-color:#B9975B; color:#B9975B; }
+  .mm-size.active { background:#111; color:#FAF7F2; border-color:#111; }
+  .mm-total-row { display:flex; justify-content:space-between; align-items:baseline; border-top:1px solid rgba(185,151,91,.45); margin-top:6px; padding-top:16px; }
+  .mm-total-label { font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--taupe); }
+  .mm-total { font-family:'Cormorant Garamond',Georgia,serif; font-size:28px; }
+  .mm-actions { display:flex; flex-direction:column; gap:10px; margin-top:18px; }
+  .mm-btn { font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.22em; text-transform:uppercase; padding:15px 18px; border-radius:999px; cursor:pointer; transition:all .3s ease; text-align:center; }
+  .mm-btn-dark { background:#111; color:#FAF7F2; border:1px solid #111; }
+  .mm-btn-dark:hover:not(:disabled) { background:#B9975B; border-color:#B9975B; }
+  .mm-btn-gold { background:transparent; color:#111; border:1px solid #C9A96A; }
+  .mm-btn-gold:hover:not(:disabled) { background:rgba(201,169,106,.14); }
+  .mm-btn-plain { background:transparent; color:var(--taupe); border:1px solid rgba(138,125,112,.4); }
+  .mm-btn-plain:hover:not(:disabled) { color:#111; border-color:#111; }
+  .mm-btn:disabled { opacity:.35; cursor:not-allowed; }
+  .mm-note { font-size:12.5px; color:var(--taupe); text-align:center; margin-top:12px; min-height:16px; font-style:italic; }
+
+  .mm-saved { margin-top:26px; border-top:1px solid rgba(185,151,91,.35); padding-top:18px; }
+  .mm-saved h3 { font-family:'Cormorant Garamond',Georgia,serif; font-size:22px; font-weight:500; margin-bottom:10px; }
+  .mm-saved-empty { font-style:italic; color:var(--taupe); font-size:13.5px; }
+  .mm-look { border:1px solid rgba(201,169,106,.45); border-radius:12px; padding:12px 14px; margin-bottom:10px; }
+  .mm-look-head { display:flex; justify-content:space-between; align-items:baseline; gap:8px; }
+  .mm-look-name { font-size:15px; }
+  .mm-look-total { font-size:13px; color:var(--gold); white-space:nowrap; }
+  .mm-look-items { font-size:12.5px; color:var(--taupe); line-height:1.55; margin-top:5px; }
+  .mm-look-actions { display:flex; gap:8px; margin-top:10px; }
+  .mm-look-btn { font-family:'Jost',Arial,sans-serif; font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; padding:7px 14px; border-radius:999px; border:1px solid rgba(185,151,91,.6); background:transparent; color:#111; cursor:pointer; }
+  .mm-look-btn:hover { background:#111; color:#FAF7F2; border-color:#111; }
+
+  .checkout-backdrop { position:fixed; inset:0; z-index:72; background:rgba(17,17,17,.5); opacity:0; visibility:hidden; transition:opacity .35s ease, visibility 0s linear .35s; }
+  .checkout-backdrop.open { opacity:1; visibility:visible; transition:opacity .35s ease; }
+  .checkout-drawer { position:fixed; top:0; right:0; bottom:0; z-index:73; width:min(420px,92vw); background:#FAF7F2; box-shadow:-30px 0 80px rgba(0,0,0,.3); transform:translateX(103%); transition:transform .55s cubic-bezier(.22,1,.36,1); display:flex; flex-direction:column; padding:28px 28px 24px; }
+  .checkout-drawer.open { transform:translateX(0); }
+  .checkout-head { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; }
+  .checkout-title { font-size:27px; font-weight:normal; }
+  .checkout-count { font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--taupe); margin-top:5px; }
+  .checkout-close { background:none; border:none; font-size:26px; color:var(--taupe); cursor:pointer; line-height:1; }
+  .checkout-items { flex:1; overflow-y:auto; margin-top:18px; scrollbar-width:none; }
+  .checkout-items::-webkit-scrollbar { display:none; }
+  .checkout-item { border-top:1px solid rgba(185,151,91,.3); padding:13px 0; }
+  .checkout-item-name { font-size:15px; line-height:1.4; }
+  .checkout-item-meta { font-family:'Jost',Arial,sans-serif; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--taupe); margin-top:4px; line-height:1.7; }
+  .checkout-item-bottom { display:flex; justify-content:space-between; align-items:center; margin-top:9px; }
+  .checkout-qty { display:inline-flex; align-items:center; gap:12px; border:1px solid rgba(138,125,112,.45); border-radius:999px; padding:4px 12px; }
+  .checkout-qty button { background:none; border:none; font-size:15px; cursor:pointer; color:#111; }
+  .checkout-qty button:disabled { opacity:.3; cursor:not-allowed; }
+  .checkout-empty { text-align:center; padding:46px 10px; font-style:italic; color:var(--taupe); }
+  .checkout-footer { border-top:1px solid rgba(185,151,91,.45); padding-top:16px; }
+  .checkout-subtotal { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:14px; }
+  .checkout-wa { display:block; text-align:center; background:#111; color:#FAF7F2; text-decoration:none; font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.22em; text-transform:uppercase; padding:16px; border-radius:999px; }
+  .checkout-wa.disabled { opacity:.35; pointer-events:none; }
+
+  .mm-footer { background:#111; color:#FAF7F2; text-align:center; padding:56px 20px 40px; }
+  .mm-footer-word { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(38px,7vw,84px); letter-spacing:.14em; }
+  .mm-footer-word span { color:#C9A96A; }
+  .mm-footer-line { width:120px; height:1px; background:#C9A96A; margin:20px auto; }
+  .mm-footer nav { display:flex; gap:26px; justify-content:center; flex-wrap:wrap; }
+  .mm-footer nav a { color:#FAF7F2; text-decoration:none; font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase; }
+  .mm-footer nav a:hover { color:#C9A96A; }
+  .mm-footer-legal { margin-top:26px; font-family:'Jost',Arial,sans-serif; font-size:11px; letter-spacing:.14em; color:#8A7D70; }
+
+  @media (max-width:1180px) {
+    .mm-main { grid-template-columns:320px minmax(0,1fr); }
+    .mm-summary { grid-column:1 / -1; position:static; }
+  }
+  @media (max-width:760px) {
+    .mm-main { grid-template-columns:minmax(0,1fr); padding:20px 16px 60px; }
+    .mm-stage-wrap { position:static; }
+    .mm-hero h1 { font-size:40px; }
+    .page-header { padding:14px 16px; }
+    .page-header-brand { font-size:13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu-drawer, .menu-drawer-item, .menu-drawer-title, .mm-card, .checkout-drawer { transition:none; }
+  }
+</style>
+</head>
+<body>
+<header class="page-header">
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"><span class="burger"><span></span><span></span><span></span></span><span>Menu</span></button>
+  <a class="page-header-brand" href="index.html"><svg class="logo-crown" viewBox="0 0 48 30" aria-hidden="true"><circle cx="7" cy="6" r="1.8" fill="currentColor"/><circle cx="24" cy="3.5" r="2" fill="currentColor"/><circle cx="41" cy="6" r="1.8" fill="currentColor"/><path d="M7 10 L15 17 L24 7 L33 17 L41 10 L38.5 23 L9.5 23 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="22.8" y="16.8" width="2.4" height="2.4" transform="rotate(45 24 18)" fill="currentColor"/><path d="M9.5 26.5 H38.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>MAISON REINE</span></a>
+  <div class="page-header-right">
+    <span class="bag-icon" id="bagBtn" role="button" tabindex="0" aria-label="Open shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="bag-count" id="headerCart">0</span></span>
+  </div>
+</header>
+
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<nav class="menu-drawer" id="menuDrawer" aria-label="Site menu">
+  <button class="menu-drawer-close" id="menuDrawerClose" type="button" aria-label="Close menu">&times;</button>
+  <p class="menu-drawer-title">Menu</p>
+  <a class="menu-drawer-item" href="index.html">Home</a>
+  <a class="menu-drawer-item" href="belanja.html">Shop</a>
+  <a class="menu-drawer-item active" href="mixmatch.html">Mix and Match</a>
+  <a class="menu-drawer-item" href="artikel.html">Journal</a>
+  <a class="menu-drawer-item" href="our-story.html">Our Story</a>
+  <a class="menu-drawer-item" href="client-care.html">Client Care</a>
+  <a class="menu-drawer-item" href="tryon.html">AR Try-On</a>
+</nav>
+
+<section class="mm-hero">
+  <p class="mm-eyebrow">The Atelier Fitting Room</p>
+  <h1>Mix and Match</h1>
+  <p>Dress the mannequin and see how each piece belongs together.</p>
+  <div class="mm-line"></div>
+</section>
+
+<main class="mm-main">
+  <div class="mm-stage-wrap">
+    <div class="mm-stage" id="stage">
+      <div class="mm-disc"></div>
+    </div>
+    <p class="mm-stage-caption">Tap a piece again to take it off</p>
+  </div>
+
+  <section aria-label="Choose pieces">
+    <div class="mm-tabs" id="tabs"></div>
+    <div class="mm-tools">
+      <div id="collectionChips"></div>
+      <input class="mm-search" id="search" type="search" placeholder="Search a piece" aria-label="Search a piece">
+    </div>
+    <div class="mm-grid" id="grid"></div>
+    <p class="mm-empty" id="gridEmpty" hidden>No piece matches your search.</p>
+  </section>
+
+  <aside class="mm-summary" aria-label="Your outfit">
+    <h2>Your Outfit</h2>
+    <p class="mm-summary-sub">Name, size and price</p>
+    <div id="outfitList"></div>
+    <div class="mm-total-row">
+      <span class="mm-total-label">Total</span>
+      <span class="mm-total" id="outfitTotal">Rp0</span>
+    </div>
+    <div class="mm-actions">
+      <button class="mm-btn mm-btn-dark" id="addBagBtn" type="button" disabled>Add Outfit to Bag</button>
+      <button class="mm-btn mm-btn-gold" id="saveLookBtn" type="button" disabled>Save This Combination</button>
+      <button class="mm-btn mm-btn-plain" id="resetBtn" type="button" disabled>Reset Mannequin</button>
+    </div>
+    <p class="mm-note" id="mmNote" aria-live="polite"></p>
+    <div class="mm-saved">
+      <h3>Saved Combinations</h3>
+      <div id="savedList"></div>
+    </div>
+  </aside>
+</main>
+
+<footer class="mm-footer">
+  <div class="mm-footer-word">MAISON REINE<span>.</span></div>
+  <div class="mm-footer-line"></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="belanja.html">Shop</a>
+    <a href="mixmatch.html">Mix and Match</a>
+    <a href="artikel.html">Journal</a>
+    <a href="our-story.html">Our Story</a>
+    <a href="client-care.html">Client Care</a>
+    <a href="tryon.html">AR Try-On</a>
+  </nav>
+  <p class="mm-footer-legal">&copy; 2026 Maison Reine</p>
+</footer>
+
+<div class="checkout-backdrop" id="checkoutBackdrop"></div>
+<aside class="checkout-drawer" id="checkoutDrawer" aria-label="Shopping bag">
+  <div class="checkout-head">
+    <div>
+      <h2 class="checkout-title">Your selection</h2>
+      <p class="checkout-count"><span id="checkoutCount">0</span> item(s)</p>
+    </div>
+    <button class="checkout-close" id="checkoutClose" type="button" aria-label="Close bag">&times;</button>
+  </div>
+  <div class="checkout-items" id="checkoutItems"></div>
+  <div class="checkout-footer">
+    <div class="checkout-subtotal">
+      <span class="mm-total-label">Subtotal</span>
+      <span class="mm-total" id="checkoutTotal"></span>
+    </div>
+    <a class="checkout-wa disabled" id="checkoutWa" href="https://wa.me/62882007282358" target="_blank" rel="noopener">Checkout via WhatsApp</a>
+  </div>
+</aside>
+
+<script src="mixmatch-data.js"></script>
+<script>
+  var CATEGORIES = [
+    { key: "dresses", label: "Dresses" },
+    { key: "tops", label: "Tops" },
+    { key: "outerwear", label: "Outerwear" },
+    { key: "bottoms", label: "Bottoms" },
+    { key: "scarves", label: "Scarves" }
+  ];
+  var SIZES = ["XS", "S", "M", "L", "XL"];
+  var byName = {};
+  MM_PRODUCTS.forEach(function(p) { byName[p.name] = p; });
+
+  var state = { dresses:null, tops:null, outerwear:null, bottoms:null, scarves:null };
+  var sizes = {};
+  var activeTab = "dresses";
+  var activeCollection = "All";
+  var searchText = "";
+
+  function parsePrice(t) { return parseInt(String(t).replace(/[^0-9]/g, ""), 10) || 0; }
+  function formatPrice(n) { return "Rp" + n.toLocaleString("id-ID"); }
+  function selected() {
+    return CATEGORIES.map(function(c) { return state[c.key]; }).filter(Boolean).map(function(name) { return byName[name]; });
+  }
+  function sizeOf(p) { return p.slot === "scarves" ? "One Size" : (sizes[p.name] || "M"); }
+
+  /* Stage */
+  var stage = document.getElementById("stage");
+  var layerEls = {};
+  function makeLayer(key, z) {
+    var img = document.createElement("img");
+    img.className = "mm-layer";
+    img.alt = "";
+    img.style.zIndex = z;
+    img.style.display = "none";
+    stage.appendChild(img);
+    layerEls[key] = img;
+    return img;
+  }
+  var mannequinImg = makeLayer("mannequin", 1);
+  mannequinImg.src = MM_MANNEQUIN;
+  mannequinImg.style.width = "49.4%";
+  mannequinImg.style.top = "1.5%";
+  mannequinImg.style.display = "block";
+  makeLayer("bottoms", 2);
+  makeLayer("dresses", 3);
+  makeLayer("tops", 4);
+  makeLayer("outerwear", 5);
+  makeLayer("scarves", 6);
+
+  function renderStage() {
+    CATEGORIES.forEach(function(c) {
+      var img = layerEls[c.key];
+      var name = state[c.key];
+      if (!name) { img.style.display = "none"; return; }
+      var p = byName[name];
+      img.src = p.cutout;
+      img.style.width = p.w + "%";
+      img.style.top = p.t + "%";
+      img.style.display = "block";
+    });
+  }
+
+  /* Picker */
+  var tabsEl = document.getElementById("tabs");
+  CATEGORIES.forEach(function(c) {
+    var n = MM_PRODUCTS.filter(function(p) { return p.slot === c.key; }).length;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "mm-tab" + (c.key === activeTab ? " active" : "");
+    b.innerHTML = c.label + '<span class="n">' + n + "</span>";
+    b.addEventListener("click", function() {
+      activeTab = c.key;
+      tabsEl.querySelectorAll(".mm-tab").forEach(function(t) { t.classList.remove("active"); });
+      b.classList.add("active");
+      renderGrid();
+    });
+    tabsEl.appendChild(b);
+  });
+  var chipsEl = document.getElementById("collectionChips");
+  ["All", "Atelier", "Muse", "Voyage"].forEach(function(col) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "mm-chip" + (col === activeCollection ? " active" : "");
+    b.textContent = col;
+    b.addEventListener("click", function() {
+      activeCollection = col;
+      chipsEl.querySelectorAll(".mm-chip").forEach(function(t) { t.classList.remove("active"); });
+      b.classList.add("active");
+      renderGrid();
+    });
+    chipsEl.appendChild(b);
+  });
+  document.getElementById("search").addEventListener("input", function(e) {
+    searchText = e.target.value.trim().toLowerCase();
+    renderGrid();
+  });
+
+  var gridEl = document.getElementById("grid");
+  function renderGrid() {
+    var list = MM_PRODUCTS.filter(function(p) {
+      if (p.slot !== activeTab) return false;
+      if (activeCollection !== "All" && p.collection !== activeCollection) return false;
+      if (searchText && p.name.toLowerCase().indexOf(searchText) < 0) return false;
+      return true;
+    });
+    gridEl.innerHTML = "";
+    document.getElementById("gridEmpty").hidden = list.length > 0;
+    list.forEach(function(p) {
+      var card = document.createElement("button");
+      card.type = "button";
+      card.className = "mm-card" + (state[p.slot] === p.name ? " wearing" : "");
+      card.innerHTML = '<span class="mm-wearing-badge">Wearing</span>'
+        + '<img src="' + p.photo + '" alt="' + p.name + '" loading="lazy">'
+        + '<span class="mm-card-body" style="display:block">'
+        + '<span class="mm-card-name" style="display:block">' + p.name + "</span>"
+        + '<span class="mm-card-meta" style="display:block">' + p.collection + " Collection</span>"
+        + '<span class="mm-card-price" style="display:block">' + p.price + "</span></span>";
+      card.addEventListener("click", function() { togglePiece(p); });
+      gridEl.appendChild(card);
+    });
+  }
+
+  function togglePiece(p) {
+    if (state[p.slot] === p.name) {
+      state[p.slot] = null;
+    } else {
+      state[p.slot] = p.name;
+      if (p.slot === "dresses") { state.tops = null; state.bottoms = null; }
+      if (p.slot === "tops" || p.slot === "bottoms") { state.dresses = null; }
+    }
+    note("");
+    renderAll();
+  }
+
+  /* Outfit summary */
+  var outfitList = document.getElementById("outfitList");
+  function renderOutfit() {
+    var items = selected();
+    outfitList.innerHTML = "";
+    if (!items.length) {
+      outfitList.innerHTML = '<p class="mm-outfit-empty">The mannequin is still empty. Choose a dress, or pair a top with a bottom, then finish with outerwear and a scarf.</p>';
+    }
+    items.forEach(function(p) {
+      var row = document.createElement("div");
+      row.className = "mm-item";
+      var catLabel = CATEGORIES.filter(function(c) { return c.key === p.slot; })[0].label;
+      var top = document.createElement("div");
+      top.className = "mm-item-top";
+      top.innerHTML = '<div><p class="mm-item-name">' + p.name + '</p><p class="mm-item-cat">' + catLabel + " - " + p.collection + '</p></div>'
+        + '<div style="display:flex;gap:8px;align-items:flex-start"><span class="mm-item-price">' + p.price + '</span></div>';
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "mm-item-remove";
+      remove.innerHTML = "&times;";
+      remove.setAttribute("aria-label", "Remove " + p.name);
+      remove.addEventListener("click", function() { state[p.slot] = null; renderAll(); });
+      top.lastChild.appendChild(remove);
+      row.appendChild(top);
+      var sizeRow = document.createElement("div");
+      sizeRow.className = "mm-size-row";
+      var label = document.createElement("span");
+      label.className = "mm-size-label";
+      label.textContent = "Size";
+      sizeRow.appendChild(label);
+      if (p.slot === "scarves") {
+        var one = document.createElement("button");
+        one.type = "button";
+        one.className = "mm-size active";
+        one.textContent = "One Size";
+        sizeRow.appendChild(one);
+      } else {
+        SIZES.forEach(function(s) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "mm-size" + (sizeOf(p) === s ? " active" : "");
+          b.textContent = s;
+          b.setAttribute("aria-label", "Size " + s + " for " + p.name);
+          b.addEventListener("click", function() { sizes[p.name] = s; renderOutfit(); });
+          sizeRow.appendChild(b);
+        });
+      }
+      row.appendChild(sizeRow);
+      outfitList.appendChild(row);
+    });
+    var total = items.reduce(function(sum, p) { return sum + parsePrice(p.price); }, 0);
+    document.getElementById("outfitTotal").textContent = formatPrice(total);
+    document.getElementById("addBagBtn").disabled = !items.length;
+    document.getElementById("saveLookBtn").disabled = !items.length;
+    document.getElementById("resetBtn").disabled = !items.length;
+  }
+
+  function note(text) { document.getElementById("mmNote").textContent = text; }
+  function renderAll() { renderStage(); renderGrid(); renderOutfit(); }
+
+  document.getElementById("resetBtn").addEventListener("click", function() {
+    CATEGORIES.forEach(function(c) { state[c.key] = null; });
+    note("The mannequin is empty again.");
+    renderAll();
+  });
+
+  /* Saved combinations */
+  function getSaved() {
+    try { return JSON.parse(localStorage.getItem("maison-reine-saved-outfits") || "[]"); } catch (e) { return []; }
+  }
+  function setSaved(list) {
+    try { localStorage.setItem("maison-reine-saved-outfits", JSON.stringify(list)); } catch (e) {}
+  }
+  document.getElementById("saveLookBtn").addEventListener("click", function() {
+    var items = selected();
+    if (!items.length) return;
+    var list = getSaved();
+    list.unshift({
+      name: "Look " + (list.length + 1),
+      items: items.map(function(p) { return { name: p.name, slot: p.slot, size: sizeOf(p) }; })
+    });
+    setSaved(list);
+    note("Combination saved below.");
+    renderSaved();
+  });
+  function renderSaved() {
+    var list = getSaved();
+    var el = document.getElementById("savedList");
+    el.innerHTML = "";
+    if (!list.length) {
+      el.innerHTML = '<p class="mm-saved-empty">No saved combination yet.</p>';
+      return;
+    }
+    list.forEach(function(look, idx) {
+      var total = look.items.reduce(function(sum, it) {
+        var p = byName[it.name];
+        return sum + (p ? parsePrice(p.price) : 0);
+      }, 0);
+      var box = document.createElement("div");
+      box.className = "mm-look";
+      box.innerHTML = '<div class="mm-look-head"><span class="mm-look-name">' + look.name + '</span><span class="mm-look-total">' + formatPrice(total) + "</span></div>"
+        + '<p class="mm-look-items">' + look.items.map(function(it) { return it.name + " (Size " + it.size + ")"; }).join("<br>") + "</p>";
+      var actions = document.createElement("div");
+      actions.className = "mm-look-actions";
+      var load = document.createElement("button");
+      load.type = "button";
+      load.className = "mm-look-btn";
+      load.textContent = "Wear It";
+      load.addEventListener("click", function() {
+        CATEGORIES.forEach(function(c) { state[c.key] = null; });
+        look.items.forEach(function(it) {
+          if (byName[it.name]) { state[it.slot] = it.name; sizes[it.name] = it.size; }
+        });
+        note(look.name + " is on the mannequin.");
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      var del = document.createElement("button");
+      del.type = "button";
+      del.className = "mm-look-btn";
+      del.textContent = "Delete";
+      del.addEventListener("click", function() {
+        var next = getSaved();
+        next.splice(idx, 1);
+        setSaved(next);
+        renderSaved();
+      });
+      actions.appendChild(load);
+      actions.appendChild(del);
+      box.appendChild(actions);
+      el.appendChild(box);
+    });
+  }
+
+  /* Bag */
+  function getCart() {
+    try { var a = JSON.parse(localStorage.getItem("maison-reine-cart") || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function setCart(a) { try { localStorage.setItem("maison-reine-cart", JSON.stringify(a)); } catch (e) {} }
+  function getCartSizes() {
+    try { return JSON.parse(localStorage.getItem("maison-reine-cart-sizes") || "{}"); } catch (e) { return {}; }
+  }
+  function setCartSizes(o) { try { localStorage.setItem("maison-reine-cart-sizes", JSON.stringify(o)); } catch (e) {} }
+  function syncBagBadge() {
+    var badge = document.getElementById("headerCart");
+    var n = getCart().length;
+    badge.textContent = n;
+    badge.style.display = n > 0 ? "flex" : "none";
+  }
+  document.getElementById("addBagBtn").addEventListener("click", function() {
+    var items = selected();
+    if (!items.length) return;
+    var cart = getCart();
+    var cartSizes = getCartSizes();
+    items.forEach(function(p) {
+      cart.push(p.name);
+      cartSizes[p.name] = sizeOf(p);
+    });
+    setCart(cart);
+    setCartSizes(cartSizes);
+    syncBagBadge();
+    note("Outfit added to your bag.");
+    openCheckout();
+  });
+
+  var checkoutBackdrop = document.getElementById("checkoutBackdrop");
+  var checkoutDrawer = document.getElementById("checkoutDrawer");
+  function renderCheckout() {
+    var cart = getCart();
+    var cartSizes = getCartSizes();
+    var order = [], qty = {};
+    cart.forEach(function(name) {
+      if (!qty[name]) { qty[name] = 0; order.push(name); }
+      qty[name]++;
+    });
+    document.getElementById("checkoutCount").textContent = cart.length;
+    var box = document.getElementById("checkoutItems");
+    box.innerHTML = "";
+    var total = 0, lines = [];
+    if (!cart.length) {
+      box.innerHTML = '<p class="checkout-empty">The selection is empty</p>';
+    }
+    order.forEach(function(name) {
+      var p = byName[name];
+      var price = p ? parsePrice(p.price) : 0;
+      var lineTotal = price * qty[name];
+      total += lineTotal;
+      var sizeText = cartSizes[name] ? "Size " + cartSizes[name] : "";
+      lines.push("- " + name + (sizeText ? " (" + sizeText + ")" : "") + " x" + qty[name] + " (" + formatPrice(lineTotal) + ")");
+      var row = document.createElement("div");
+      row.className = "checkout-item";
+      row.innerHTML = '<p class="checkout-item-name">' + name + "</p>"
+        + '<p class="checkout-item-meta">' + (p ? p.collection + " Collection" : "") + (sizeText ? "<br>" + sizeText : "") + "</p>";
+      var bottom = document.createElement("div");
+      bottom.className = "checkout-item-bottom";
+      var qtyBox = document.createElement("span");
+      qtyBox.className = "checkout-qty";
+      var minus = document.createElement("button");
+      minus.type = "button"; minus.textContent = "-"; minus.disabled = qty[name] <= 1;
+      minus.setAttribute("aria-label", "Decrease quantity " + name);
+      minus.addEventListener("click", function() {
+        var next = getCart(); var i = next.indexOf(name);
+        if (i >= 0) next.splice(i, 1);
+        setCart(next); renderCheckout(); syncBagBadge();
+      });
+      var num = document.createElement("span"); num.textContent = qty[name];
+      var plus = document.createElement("button");
+      plus.type = "button"; plus.textContent = "+";
+      plus.setAttribute("aria-label", "Increase quantity " + name);
+      plus.addEventListener("click", function() {
+        var next = getCart(); next.push(name);
+        setCart(next); renderCheckout(); syncBagBadge();
+      });
+      qtyBox.appendChild(minus); qtyBox.appendChild(num); qtyBox.appendChild(plus);
+      var priceEl = document.createElement("span");
+      priceEl.textContent = formatPrice(lineTotal);
+      bottom.appendChild(qtyBox); bottom.appendChild(priceEl);
+      row.appendChild(bottom);
+      box.appendChild(row);
+    });
+    document.getElementById("checkoutTotal").textContent = cart.length ? formatPrice(total) : "";
+    var wa = document.getElementById("checkoutWa");
+    if (cart.length) {
+      wa.classList.remove("disabled");
+      var message = "Hello Maison Reine, I would like to order:\n" + lines.join("\n") + "\nSubtotal: " + formatPrice(total) + "\nThank you.";
+      wa.href = "https://wa.me/62882007282358?text=" + encodeURIComponent(message);
+    } else {
+      wa.classList.add("disabled");
+      wa.href = "https://wa.me/62882007282358";
+    }
+  }
+  function openCheckout() {
+    renderCheckout();
+    checkoutBackdrop.classList.add("open");
+    checkoutDrawer.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeCheckout() {
+    checkoutBackdrop.classList.remove("open");
+    checkoutDrawer.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  document.getElementById("bagBtn").addEventListener("click", openCheckout);
+  document.getElementById("checkoutClose").addEventListener("click", closeCheckout);
+  checkoutBackdrop.addEventListener("click", closeCheckout);
+
+  /* Menu drawer */
+  var menuBtn = document.getElementById("menuBtn");
+  var menuDrawer = document.getElementById("menuDrawer");
+  var menuBackdrop = document.getElementById("menuBackdrop");
+  function openMenu() {
+    menuBackdrop.classList.add("open");
+    menuDrawer.classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+  function closeMenu() {
+    menuBackdrop.classList.remove("open");
+    menuDrawer.classList.remove("open");
+    document.body.style.overflow = "";
+  }
+  menuBtn.addEventListener("click", openMenu);
+  document.getElementById("menuDrawerClose").addEventListener("click", closeMenu);
+  menuBackdrop.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") { closeMenu(); closeCheckout(); }
+  });
+
+  renderAll();
+  renderSaved();
+  syncBagBadge();
+</script>
+</body>
+</html>

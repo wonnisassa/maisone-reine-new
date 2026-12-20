@@ -1302,6 +1302,8 @@
   .menu-drawer.open .menu-drawer-item:nth-child(5) { transition-delay: 0.26s; }
   .menu-drawer.open .menu-drawer-item:nth-child(6) { transition-delay: 0.32s; }
   .menu-drawer.open .menu-drawer-item:nth-child(7) { transition-delay: 0.38s; }
+  .menu-drawer.open .menu-drawer-item:nth-child(8) { transition-delay: 0.44s; }
+  .menu-drawer.open .menu-drawer-item:nth-child(9) { transition-delay: 0.50s; }
   .menu-drawer.open .menu-drawer-note { transition-delay: 0.44s; }
 
   /* CHECKOUT SIDEBAR - konsep meniru panel tas Brunello Cucinelli: panel lebar
@@ -2545,6 +2547,7 @@
     <p class="menu-drawer-title">Maison Reine</p>
     <button class="menu-drawer-item" type="button" data-menu="home">Home</button>
     <button class="menu-drawer-item" type="button" data-menu="belanja">Shop</button>
+    <button class="menu-drawer-item" type="button" data-menu="mixmatch">Mix and Match</button>
     <button class="menu-drawer-item" type="button" data-menu="artikel">Journal</button>
     <button class="menu-drawer-item" type="button" data-menu="our-story">Our Story</button>
     <button class="menu-drawer-item" type="button" data-menu="client-care">Client Care</button>
@@ -3823,6 +3826,8 @@
       } else if (key === "belanja") {
         closeMenuDrawer();
         window.location.href = "belanja.html";
+      } else if (key === "mixmatch") {
+        window.location.href = "mixmatch.html";
       } else if (key === "artikel") {
         window.location.href = "artikel.html";
       } else if (key === "our-story") {
@@ -3876,7 +3881,8 @@
       var priceText = p ? p.price : "";
       var lineTotal = checkoutParsePrice(priceText) * qty[name];
       total += lineTotal;
-      lines.push("- " + name + " x" + qty[name] + (priceText ? " (" + checkoutFormatPrice(lineTotal) + ")" : ""));
+      var cartSize = ""; try { cartSize = (JSON.parse(localStorage.getItem("maison-reine-cart-sizes") || "{}"))[name] || ""; } catch (e) {}
+      lines.push("- " + name + (cartSize ? " (Size " + cartSize + ")" : "") + " x" + qty[name] + (priceText ? " (" + checkoutFormatPrice(lineTotal) + ")" : ""));
       var row = document.createElement("div");
       row.className = "checkout-item reveal";
       row.style.setProperty("--d", (0.18 + idx * 0.13) + "s");
@@ -3890,6 +3896,7 @@
       var metaLines = [];
       if (p && p.collection) metaLines.push("Collection: " + p.collection);
       if (p && p.category) metaLines.push("Category: " + p.category);
+      if (cartSize) metaLines.push("Size: " + cartSize);
       if (metaLines.length) {
         var metaEl = document.createElement("p");
         metaEl.className = "checkout-item-meta";
