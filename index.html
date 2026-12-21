@@ -2377,6 +2377,13 @@
   .shop-card, .product-card { box-shadow: 0 10px 26px rgba(17,17,17,0.12); }
   .shop-grid { gap: 18px; background: transparent; border: none; }
   .shop-info { background: #FAF7F2; z-index: 3; }
+  /* New Arrivals dan Discover: foto dipakai saja, hover tidak ganti gambar, section penuh satu layar. */
+  .new-arrivals-grid .product-card:hover img.duo-a, .discover-grid .product-card:hover img.duo-a { opacity: 0; }
+  .new-arrivals-grid .product-card:hover img.duo-b, .discover-grid .product-card:hover img.duo-b { opacity: 1; }
+  .new-arrivals-frame, .discover-frame { height: 36dvh; }
+  .new-arrivals-grid .product-photo, .discover-grid .product-photo { height: 54dvh; }
+  .new-arrivals-grid img.duo-b, .discover-grid img.duo-b { object-fit: cover; object-position: center 18%; }
+
   /* Homepage kebalikan Shop: awal foto dipakai model, hover foto produk saja, nama harga hanya saat hover. */
   .new-arrivals-grid img.duo-a, .discover-grid img.duo-a, .shop-grid.mosaic img.duo-a { opacity: 0; }
   .new-arrivals-grid img.duo-b, .discover-grid img.duo-b, .shop-grid.mosaic img.duo-b { opacity: 1; }
@@ -2458,11 +2465,11 @@
             <span class="product-caption"><span class="product-caption-name">Ivory Crystal-Embellished Asymmetrical Gown</span><span class="product-caption-price">Rp1.000.000</span></span>
           </div>
         </article>
-        <article class="product-card" data-product="Winter Rose Cape Dress" data-price="Rp900.000" data-collection="Voyage" tabindex="0">
+        <article class="product-card" data-product="Azure Striped Asymmetric Wrap Shirt" data-price="Rp600.000" data-collection="Muse" tabindex="0">
           <div class="product-photo">
-            <img src="assets/migrasi/winter-rose-cape-dress.webp" alt="Winter Rose Cape Dress">
-            <button class="wishlist-btn" data-product="Winter Rose Cape Dress" aria-label="Add Winter Rose Cape Dress to Wishlist">&#9825;</button>
-            <span class="product-caption"><span class="product-caption-name">Winter Rose Cape Dress</span><span class="product-caption-price">Rp900.000</span></span>
+            <img src="assets/migrasi/azure-striped-asymmetric-wrap-shirt.webp" alt="Azure Striped Asymmetric Wrap Shirt">
+            <button class="wishlist-btn" data-product="Azure Striped Asymmetric Wrap Shirt" aria-label="Add Azure Striped Asymmetric Wrap Shirt to Wishlist">&#9825;</button>
+            <span class="product-caption"><span class="product-caption-name">Azure Striped Asymmetric Wrap Shirt</span><span class="product-caption-price">Rp600.000</span></span>
           </div>
         </article>
         <article class="product-card" data-product="Ivory Wisteria Kimono" data-price="Rp800.000" data-collection="Voyage" tabindex="0">
@@ -3693,8 +3700,12 @@
   // detail 3 foto, dan data MATERIALS ditunda karena datanya tidak ada.
   var shopSection = document.getElementById("shop");
   var shopGrid = document.getElementById("shopGrid");
+  var homeExtraProducts = [{ name: "Azure Striped Asymmetric Wrap Shirt", collection: "Muse", category: "Ready to Wear", style: "Elegant and refined", who: ["For her"], price: "Rp600.000", photo: "assets/migrasi/azure-striped-asymmetric-wrap-shirt.webp" }];
   function shopFindProduct(name) {
     var base = null;
+    for (var k = 0; k < homeExtraProducts.length; k++) {
+      if (homeExtraProducts[k].name === name) { base = homeExtraProducts[k]; break; }
+    }
     for (var i = 0; i < giftProducts.length; i++) {
       if (giftProducts[i].name === name) { base = giftProducts[i]; break; }
     }
