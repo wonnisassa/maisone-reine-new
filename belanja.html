@@ -1816,7 +1816,7 @@
   var panel = document.getElementById("searchPanel");
   var closeBtn = document.getElementById("searchClose");
   if (!btn || !overlay || !input || !panel) return;
-  var isBelanja = /belanja\.html/.test(window.location.pathname);
+  var isBelanja = /\/(belanja\.html|shop\/?)$/.test(window.location.pathname);
   var lastResults = [];
   var activeIdx = -1;
 
@@ -1932,7 +1932,7 @@
   var titleEl = document.getElementById("wishlistTitle");
   var pill = document.getElementById("wishPill");
   if (!btn || !drawer) return;
-  var isBelanja = /belanja\.html/.test(window.location.pathname);
+  var isBelanja = /\/(belanja\.html|shop\/?)$/.test(window.location.pathname);
   var pillTimer = null;
   function getList() { try { return JSON.parse(localStorage.getItem("maison-reine-wishlist") || "[]"); } catch (e) { return []; } }
   function saveList(list) { try { localStorage.setItem("maison-reine-wishlist", JSON.stringify(list)); } catch (e) {} }

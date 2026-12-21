@@ -2337,9 +2337,24 @@
   /* Paket bersih-bersih 2026-12-21: katalog bebas tabrakan logo, kartu besar
      nama dan harga masuk layar pertama, media ivory. */
   .shop { padding-top: 118px; }
-  .new-arrivals-grid .product-photo img, .discover-grid .product-photo img { max-height: 58dvh; }
+  /* Caption kedua kartu besar harus masuk satu layar bersama gridnya:
+     foto dibatasi 44dvh supaya kartu kanan yang membentang dua baris
+     tidak mendorong nama dan harganya jauh ke bawah caption kiri,
+     dan banner frame dibatasi supaya grid lebih cepat masuk layar. */
+  .new-arrivals-frame, .discover-frame { max-height: 62dvh; }
+  .new-arrivals-grid .product-photo img, .discover-grid .product-photo img { max-height: 44dvh; }
   .new-arrivals-grid .product-card:nth-child(3) .product-photo img,
-  .discover-grid .look-card:nth-child(1) .product-photo img { max-height: 58dvh; }
+  .discover-grid .look-card:nth-child(1) .product-photo img { max-height: 44dvh; }
+  /* Di desktop caption kartu besar jadi label di kiri atas foto, supaya
+     nama dan harga kartu kiri dan kanan sama-sama terlihat di layar
+     pertama section, tidak menunggu gulir sampai bawah foto tinggi. */
+  @media (min-width: 769px) {
+    .new-arrivals-grid .product-caption, .discover-grid .product-caption {
+      top: 14px; bottom: auto; left: 14px; right: auto;
+      max-width: calc(100% - 28px); box-sizing: border-box;
+      padding: 10px 16px; border: 1px solid rgba(185,151,91,0.55);
+    }
+  }
   .creations-caption { margin: 14px auto 0; display: inline-flex; flex-direction: column; gap: 2px; padding: 10px 22px; background: rgba(250,247,242,0.94); border: 1px solid rgba(185,151,91,0.5); border-radius: 3px; color: #111111; }
   .creations-caption-name { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.3; overflow-wrap: break-word; }
   .creations-caption-price { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--gold); }
@@ -4511,7 +4526,7 @@
   var panel = document.getElementById("searchPanel");
   var closeBtn = document.getElementById("searchClose");
   if (!btn || !overlay || !input || !panel) return;
-  var isBelanja = /belanja\.html/.test(window.location.pathname);
+  var isBelanja = /\/(belanja\.html|shop\/?)$/.test(window.location.pathname);
   var lastResults = [];
   var activeIdx = -1;
 
@@ -4627,7 +4642,7 @@
   var titleEl = document.getElementById("wishlistTitle");
   var pill = document.getElementById("wishPill");
   if (!btn || !drawer) return;
-  var isBelanja = /belanja\.html/.test(window.location.pathname);
+  var isBelanja = /\/(belanja\.html|shop\/?)$/.test(window.location.pathname);
   var pillTimer = null;
   function getList() { try { return JSON.parse(localStorage.getItem("maison-reine-wishlist") || "[]"); } catch (e) { return []; } }
   function saveList(list) { try { localStorage.setItem("maison-reine-wishlist", JSON.stringify(list)); } catch (e) {} }
