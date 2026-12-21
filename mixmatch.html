@@ -391,7 +391,9 @@
       return true;
     });
     gridEl.innerHTML = "";
-    document.getElementById("gridEmpty").hidden = list.length > 0;
+    var emptyEl = document.getElementById("gridEmpty");
+    emptyEl.hidden = list.length > 0;
+    if (!list.length) emptyEl.textContent = activeCollection === "All" ? "No piece matches your search." : "No " + activeCollection + " piece in this category yet. Try another category.";
     list.forEach(function(p) {
       var card = document.createElement("button");
       card.type = "button";
@@ -400,7 +402,7 @@
         + '<img src="' + p.photo + '" alt="' + p.name + '" loading="lazy">'
         + '<span class="mm-card-body" style="display:block">'
         + '<span class="mm-card-name" style="display:block">' + p.name + "</span>"
-        + '<span class="mm-card-meta" style="display:block">' + p.collection + " Collection</span>"
+        + '<span class="mm-card-meta" style="display:block">' + (OLD_COLLECTION[p.name] === activeCollection ? activeCollection : p.collection) + " Collection</span>"
         + '<span class="mm-card-price" style="display:block">' + p.price + "</span></span>";
       card.addEventListener("click", function() { togglePiece(p); });
       gridEl.appendChild(card);
@@ -613,7 +615,7 @@
       var row = document.createElement("div");
       row.className = "checkout-item";
       row.innerHTML = '<p class="checkout-item-name">' + name + "</p>"
-        + '<p class="checkout-item-meta">' + (p ? (OLD_COLLECTION[p.name] === activeCollection ? activeCollection : p.collection) + " Collection" : "") + (sizeText ? "<br>" + sizeText : "") + "</p>";
+        + '<p class="checkout-item-meta">' + (p ? p.collection + " Collection" : "") + (sizeText ? "<br>" + sizeText : "") + "</p>";
       var bottom = document.createElement("div");
       bottom.className = "checkout-item-bottom";
       var qtyBox = document.createElement("span");
