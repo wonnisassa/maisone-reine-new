@@ -914,9 +914,11 @@
       <div class="footer-menu">
         <button type="button" data-footer-menu="home">Home</button>
         <button type="button" data-footer-menu="belanja">Shop</button>
+        <button type="button" data-footer-menu="mixmatch">Mix and Match</button>
         <button type="button" data-footer-menu="artikel">Journal</button>
         <button type="button" data-footer-menu="our-story">Our Story</button>
         <button type="button" data-footer-menu="client-care">Client Care</button>
+        <button type="button" data-footer-menu="tryon">AR Try-On</button>
       </div>
       <div class="footer-legal">
         <span>&copy; 2026 Maison Reine</span>
@@ -1658,12 +1660,16 @@
       } else if (key === "belanja") {
         if (footerNote) footerNote.textContent = "";
         if (shopSection) shopSection.scrollIntoView({ behavior: "smooth" });
+      } else if (key === "mixmatch") {
+        window.location.href = "mixmatch.html";
       } else if (key === "artikel") {
         window.location.href = "artikel.html";
       } else if (key === "our-story") {
         window.location.href = "our-story.html";
       } else if (key === "client-care") {
         window.location.href = "client-care.html";
+      } else if (key === "tryon") {
+        window.location.href = "tryon.html";
       }
     });
   });
