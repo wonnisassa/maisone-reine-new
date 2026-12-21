@@ -2371,6 +2371,14 @@
   .duo-dots { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 5; display: flex; justify-content: center; gap: 8px; }
   .duo-dots button { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #B9975B; background: rgba(250,247,242,0.85); padding: 0; cursor: pointer; }
   .duo-dots button.on { background: #C9A96A; }
+  /* Studio Gradasi: background gradasi ivory ke champagne, bayangan lantai, shadow card. */
+  .shop-photo, .product-photo, .shop-suggest-photo, .shop-detail-photo { background: radial-gradient(ellipse at 50% 38%, #FFFDF9 0%, #F4EDE2 58%, #E7DCC9 100%); }
+  img.duo-a, .shop-detail-photo img:not(.duo-slide-b) { mix-blend-mode: multiply; }
+  .shop-photo::after, .product-photo::after, .shop-suggest-photo::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: 7%; height: 16px; border-radius: 50%; background: radial-gradient(ellipse, rgba(17,17,17,0.30), transparent 70%); z-index: 2; pointer-events: none; transition: opacity 0.45s ease; }
+  .shop-card:hover .shop-photo::after, .product-card:hover .product-photo::after, .shop-suggest-card:hover .shop-suggest-photo::after { opacity: 0; }
+  .shop-card, .product-card { box-shadow: 0 10px 26px rgba(17,17,17,0.12); }
+  .shop-grid { gap: 18px; background: transparent; border: none; }
+
 </style>
 </head>
 <body>
