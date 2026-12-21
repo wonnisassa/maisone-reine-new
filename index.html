@@ -2223,6 +2223,45 @@
 
   .pager-panel { will-change: auto; }
   .pager-panel.pager-active { will-change: transform; }
+
+  /* Banner fitur terpisah: Mix and Match dan AR Try-On. */
+  .feature-banner { width:100%; max-width:none; margin-left:0; margin-right:0; min-height:100dvh; display:grid; grid-template-columns:1.05fr .95fr; overflow:hidden; }
+  .feature-banner-mix { background:linear-gradient(135deg,#fffdf8,#EFE3D0); color:#111111; }
+  .feature-banner-ar { background:radial-gradient(circle at 75% 30%,#4b4035,#171512 70%); color:#FAF7F2; }
+  .feature-banner-copy { padding:110px 7vw 70px; display:flex; flex-direction:column; justify-content:center; }
+  .feature-banner-eyebrow { font-family:Arial,Helvetica,sans-serif; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:#B9975B; margin:0 0 14px; }
+  .feature-banner-copy h2 { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(52px,6vw,92px); line-height:.98; font-weight:500; margin:0 0 22px; }
+  .feature-banner-copy p { font-family:Arial,Helvetica,sans-serif; font-size:16px; line-height:1.7; max-width:520px; margin:0 0 24px; color:#6f6357; }
+  .feature-banner-ar .feature-banner-copy p { color:#d8cbb8; }
+  .feature-banner-chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:30px; }
+  .feature-banner-chip { font-family:Arial,Helvetica,sans-serif; font-size:10px; letter-spacing:.12em; text-transform:uppercase; border:1px solid rgba(185,151,91,.75); border-radius:999px; padding:8px 12px; }
+  .feature-banner-cta { align-self:flex-start; background:#111111; color:#FAF7F2; text-decoration:none; border-radius:999px; padding:15px 26px; font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:.16em; text-transform:uppercase; transition:transform .3s ease,background .3s ease; }
+  .feature-banner-cta:hover { transform:translateY(-2px); }
+  .feature-banner-ar .feature-banner-cta { background:#C9A96A; color:#111111; }
+  .feature-banner-visual { position:relative; min-height:100dvh; overflow:hidden; }
+  .feature-mannequin-stage { position:absolute; inset:86px 8% 54px; border:1px solid rgba(185,151,91,.55); border-radius:999px 999px 22px 22px; background:radial-gradient(circle at 50% 28%,#fffdf8,#E9DCC7); }
+  .feature-mannequin-stage img { position:absolute; left:50%; bottom:34px; height:calc(100% - 70px); max-width:82%; object-fit:contain; transform:translateX(-50%); filter:drop-shadow(0 18px 22px rgba(60,48,35,.2)); }
+  .feature-outfit-total { position:absolute; left:50%; bottom:24px; transform:translateX(-50%); z-index:2; background:rgba(17,17,17,.9); color:#FAF7F2; border-radius:999px; padding:11px 18px; font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:.08em; white-space:nowrap; }
+  .feature-phone { position:absolute; left:50%; top:50%; width:min(330px,72%); aspect-ratio:9/15.5; transform:translate(-50%,-50%); border:2px solid #C9A96A; border-radius:42px; background:linear-gradient(165deg,rgba(250,247,242,.24),rgba(250,247,242,.05)); overflow:hidden; box-shadow:0 30px 70px rgba(0,0,0,.35); }
+  .feature-phone:before { content:''; position:absolute; left:50%; top:14px; width:72px; height:7px; border-radius:99px; background:rgba(250,247,242,.55); transform:translateX(-50%); }
+  .feature-corner { position:absolute; width:34px; height:34px; border-color:#C9A96A; border-style:solid; z-index:2; }
+  .feature-corner.tl { left:20px; top:44px; border-width:2px 0 0 2px; }
+  .feature-corner.tr { right:20px; top:44px; border-width:2px 2px 0 0; }
+  .feature-corner.bl { left:20px; bottom:112px; border-width:0 0 2px 2px; }
+  .feature-corner.br { right:20px; bottom:112px; border-width:0 2px 2px 0; }
+  .feature-scan { position:absolute; left:30px; right:30px; top:34%; height:1px; background:#C9A96A; box-shadow:0 0 18px #C9A96A; z-index:2; }
+  .feature-phone img { position:absolute; left:50%; top:76px; width:82%; height:calc(100% - 190px); object-fit:contain; transform:translateX(-50%); filter:drop-shadow(0 18px 20px rgba(0,0,0,.35)); }
+  .feature-controls { position:absolute; left:20px; right:20px; bottom:20px; z-index:3; background:rgba(17,17,17,.74); border:1px solid rgba(201,169,106,.65); border-radius:18px; padding:14px 16px; font-family:Arial,Helvetica,sans-serif; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+  .feature-slider { height:3px; background:rgba(250,247,242,.35); border-radius:99px; margin:10px 0 12px; position:relative; }
+  .feature-slider:after { content:''; position:absolute; left:58%; top:-5px; width:13px; height:13px; border-radius:50%; background:#C9A96A; }
+  @media (max-width:768px) {
+    .feature-banner { grid-template-columns:1fr; }
+    .feature-banner-copy { padding:104px 24px 34px; }
+    .feature-banner-copy h2 { font-size:52px; }
+    .feature-banner-visual { min-height:72dvh; }
+    .feature-mannequin-stage { inset:18px 24px 34px; }
+    .feature-phone { width:min(300px,76%); }
+  }
 </style>
 </head>
 <body>
@@ -2357,6 +2396,23 @@
     </div>
   </section>
 
+
+  <section class="feature-banner feature-banner-mix" id="mixmatchBanner" aria-label="Mix and Match Maison Reine">
+    <div class="feature-banner-copy">
+      <p class="feature-banner-eyebrow">New Menu · Mix and Match</p>
+      <h2>Style the<br>Mannequin</h2>
+      <p>Combine tops, outerwear, bottoms, and scarves on the mannequin. Choose sizes, see the total, and add your outfit to the bag.</p>
+      <div class="feature-banner-chips"><span class="feature-banner-chip">Tops</span><span class="feature-banner-chip">Outerwear</span><span class="feature-banner-chip">Bottoms</span><span class="feature-banner-chip">Scarves</span></div>
+      <a class="feature-banner-cta" href="mixmatch.html">Start Mix and Match</a>
+    </div>
+    <div class="feature-banner-visual">
+      <div class="feature-mannequin-stage">
+        <img src="assets/feature/mixmatch-mannequin.webp" alt="Mannequin wearing an Ivory Tweed Cropped Blazer and Luna Flow Skirt">
+        <div class="feature-outfit-total">Your Outfit · Rp1.200.000</div>
+      </div>
+    </div>
+  </section>
+
   <div class="creations-dwell">
   <section class="creations" id="creations" aria-label="Creations for the Holidays Maison Reine">
     <img class="creations-bg" id="creationsBg" src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Creations for the Holidays, Ivory Wisteria Kimono">
@@ -2408,23 +2464,20 @@
     </div>
   </section>
 
-  <section class="mixmatch" id="mixmatch" aria-label="Banner Maison Reine">
-    <div class="banner-carousel" id="bannerCarousel">
-      <div class="banner-slide active"><img src="assets/banner-carousel-1.webp" alt="Black gown Maison Reine"></div>
-      <div class="banner-slide"><img src="assets/banner-carousel-2.webp" alt="Crystal gown Maison Reine"></div>
-      <div class="banner-slide"><img src="assets/banner-carousel-3.webp" alt="Black studio gown Maison Reine"></div>
-      <div class="banner-boxes">
-        <div class="banner-box-main">
-          <div class="banner-text-swap" id="bannerTextSwap">
-            <p class="banner-eyebrow" id="bannerEyebrow">Noir Lace</p>
-            <h2 id="bannerTitle">Midnight<br>in Lace</h2>
-          </div>
-        </div>
-      </div>
-      <div class="banner-previews" id="bannerPreviews">
-        <button class="banner-preview active" type="button" aria-label="Preview black lace gown"><img src="assets/banner-carousel-1.webp" alt=""></button>
-        <button class="banner-preview" type="button" aria-label="Preview crystal gown"><img src="assets/banner-carousel-2.webp" alt=""></button>
-        <button class="banner-preview" type="button" aria-label="Preview black studio gown"><img src="assets/banner-carousel-3.webp" alt=""></button>
+  <section class="feature-banner feature-banner-ar" id="arBanner" aria-label="AR Try-On Maison Reine">
+    <div class="feature-banner-copy">
+      <p class="feature-banner-eyebrow">New Menu · AR Try-On</p>
+      <h2>See It<br>on You</h2>
+      <p>Open your camera and preview five selected pieces on your body. Adjust the size and position, then take a photo of your look.</p>
+      <div class="feature-banner-chips"><span class="feature-banner-chip">Live Camera</span><span class="feature-banner-chip">5 Pieces</span><span class="feature-banner-chip">Take Photo</span></div>
+      <a class="feature-banner-cta" href="tryon.html">Try AR Try-On</a>
+    </div>
+    <div class="feature-banner-visual">
+      <div class="feature-phone">
+        <span class="feature-corner tl"></span><span class="feature-corner tr"></span><span class="feature-corner bl"></span><span class="feature-corner br"></span>
+        <div class="feature-scan"></div>
+        <img src="assets/ar/noir-single-button-blazer.webp" alt="Noir Single-Button Blazer in the AR Try-On camera frame">
+        <div class="feature-controls">Size adjustment<div class="feature-slider"></div>Take Photo</div>
       </div>
     </div>
   </section>
@@ -4590,12 +4643,12 @@
 <script>
 (function() {
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var ids = ["heroPanel","new-arrivals","topQuote","discover","ring","creations","shop","gift","mixmatch","section9","section10"];
+  var ids = ["heroPanel","new-arrivals","topQuote","discover","ring","mixmatchBanner","creations","shop","gift","arBanner","section9","section10"];
   var hero = document.querySelector(".hero");
   if (hero && !hero.id) hero.id = "heroPanel";
   var sections = ids.map(function(id) { return document.getElementById(id); }).filter(Boolean);
   if (sections.length < 3) return;
-  var darkIds = { heroPanel:1, topQuote:1, creations:1, gift:1, mixmatch:1, section9:1, section10:1, footer:1 };
+  var darkIds = { heroPanel:1, topQuote:1, creations:1, gift:1, arBanner:1, section9:1, section10:1, footer:1 };
   document.querySelectorAll(".hero-dwell, .creations-dwell").forEach(function(w) {
     var child = w.querySelector("section");
     if (child) w.parentNode.insertBefore(child, w);
