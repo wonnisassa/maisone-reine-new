@@ -1361,6 +1361,13 @@
   if (searchEl) searchEl.addEventListener("input", function(){ renderShopGrid(true); });
   var emptyReset = document.getElementById("shopEmptyReset");
   if (emptyReset) emptyReset.addEventListener("click", function(){ document.getElementById("shopFilterReset").click(); });
+  var requestedCollection = new URLSearchParams(window.location.search).get("collection");
+  if (["Atelier","Muse","Voyage","Signature","Exclusive","Japanese"].indexOf(requestedCollection) !== -1) {
+    shopFilter = requestedCollection;
+    document.querySelectorAll(".shop-filter-btn[data-filter]").forEach(function(b) {
+      b.classList.toggle("active", b.getAttribute("data-filter") === requestedCollection);
+    });
+  }
   renderTypePills();
   var filterToggle = document.getElementById("shopFilterToggle");
   var filterPanel = document.getElementById("shopFilterPanel");
