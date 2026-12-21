@@ -40,6 +40,16 @@
   .btn:disabled{opacity:.35;cursor:not-allowed}
   .slider{margin-top:20px;font-size:13px;letter-spacing:.08em;color:var(--taupe)}
   .slider input{width:100%;accent-color:var(--gold-rich);margin-top:6px}
+  .beli{margin-top:22px;border:1px solid rgba(185,151,91,.55);background:#fffdf8;padding:18px}
+  .beli h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:24px;font-weight:500;margin:0;color:var(--hitam)}
+  .beli .beli-harga{color:var(--gold-rich);letter-spacing:.06em;margin:6px 0 14px}
+  .beli .beli-label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);margin:0 0 8px}
+  .beli-size{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .beli-size button{border:1px solid rgba(138,125,112,.55);background:transparent;padding:9px 14px;font-family:'Jost',sans-serif;cursor:pointer;color:var(--hitam)}
+  .beli-size button.aktif{background:var(--hitam);color:var(--ivory);border-color:var(--hitam)}
+  .beli .btn{width:100%}
+  .beli-note{font-size:13px;color:var(--taupe);margin:10px 0 0;line-height:1.6}
+  .beli-note a{color:var(--hitam)}
   .catatan{margin-top:22px;font-size:13px;line-height:1.65;color:var(--taupe);border-top:1px solid rgba(185,151,91,.4);padding-top:16px}
   .catatan strong{color:var(--hitam);font-weight:500}
   footer{text-align:center;color:var(--taupe);font-size:12px;letter-spacing:.14em;padding:0 16px 34px}
@@ -112,6 +122,21 @@
   <aside class="panel">
     <h2>Choose a Collection</h2>
     <div class="produk" id="daftarProduk"></div>
+
+    <div class="beli" aria-label="Buy the selected piece">
+      <h3 id="beliNama">Ivory Tweed Cropped Blazer</h3>
+      <p class="beli-harga" id="beliHarga">Rp700.000</p>
+      <p class="beli-label">Choose your size</p>
+      <div class="beli-size" id="beliSize" role="group" aria-label="Size">
+        <button type="button" data-size="XS">XS</button>
+        <button type="button" data-size="S">S</button>
+        <button type="button" data-size="M">M</button>
+        <button type="button" data-size="L">L</button>
+        <button type="button" data-size="XL">XL</button>
+      </div>
+      <button class="btn" id="btnBeli" type="button">Add to Bag</button>
+      <p class="beli-note" id="beliNote">Checkout is via WhatsApp. Payment and delivery are confirmed directly with Maison Reine.</p>
+    </div>
 
     <div class="aksi">
       <button class="btn" id="btnKamera">Turn On Camera</button>
@@ -224,10 +249,41 @@ PRODUK.forEach((p, i) => {
     daftar.querySelectorAll("button").forEach((x) => x.classList.remove("aktif"));
     b.classList.add("aktif");
     muatGambarBaju();
+    perbaruiBeli();
   });
   daftar.appendChild(b);
 });
 muatGambarBaju();
+
+var beliUkuran = "";
+function perbaruiBeli() {
+  var p = PRODUK[produkAktif];
+  document.getElementById("beliNama").textContent = p.nama;
+  document.getElementById("beliHarga").textContent = p.harga;
+  document.getElementById("beliNote").textContent = "Checkout is via WhatsApp. Payment and delivery are confirmed directly with Maison Reine.";
+}
+document.getElementById("beliSize").addEventListener("click", function(e) {
+  var b = e.target.closest("button[data-size]");
+  if (!b) return;
+  beliUkuran = b.getAttribute("data-size");
+  this.querySelectorAll("button").forEach(function(x) { x.classList.toggle("aktif", x === b); });
+});
+document.getElementById("btnBeli").addEventListener("click", function() {
+  var note = document.getElementById("beliNote");
+  if (!beliUkuran) { note.textContent = "Please choose your size first."; return; }
+  var p = PRODUK[produkAktif];
+  try {
+    var cart = JSON.parse(localStorage.getItem("maison-reine-cart") || "[]");
+    if (!Array.isArray(cart)) cart = [];
+    cart.push(p.nama);
+    localStorage.setItem("maison-reine-cart", JSON.stringify(cart));
+    var sizes = JSON.parse(localStorage.getItem("maison-reine-cart-sizes") || "{}");
+    sizes[p.nama] = beliUkuran;
+    localStorage.setItem("maison-reine-cart-sizes", JSON.stringify(sizes));
+  } catch (err) {}
+  note.innerHTML = p.nama + " size " + beliUkuran + " is in your bag. <a href=\"belanja.html\">Open Shop to review your bag and check out via WhatsApp.</a>";
+});
+perbaruiBeli();
 
 function sesuaikanCanvas() {
   const r = panggung.getBoundingClientRect();

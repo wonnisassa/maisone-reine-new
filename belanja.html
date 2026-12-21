@@ -693,7 +693,7 @@
     width: 100%; max-width: 100%; box-sizing: border-box; background: var(--ivory);
   }
   .shop-detail-scroll {
-    flex: 1; overflow-y: auto; overflow-x: hidden; padding: 28px 28px 18px;
+    flex: 1; overflow-y: auto; overflow-x: hidden; padding: 28px 28px 96px;
     min-height: 0; width: 100%; max-width: 100%; box-sizing: border-box; scrollbar-width: none;
   }
   .shop-detail-scroll::-webkit-scrollbar { display: none; }
@@ -745,6 +745,10 @@
   .shop-empty { text-align:center; padding:60px 20px; font-family:Georgia,serif; font-style:italic; color:#8A7D70; }
 
   .shop-filter-toggle-wrap { display:flex; justify-content:center; padding:26px 0 6px; }
+  .shop-heading { padding:34px 20px 0; text-align:center; }
+  .shop-heading h1 { font-family:'Cormorant Garamond',Georgia,serif; font-size:42px; font-weight:500; margin:0; color:#111; }
+  .shop-heading p { font-family:'Jost',Arial,sans-serif; font-size:13px; letter-spacing:.06em; color:#8A7D70; margin:10px auto 0; max-width:560px; line-height:1.7; }
+  .shop-end { text-align:center; padding:34px 20px 10px; font-family:'Cormorant Garamond',Georgia,serif; font-style:italic; font-size:20px; color:#8A7D70; }
   .shop-filter-toggle { display:inline-flex; align-items:center; gap:10px; background:#111; color:#FAF7F2; border:1px solid #C9A96A; border-radius:999px; padding:13px 34px; font-family:'Jost',Arial,sans-serif; font-size:12px; letter-spacing:.28em; text-transform:uppercase; cursor:pointer; transition:transform .35s ease, box-shadow .35s ease; }
   .shop-filter-toggle:hover { transform:translateY(-1px); box-shadow:0 12px 28px rgba(138,125,112,.25); }
   .shop-filter-toggle-dot { width:7px; height:7px; border-radius:50%; background:#C9A96A; transition:transform .45s cubic-bezier(.22,1,.36,1); }
@@ -834,6 +838,10 @@
   <main>
     <section class="shop" id="shop" aria-label="Shop Maison Reine">
       <div class="shop-inner">
+        <div class="shop-heading">
+          <h1>Shop &middot; 70 Pieces</h1>
+          <p>One piece can belong to more than one collection, so the collection counts add up to more than 70.</p>
+        </div>
         <div class="shop-filter-toggle-wrap">
           <button type="button" class="shop-filter-toggle" id="shopFilterToggle" aria-expanded="false" aria-controls="shopFilterPanel">Filter <span class="shop-filter-toggle-dot"></span></button>
         </div>
@@ -872,6 +880,7 @@
         </div>
         </div>
         <div class="shop-grid" id="shopGrid"></div>
+        <p class="shop-end" id="shopEnd">End of the collection &middot; 70 pieces</p>
         <div class="shop-empty" id="shopEmpty" hidden><p>No pieces match your filters.</p><button type="button" class="shop-filter-btn" id="shopEmptyReset">Reset filters</button></div>
       </div>
     </section>
@@ -957,7 +966,7 @@
           <a href="belanja.html?collection=Japanese">Japanese</a>
         </div>
         <div class="footer-top-group footer-top-right">
-          <a href="https://www.instagram.com/anisafazh_?dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://instagram.com/maisonreine" target="_blank" rel="noopener">Instagram</a>
           <a href="https://wa.me/62882007282358" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
@@ -1613,6 +1622,8 @@
     });
     document.querySelectorAll(".shop-acc-body").forEach(function(body) { body.hidden = true; body.classList.remove("acc-open"); body.style.height = ""; body.style.paddingBottom = ""; });
     shopRenderSuggest(p);
+    var detailScroll = document.querySelector(".shop-detail-scroll");
+    if (detailScroll) detailScroll.scrollTop = 0;
     shopDetailBackdrop.hidden = false;
     requestAnimationFrame(function() {
       requestAnimationFrame(function() { shopDetailBackdrop.classList.add("show"); });
