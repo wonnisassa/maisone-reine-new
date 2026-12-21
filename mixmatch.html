@@ -277,7 +277,7 @@
       <span class="mm-total-label">Subtotal</span>
       <span class="mm-total" id="checkoutTotal"></span>
     </div>
-    <a class="checkout-wa disabled" id="checkoutWa" href="https://wa.me/62882007282358" target="_blank" rel="noopener">Checkout via WhatsApp</a>
+    <a class="checkout-wa disabled" id="checkoutWa" aria-disabled="true" tabindex="-1" href="https://wa.me/62882007282358" target="_blank" rel="noopener">Checkout via WhatsApp</a>
   </div>
 </aside>
 
@@ -647,10 +647,14 @@
     var wa = document.getElementById("checkoutWa");
     if (cart.length) {
       wa.classList.remove("disabled");
+      wa.removeAttribute("aria-disabled");
+      wa.removeAttribute("tabindex");
       var message = "Hello Maison Reine, I would like to order:\n" + lines.join("\n") + "\nSubtotal: " + formatPrice(total) + "\nThank you.";
       wa.href = "https://wa.me/62882007282358?text=" + encodeURIComponent(message);
     } else {
       wa.classList.add("disabled");
+      wa.setAttribute("aria-disabled", "true");
+      wa.setAttribute("tabindex", "-1");
       wa.href = "https://wa.me/62882007282358";
     }
   }

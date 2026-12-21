@@ -2262,7 +2262,75 @@
     .feature-mannequin-stage { inset:18px 24px 34px; }
     .feature-phone { width:min(300px,76%); }
   }
+
+  /* Paket wajib revisi 2026-12-21: ukuran wajib, info beli, media ivory. */
+  .shop-size-picker { margin-top: 18px; }
+  .shop-size-label { font-family: Arial, Helvetica, sans-serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--black); margin: 0 0 10px; }
+  .shop-size-chosen { color: var(--gold); letter-spacing: 0.08em; }
+  .shop-size-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .shop-size-btn { min-width: 48px; padding: 10px 14px; border: 1px solid rgba(185,151,91,0.65); border-radius: 3px; background: transparent; color: var(--black); font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.08em; cursor: pointer; }
+  .shop-size-btn:hover { border-color: var(--gold); color: var(--gold); }
+  .shop-size-btn.selected { background: var(--black); border-color: var(--black); color: var(--ivory); }
+  .shop-size-btn[hidden] { display: none; }
+  .shop-size-error { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #9A3B2E; margin: 10px 0 0; }
+  .shop-buy-info { font-family: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.65; color: var(--taupe); margin: 0 0 14px; }
+  .shop-skeleton { display: none !important; }
+  .shop-detail.is-loading > *:not(.shop-skeleton):not(.shop-detail-close) { opacity: 1; transform: none; }
+  .shop-detail-photo, .shop-suggest-photo { background: #F4EFE8; }
+  .footer-top { padding-right: 36px; box-sizing: border-box; }
+  .footer-top-right { flex-shrink: 0; }
+  @media (max-width: 768px) {
+    .shop-size-btn { min-width: 44px; padding: 10px 10px; }
+    .shop-buy-info { font-size: 11.5px; }
+    .footer-top { padding-right: 28px; }
+  }
+
+  html, body { overflow-x: clip; }
+  .hero-products { margin-top: 14px; font-family: Arial, Helvetica, sans-serif; font-size: 13px; letter-spacing: 0.08em; color: rgba(250,247,242,0.88); text-align: center; text-shadow: 0 2px 14px rgba(0,0,0,0.7); }
+  .hero-cta { display: inline-block; margin-top: 20px; padding: 14px 34px; background: var(--champagne); border: 1px solid var(--champagne); border-radius: 3px; color: #111111; font-family: Arial, Helvetica, sans-serif; font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; transition: background 0.3s ease, color 0.3s ease; }
+  .hero-cta:hover, .hero-cta:focus-visible { background: var(--ivory); border-color: var(--ivory); }
+  .headline-block { display: flex; flex-direction: column; align-items: center; }
+  .card, .banner-carousel, .banner-preview, .photo-section, .creations-thumb, .shop-card-photo, .feature-mannequin-stage { background-color: #F4EFE8; }
+  .product-caption, .shop-card-caption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 2px; padding: 12px 56px 12px 16px; background: rgba(250,247,242,0.94); border-top: 1px solid rgba(185,151,91,0.45); text-align: left; pointer-events: none; }
+  .product-caption-name, .shop-card-caption-name { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.25; color: #111111; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .product-caption-price, .shop-card-caption-price { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--gold); }
+  .shop-grid.mosaic .shop-love { bottom: auto; top: 12px; }
+  .ring { padding-top: 104px; }
+  .header.scrolled .menu, .header.scrolled .wishlist-menu, .header.scrolled .search-icon, .header.scrolled .bag-icon { color: #111111; }
+  .header.scrolled .burger span { background: #111111; }
+  .header.scrolled.on-dark .menu, .header.scrolled.on-dark .wishlist-menu, .header.scrolled.on-dark .search-icon, .header.scrolled.on-dark .bag-icon { color: #ffffff; }
+  .header.scrolled.on-dark .burger span { background: #ffffff; }
+  @media (max-width: 768px) {
+    .ring { padding-top: 88px; }
+    .hero-products { font-size: 12px; padding: 0 12px; }
+    .hero-cta { padding: 13px 26px; }
+    .product-caption, .shop-card-caption { padding: 10px 52px 10px 12px; }
+    .product-caption-name, .shop-card-caption-name { font-size: 14px; }
+    .pager-dots { right: 8px; }
+  }
+
+  .shop-detail-footer .shop-size-picker { margin: 0 0 12px; }
+  .shop-detail-footer .shop-size-btn { padding: 8px 14px; }
+  @media (max-width: 768px) {
+    .shop-detail { grid-template-rows: 40% 60%; }
+    .shop-detail-card h3 { font-size: 27px; }
+    .shop-detail-scroll { padding: 20px 22px 12px; }
+    .shop-detail-footer { padding: 14px 22px 18px; }
+  }
+
+  @media (max-width: 768px) {
+    .headline-block { padding: 0 20px; box-sizing: border-box; max-width: 100%; }
+    .subheadline { letter-spacing: 0.3em; font-size: 10px; }
+  }
+
+  @media (max-width: 768px) {
+    .subheadline { white-space: nowrap; letter-spacing: 0.22em; font-size: 9.5px; }
+    .hero-products { white-space: nowrap; font-size: 11.5px; }
+  }
 </style>
+  <link rel="preload" as="image" href="assets/hero-video/hero-look-4.jpg">
+  <link rel="preload" as="image" href="assets/hero-video/hero-look-3.jpg">
+  <link rel="preload" as="image" href="assets/hero-video/hero-look-5.jpg">
 </head>
 <body>
   <header class="header">
@@ -2287,6 +2355,8 @@
     <div class="headline-block">
       <h1>Where ideas become endless<br>possibilities</h1>
       <p class="subheadline">Welcome to the Maison Reine Boutique</p>
+      <p class="hero-products">Blazers, dresses, gowns, kimonos, and scarves</p>
+      <a class="hero-cta" href="belanja.html">Shop the Collection</a>
     </div>
 
     <div class="spacer"></div>
@@ -2314,18 +2384,21 @@
           <div class="product-photo">
             <img src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Ivory Crystal-Embellished Asymmetrical Gown">
             <button class="wishlist-btn" data-product="Ivory Crystal-Embellished Asymmetrical Gown" aria-label="Add Ivory Crystal-Embellished Asymmetrical Gown to Wishlist">&#9825;</button>
+            <span class="product-caption"><span class="product-caption-name">Ivory Crystal-Embellished Asymmetrical Gown</span><span class="product-caption-price">Rp1.000.000</span></span>
           </div>
         </article>
         <article class="product-card" data-product="Winter Rose Cape Dress" data-price="Rp900.000" data-collection="Voyage" tabindex="0">
           <div class="product-photo">
             <img src="assets/migrasi/winter-rose-cape-dress.webp" alt="Winter Rose Cape Dress">
             <button class="wishlist-btn" data-product="Winter Rose Cape Dress" aria-label="Add Winter Rose Cape Dress to Wishlist">&#9825;</button>
+            <span class="product-caption"><span class="product-caption-name">Winter Rose Cape Dress</span><span class="product-caption-price">Rp900.000</span></span>
           </div>
         </article>
         <article class="product-card" data-product="Ivory Wisteria Kimono" data-price="Rp800.000" data-collection="Voyage" tabindex="0">
           <div class="product-photo">
             <img src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Ivory Wisteria Kimono">
             <button class="wishlist-btn" data-product="Ivory Wisteria Kimono" aria-label="Add Ivory Wisteria Kimono to Wishlist">&#9825;</button>
+            <span class="product-caption"><span class="product-caption-name">Ivory Wisteria Kimono</span><span class="product-caption-price">Rp800.000</span></span>
           </div>
         </article>
       </div>
@@ -2358,18 +2431,21 @@
           <div class="product-photo">
             <img src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt="Ivory Couture Floral Draped Blouse">
             <button class="wishlist-btn" data-product="Ivory Couture Floral Draped Blouse" aria-label="Add Ivory Couture Floral Draped Blouse to Wishlist">&#9825;</button>
+            <span class="product-caption"><span class="product-caption-name">Ivory Couture Floral Draped Blouse</span><span class="product-caption-price">Rp650.000</span></span>
           </div>
         </article>
         <article class="product-card look-card" data-look="Blush Ruffle Corset Dress" data-items="Blush Ruffle Corset Dress" tabindex="0">
           <div class="product-photo">
             <img src="assets/migrasi/blush-ruffle-corset-dress.webp" alt="Blush Ruffle Corset Dress">
             <button class="wishlist-btn" data-product="Blush Ruffle Corset Dress" aria-label="Add Blush Ruffle Corset Dress to Wishlist">&#9825;</button>
+            <span class="product-caption"><span class="product-caption-name">Blush Ruffle Corset Dress</span><span class="product-caption-price">Rp950.000</span></span>
           </div>
         </article>
         <article class="product-card look-card" data-look="Ivory Bouclé Blazer with Gold Buttons" data-items="Ivory Bouclé Blazer with Gold Buttons" tabindex="0">
           <div class="product-photo">
             <img src="assets/migrasi/ivory-boucle-blazer-gold-buttons.webp" alt="Ivory Bouclé Blazer with Gold Buttons">
             <button class="wishlist-btn" data-product="Ivory Bouclé Blazer with Gold Buttons" aria-label="Add Ivory Bouclé Blazer with Gold Buttons to Wishlist">&#9825;</button>
+            <span class="product-caption"><span class="product-caption-name">Ivory Bouclé Blazer with Gold Buttons</span><span class="product-caption-price">Rp900.000</span></span>
           </div>
         </article>
       </div>
@@ -2538,17 +2614,7 @@
   <div class="shop-detail-backdrop" id="shopDetailBackdrop" hidden>
     <div class="shop-detail" role="dialog" aria-modal="true" aria-labelledby="shopDetailName">
       <button class="shop-detail-close" id="shopDetailClose" type="button" aria-label="Close">&times;</button>
-      <div class="shop-skeleton" aria-hidden="true">
-        <div class="shop-skel-block shop-skel-photo"></div>
-        <div class="shop-skel-block shop-skel-line w60"></div>
-        <div class="shop-skel-block shop-skel-line w35"></div>
-        <div class="shop-skel-block shop-skel-line w45"></div>
-        <div class="shop-skel-buttons">
-          <div class="shop-skel-block shop-skel-btn"></div>
-          <div class="shop-skel-block shop-skel-btn"></div>
-        </div>
-      </div>
-      <div class="shop-detail-photo">
+            <div class="shop-detail-photo">
         <img class="shop-detail-photo-img" id="shopDetailPhotoImg" src="" alt="" hidden>
         <span class="shop-detail-photo-placeholder" id="shopDetailPhotoPlaceholder">
           <span class="shop-placeholder-mark" aria-hidden="true"></span>
@@ -2576,6 +2642,7 @@
             <div class="shop-acc-body" hidden>
               <table class="shop-size-table">
                 <tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hip</th></tr>
+                <tr><td>XS</td><td>80 cm</td><td>62 cm</td><td>86 cm</td></tr>
                 <tr><td>S</td><td>84 cm</td><td>66 cm</td><td>90 cm</td></tr>
                 <tr><td>M</td><td>88 cm</td><td>70 cm</td><td>94 cm</td></tr>
                 <tr><td>L</td><td>92 cm</td><td>74 cm</td><td>98 cm</td></tr>
@@ -2589,6 +2656,19 @@
         <div class="shop-suggest-grid" id="shopSuggestGrid"></div>
         </div>
         <div class="shop-detail-footer">
+        <div class="shop-size-picker" id="shopSizePicker">
+          <p class="shop-size-label">Select size <span class="shop-size-chosen" id="shopSizeChosen"></span></p>
+          <div class="shop-size-options" role="radiogroup" aria-label="Select size">
+            <button type="button" class="shop-size-btn" data-size="XS" role="radio" aria-checked="false">XS</button>
+            <button type="button" class="shop-size-btn" data-size="S" role="radio" aria-checked="false">S</button>
+            <button type="button" class="shop-size-btn" data-size="M" role="radio" aria-checked="false">M</button>
+            <button type="button" class="shop-size-btn" data-size="L" role="radio" aria-checked="false">L</button>
+            <button type="button" class="shop-size-btn" data-size="XL" role="radio" aria-checked="false">XL</button>
+            <button type="button" class="shop-size-btn shop-size-one" data-size="One Size" role="radio" aria-checked="false" hidden>One Size</button>
+          </div>
+          <p class="shop-size-error" id="shopSizeError" role="alert" hidden>Please select a size first.</p>
+        </div>
+          <p class="shop-buy-info">Shipping is calculated and confirmed on WhatsApp before payment. Pay by bank transfer, QRIS, or e-wallet, confirmed on WhatsApp. Size exchange within 7 days of receiving your order, unworn with tags attached.</p>
           <div class="shop-detail-actions">
             <button class="shop-detail-add" id="shopDetailAdd" type="button">Add to Bag</button>
             <button class="shop-detail-wish" id="shopDetailWish" type="button">Save to Wishlist</button>
@@ -2620,7 +2700,7 @@
     <div class="checkout-items" id="checkoutItems"></div>
     <div class="checkout-footer reveal" id="checkoutFooter">
       <div class="checkout-total"><span>Subtotal</span><span id="checkoutTotal"></span></div>
-      <a class="checkout-wa" id="checkoutWa" href="https://wa.me/62882007282358" target="_blank" rel="noopener"><span>Checkout via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a class="checkout-wa disabled" id="checkoutWa" aria-disabled="true" tabindex="-1" href="https://wa.me/62882007282358" target="_blank" rel="noopener"><span>Checkout via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <p class="checkout-note">Checkout is via WhatsApp only. Payment and delivery are confirmed directly with Maison Reine.</p>
     </div>
   </aside>
@@ -3385,7 +3465,7 @@
       var addBtn = document.createElement("button");
       addBtn.className = "gift-add-btn";
       addBtn.type = "button";
-      addBtn.setAttribute("aria-label", "Add " + p.name + " to Bag");
+      addBtn.setAttribute("aria-label", "Choose size and add " + p.name + " to Bag");
       addBtn.innerHTML = "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\"><path d=\"M24 13v22M13 24h22\" stroke=\"#C9A96A\" stroke-width=\"2\" stroke-linecap=\"round\" fill=\"none\"/><rect x=\"20.4\" y=\"20.4\" width=\"7.2\" height=\"7.2\" transform=\"rotate(45 24 24)\" fill=\"#C9A96A\"/></svg>";
       try { if (JSON.parse(localStorage.getItem("maison-reine-cart") || "[]").indexOf(p.name) !== -1) addBtn.classList.add("added"); } catch (e) {}
       addBtn.addEventListener("click", function(e) {
@@ -3393,19 +3473,17 @@
         var cart = [];
         try { cart = JSON.parse(localStorage.getItem("maison-reine-cart") || "[]"); } catch (err) {}
         var i = cart.indexOf(p.name);
-        var added = false;
-        if (i === -1) {
-          cart.push(p.name);
-          added = true;
-          addBtn.classList.add("added");
-          giftNote.innerHTML = "<strong>" + p.name + "</strong> added to your Bag.";
-        } else {
+        if (i !== -1) {
           cart = cart.filter(function(n) { return n !== p.name; });
+          try { localStorage.setItem("maison-reine-cart", JSON.stringify(cart)); } catch (err) {}
+          try { var giftSizes = JSON.parse(localStorage.getItem("maison-reine-cart-sizes") || "{}"); delete giftSizes[p.name]; localStorage.setItem("maison-reine-cart-sizes", JSON.stringify(giftSizes)); } catch (err) {}
           addBtn.classList.remove("added");
           giftNote.innerHTML = "<strong>" + p.name + "</strong> removed from your Bag.";
+          syncBagBadge();
+        } else {
+          giftNote.innerHTML = "Choose a size for <strong>" + p.name + "</strong>, then Add to Bag.";
+          openGiftProduct();
         }
-        try { localStorage.setItem("maison-reine-cart", JSON.stringify(cart)); } catch (err) {}
-        if (added) openCheckout(); else syncBagBadge();
       });
       function openGiftProduct() {
         try { localStorage.setItem("maison-reine-product", p.name); } catch (e) {}
@@ -3583,7 +3661,8 @@
       card.className = "shop-card " + mosaicAreas[i];
       card.tabIndex = 0;
       card.setAttribute("aria-label", p.name + ", " + p.price);
-      card.innerHTML = "<img class=\"shop-card-photo\" src=\"" + p.photo + "\" alt=\"" + p.name + "\">";
+      card.innerHTML = "<img class=\"shop-card-photo\" src=\"" + p.photo + "\" alt=\"" + p.name + "\" loading=\"lazy\">" +
+        "<span class=\"shop-card-caption\"><span class=\"shop-card-caption-name\">" + p.name + "</span><span class=\"shop-card-caption-price\">" + p.price + "</span></span>";
       var love = document.createElement("button");
       love.className = "shop-love";
       love.type = "button";
@@ -3620,6 +3699,51 @@
   var shopStyleBody = document.getElementById("shopStyleBody");
   var shopSuggestGrid = document.getElementById("shopSuggestGrid");
   var shopCurrentName = "";
+
+  var shopSelectedSize = "";
+  function shopIsScarf(name) { return /scarf|shawl/i.test(name || ""); }
+  function shopGetSizes() {
+    try { var o = JSON.parse(localStorage.getItem("maison-reine-cart-sizes") || "{}"); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; }
+  }
+  function shopSaveSize(name, size) {
+    var sizes = shopGetSizes();
+    if (size) sizes[name] = size; else delete sizes[name];
+    try { localStorage.setItem("maison-reine-cart-sizes", JSON.stringify(sizes)); } catch (e) {}
+  }
+  function shopRenderSizePicker(p) {
+    var chosen = document.getElementById("shopSizeChosen");
+    var error = document.getElementById("shopSizeError");
+    if (error) error.hidden = true;
+    var inCart = shopGetCart().indexOf(p.name) !== -1;
+    var saved = shopGetSizes()[p.name] || "";
+    shopSelectedSize = shopIsScarf(p.name) ? "One Size" : (inCart && saved ? saved : "");
+    document.querySelectorAll(".shop-size-btn").forEach(function(btn) {
+      var size = btn.getAttribute("data-size");
+      btn.hidden = shopIsScarf(p.name) ? size !== "One Size" : size === "One Size";
+      var on = size === shopSelectedSize;
+      btn.classList.toggle("selected", on);
+      btn.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    if (chosen) chosen.textContent = shopSelectedSize ? ": " + shopSelectedSize : "";
+  }
+  document.querySelectorAll(".shop-size-btn").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      shopSelectedSize = btn.getAttribute("data-size");
+      document.querySelectorAll(".shop-size-btn").forEach(function(b) {
+        var on = b === btn;
+        b.classList.toggle("selected", on);
+        b.setAttribute("aria-checked", on ? "true" : "false");
+      });
+      var chosen = document.getElementById("shopSizeChosen");
+      if (chosen) chosen.textContent = ": " + shopSelectedSize;
+      var error = document.getElementById("shopSizeError");
+      if (error) error.hidden = true;
+      if (shopCurrentName && shopGetCart().indexOf(shopCurrentName) !== -1) {
+        shopSaveSize(shopCurrentName, shopSelectedSize);
+        shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> size updated to " + shopSelectedSize + ".";
+      }
+    });
+  });
   function shopGetCart() {
     try {
       var raw = localStorage.getItem("maison-reine-cart");
@@ -3719,6 +3843,7 @@
     shopDetailPhotoName.textContent = p.name;
     shopDetailName.textContent = p.name;
     shopDetailPrice.textContent = p.price;
+    shopRenderSizePicker(p);
     if (p.collection) {
       shopDetailCollection.textContent = p.collection;
       shopDetailCollection.style.display = "";
@@ -3748,25 +3873,10 @@
     });
     document.querySelectorAll(".shop-acc-body").forEach(function(body) { body.hidden = true; body.classList.remove("acc-open"); body.style.height = ""; body.style.paddingBottom = ""; });
     shopRenderSuggest(p);
-    var shopDetailDialog = shopDetailBackdrop.querySelector(".shop-detail");
-    shopDetailDialog.classList.add("is-loading");
     shopDetailBackdrop.hidden = false;
     requestAnimationFrame(function() {
       requestAnimationFrame(function() { shopDetailBackdrop.classList.add("show"); });
     });
-    var shopSkeletonDone = false;
-    function shopHideSkeleton() {
-      if (shopSkeletonDone) return;
-      shopSkeletonDone = true;
-      shopDetailDialog.classList.remove("is-loading");
-    }
-    if (p.photo && !shopDetailPhotoImg.complete) {
-      shopDetailPhotoImg.onload = function() { setTimeout(shopHideSkeleton, 700); };
-      shopDetailPhotoImg.onerror = function() { setTimeout(shopHideSkeleton, 700); };
-      setTimeout(shopHideSkeleton, 1800);
-    } else {
-      setTimeout(shopHideSkeleton, 950);
-    }
   }
   function closeShopDetail() {
     shopDetailBackdrop.classList.remove("show");
@@ -3781,16 +3891,25 @@
     var i = cart.indexOf(shopCurrentName);
     if (i >= 0) {
       shopSaveCart(cart.filter(function(n) { return n !== shopCurrentName; }));
+      shopSaveSize(shopCurrentName, "");
       shopDetailAdd.textContent = "Add to Bag";
       shopDetailAdd.classList.remove("added");
       shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> removed from your Bag.";
       syncBagBadge();
+    } else if (!shopSelectedSize) {
+      var sizeError = document.getElementById("shopSizeError");
+      if (sizeError) sizeError.hidden = false;
+      shopDetailNote.textContent = "Please select a size first.";
+      var firstSizeBtn = document.querySelector(".shop-size-btn:not([hidden])");
+      if (firstSizeBtn) { firstSizeBtn.scrollIntoView({ block: "center", behavior: "smooth" }); firstSizeBtn.focus({ preventScroll: true }); }
+      return;
     } else {
+      shopSaveSize(shopCurrentName, shopSelectedSize);
       cart.push(shopCurrentName);
       shopSaveCart(cart);
       shopDetailAdd.textContent = "In Your Bag";
       shopDetailAdd.classList.add("added");
-      shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> added to your Bag.";
+      shopDetailNote.innerHTML = "<strong>" + shopCurrentName + "</strong> (Size " + shopSelectedSize + ") added to your Bag.";
       closeShopDetail();
       openCheckout();
     }
@@ -4026,9 +4145,13 @@
         + '</div>';
       checkoutTotalEl.textContent = "";
       checkoutWaEl.classList.add("disabled");
+      checkoutWaEl.setAttribute("aria-disabled", "true");
+      checkoutWaEl.setAttribute("tabindex", "-1");
     } else {
       checkoutTotalEl.textContent = checkoutFormatPrice(total);
       checkoutWaEl.classList.remove("disabled");
+      checkoutWaEl.removeAttribute("aria-disabled");
+      checkoutWaEl.removeAttribute("tabindex");
       var message = "Hello Maison Reine, I would like to order:\n" + lines.join("\n") + "\nSubtotal: " + checkoutFormatPrice(total) + "\nThank you.";
       checkoutWaEl.href = "https://wa.me/62882007282358?text=" + encodeURIComponent(message);
     }
@@ -4127,7 +4250,12 @@
   /* Header mengikuti scroll: berubah ivory saat section terang mencapai atas. */
   var siteHeader = document.querySelector(".header");
   function syncHeaderScroll() {
-    if (siteHeader) siteHeader.classList.toggle("scrolled", window.scrollY > window.innerHeight * 1.8);
+    if (!siteHeader) return;
+    if (document.body.classList.contains("pager-on")) {
+      siteHeader.classList.toggle("scrolled", document.body.dataset.pagerIndex !== "0" && !!document.body.dataset.pagerIndex);
+      return;
+    }
+    siteHeader.classList.toggle("scrolled", window.scrollY > window.innerHeight * 1.8);
   }
   window.addEventListener("scroll", syncHeaderScroll, { passive: true });
   syncHeaderScroll();
@@ -4705,8 +4833,12 @@
       });
     });
     document.body.dataset.pagerDark = darkIds[panels[index].dataset.sectionId] ? "1" : "0";
+    document.body.dataset.pagerIndex = String(index);
     var header = document.querySelector(".header");
-    if (header) header.classList.toggle("on-dark", document.body.dataset.pagerDark === "1");
+    if (header) {
+      header.classList.toggle("scrolled", index > 0);
+      header.classList.toggle("on-dark", document.body.dataset.pagerDark === "1");
+    }
   }
   function go(n) {
     var next = Math.max(0, Math.min(panels.length - 1, n));
