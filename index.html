@@ -4786,6 +4786,6 @@
 .hp-caption-price{font-family:Arial,sans-serif;font-size:14px;color:#B9975B}
 </style>
 <script>function hpCap(){document.querySelectorAll('.product-card,.look-card,.shop-card').forEach(function(c){if(c.querySelector('.hp-caption'))return;var s=document.createElement('span');s.className='hp-caption';s.innerHTML='<span class="hp-caption-name"></span><span class="hp-caption-price"></span>';var P={'Ivory Couture Floral Draped Blouse':'Rp650.000','Blush Ruffle Corset Dress':'Rp950.000','Ivory Bouclé Blazer with Gold Buttons':'Rp900.000','Ivory Crystal-Embellished Asymmetrical Gown':'Rp1.000.000','Winter Rose Cape Dress':'Rp900.000','Ivory Wisteria Kimono':'Rp800.000'};var n=c.dataset.product||c.dataset.look||(c.querySelector('img')||{}).alt||'';s.children[0].textContent=n;s.children[1].textContent=c.dataset.price||P[n]||'';var t=c.querySelector('.product-photo');(t&&t.tagName!=='IMG'?t:c).appendChild(s);});}hpCap();setInterval(hpCap,800);</script>
-<style>.shop-detail-photo img:not(.duo-slide-b){object-fit:contain!important;padding:18px!important;box-sizing:border-box!important;background:#ECEAE4!important}</style>
+<style>.shop-detail-photo img.shop-detail-photo-img{object-fit:contain!important;object-position:center!important;padding:24px!important;box-sizing:border-box!important;background:#ECEAE4!important;transform:scale(.94)}</style>
 </body>
 </html>
