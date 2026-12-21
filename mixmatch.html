@@ -362,8 +362,9 @@
     });
     tabsEl.appendChild(b);
   });
+  var OLD_COLLECTION = {"Noir Elegance Dress": "Signature", "Midnight Grace Dress": "Signature", "Luna Flow Skirt": "Signature", "Crimson Empress Cheongsam Set": "Exclusive", "Blossom Pearl Qipao Dress": "Exclusive", "Ivory Brocade Wrap Skirt": "Exclusive", "Midnight Siren Gown": "Exclusive", "Rose Pearl Evening Gown": "Japanese", "Noir Dame Harness Dress": "Japanese", "Winter Rose Cape Dress": "Japanese", "Ivory Tweed Cropped Blazer": "Signature", "Noir Single-Button Blazer": "Signature", "Blush Tweed Cropped Blazer": "Signature", "Ivory Belted Tailored Blazer": "Signature", "Navy Double-Breasted Crest Blazer": "Signature", "Ivory Satin Bow Blouse": "Signature", "Blush Ruffle Peplum Blouse": "Signature", "Ivory Pleated Collar Blouse": "Signature", "Sky Bow Tie Blouse": "Signature", "Ivory Ruffle Ribbon Blouse": "Signature", "Ivory Classic Shirt": "Signature", "Sky Striped Shirt": "Signature", "Ivory Pocket Shirt": "Signature", "Ivory Embroidered Pocket Shirt": "Signature", "Noir Classic Shirt": "Signature", "Ivory Pleated Button Skirt": "Signature", "Noir Belted Pleated Skirt": "Signature", "Blush Bow Wrap Skirt": "Signature", "Ivory Jeweled Pleated Skirt": "Signature", "Navy Gold-Button Pleated Skirt": "Signature", "Black Satin Halter Top with Lace Hem": "Exclusive", "Ivory Couture Floral Draped Blouse": "Exclusive", "Ivory Floral Ruffled Blouse": "Exclusive", "Ivory Mandarin Collar Jacket with Gold Closures": "Exclusive", "Lace Blouse and Black Corset": "Exclusive", "Blush Satin Scalloped Jacket Ensemble": "Exclusive", "Chocolate Brown Couture Suit Ensemble": "Exclusive", "Ivory Bouclé Blazer with Gold Buttons": "Exclusive", "Ivory Double-Breasted Gold-Button Jacket": "Exclusive", "Pastel Cape-Sleeve Tailored Blazer": "Exclusive", "Victorian Black Blazer with Pearl Details": "Exclusive", "Black Embroidered Cheongsam Dress": "Exclusive", "Floral Red Toile Cheongsam Dress": "Exclusive", "Maroon Satin Jacquard Qipao Gown": "Exclusive", "Pastel Pink Embroidered Qipao": "Exclusive", "Icy Blue Floral Ruffle Ball Gown": "Exclusive", "Ivory Crystal-Embellished Asymmetrical Gown": "Exclusive", "Ivory Ruffled Capelet on Black Gown": "Exclusive", "Jeweled Halter Gown Elegance": "Exclusive", "Pastel Pink Lace Cascade Gown": "Exclusive", "Black Satin Maxi Skirt with Lace Hem": "Exclusive", "Elegant Brown Lace Mermaid Skirt": "Exclusive", "Ivory Lace on Black Velvet Skirt": "Exclusive", "Ivory Satin Skirt with Black Lace Detail": "Exclusive", "Ivory Satin Skirt with Blush Lace Overlay": "Exclusive", "Blush Ruffle Corset Dress": "Japanese", "Blush Bow Ruffle Dress": "Japanese", "Burgundy Floral Embroidered Dress": "Japanese", "Crimson Peony Kimono Dress": "Japanese", "Ivory Wisteria Kimono": "Japanese", "Midnight Crane Kimono": "Japanese", "Sakura Harmony Kimono": "Japanese", "Ivory Silk Scarf": "Signature", "Champagne Silk Scarf": "Exclusive", "Sakura Silk Scarf": "Japanese"};
   var chipsEl = document.getElementById("collectionChips");
-  ["All", "Atelier", "Muse", "Voyage"].forEach(function(col) {
+  ["All", "Atelier", "Muse", "Voyage", "Signature", "Exclusive", "Japanese"].forEach(function(col) {
     var b = document.createElement("button");
     b.type = "button";
     b.className = "mm-chip" + (col === activeCollection ? " active" : "");
@@ -385,7 +386,7 @@
   function renderGrid() {
     var list = MM_PRODUCTS.filter(function(p) {
       if (p.slot !== activeTab) return false;
-      if (activeCollection !== "All" && p.collection !== activeCollection) return false;
+      if (activeCollection !== "All" && p.collection !== activeCollection && OLD_COLLECTION[p.name] !== activeCollection) return false;
       if (searchText && p.name.toLowerCase().indexOf(searchText) < 0) return false;
       return true;
     });
@@ -612,7 +613,7 @@
       var row = document.createElement("div");
       row.className = "checkout-item";
       row.innerHTML = '<p class="checkout-item-name">' + name + "</p>"
-        + '<p class="checkout-item-meta">' + (p ? p.collection + " Collection" : "") + (sizeText ? "<br>" + sizeText : "") + "</p>";
+        + '<p class="checkout-item-meta">' + (p ? (OLD_COLLECTION[p.name] === activeCollection ? activeCollection : p.collection) + " Collection" : "") + (sizeText ? "<br>" + sizeText : "") + "</p>";
       var bottom = document.createElement("div");
       bottom.className = "checkout-item-bottom";
       var qtyBox = document.createElement("span");

@@ -440,8 +440,8 @@
   .footer { background: var(--black); overflow: hidden; }
   .footer-inner { max-width: 1280px; margin: 0 auto; padding: 34px 24px 26px; text-align: center; }
   .footer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 22px; }
-  .footer-top-group { display: flex; align-items: center; gap: 22px; min-height: 36px; }
-  .footer-top a, .footer-top button { background: none; border: none; padding: 0; font-family: 'Jost', Arial, Helvetica, sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--champagne); text-decoration: none; cursor: pointer; }
+  .footer-top-group { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; min-height: 36px; }
+  .footer-top a, .footer-top button { background: none; border: none; padding: 0; font-family: 'Jost', Arial, Helvetica, sans-serif; font-weight: 400; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--champagne); text-decoration: none; cursor: pointer; }
   .footer-top a:hover, .footer-top button:hover { color: var(--ivory); }
   .footer-top-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
   .footer-top-right { opacity: 0; transform: translateX(40px); transition: opacity 0.5s ease-out, transform 0.5s ease-out; }
@@ -897,9 +897,12 @@
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-top-group footer-top-left">
-          <button type="button" data-footer-collection="Atelier">Atelier</button>
-          <button type="button" data-footer-collection="Muse">Muse</button>
-          <button type="button" data-footer-collection="Voyage">Voyage</button>
+          <a href="belanja.html?collection=Atelier">Atelier</a>
+          <a href="belanja.html?collection=Muse">Muse</a>
+          <a href="belanja.html?collection=Voyage">Voyage</a>
+          <a href="belanja.html?collection=Signature">Signature</a>
+          <a href="belanja.html?collection=Exclusive">Exclusive</a>
+          <a href="belanja.html?collection=Japanese">Japanese</a>
         </div>
         <div class="footer-top-group footer-top-right">
           <a href="https://instagram.com/maisonreine" target="_blank" rel="noopener">Instagram</a>
