@@ -817,6 +817,39 @@
 
   /* Paket bersih-bersih: media loading ivory, bukan abu/hitam. */
   .journal-card img, .look-card img, .shop-photo, .shop-detail-photo, .shop-suggest-photo, .pillar img, .collage img { background-color: #F4EFE8; }
+
+  /* Perbaikan label Shop 2026-12-21: nama dan harga adalah bar di dalam
+     bingkai kartu yang sama dengan fotonya, bukan overlay di bawah foto.
+     Grid diberi jarak antar kartu yang tegas supaya label tidak terbaca
+     sebagai milik gambar baris berikutnya. */
+  .shop-grid {
+    gap: 30px 22px;
+    background: transparent;
+    border: none;
+  }
+  .shop-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--ivory);
+    border: 1px solid rgba(185,151,91,0.55);
+    box-sizing: border-box;
+  }
+  .shop-photo { flex: none; }
+  .shop-info {
+    position: static;
+    flex: 1;
+    transform: none;
+    opacity: 1;
+    pointer-events: none;
+    background: var(--ivory);
+    border-top: 1px solid rgba(185,151,91,0.55);
+    padding: 12px 16px 14px;
+    box-sizing: border-box;
+  }
+  @media (max-width: 768px) {
+    .shop-grid { gap: 22px 14px; }
+    .shop-info { padding: 10px 12px 12px; }
+  }
 </style>
 </head>
 <body>

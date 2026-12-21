@@ -2364,6 +2364,43 @@
     .new-arrivals-grid .product-photo img, .discover-grid .product-photo img { max-height: 52dvh; }
     .creations-caption { max-width: calc(100vw - 48px); box-sizing: border-box; }
   }
+
+  /* Perbaikan hero 2026-12-21: hero responsif terhadap tinggi layar.
+     Pada layar laptop pendek, carousel, judul, dan jarak menyusut
+     supaya tombol Shop the Collection selalu terlihat utuh tanpa
+     scroll. Layar tinggi tidak berubah. */
+  @media (min-width: 769px) and (max-height: 860px) {
+    .hero { padding: 88px 24px 18px; }
+    .stage { height: 158px; }
+    .card { width: 80px; height: 108px; margin-left: -40px; margin-top: -54px; }
+    .headline-block { margin-top: 18px; }
+    .hero .headline-block::before { margin-bottom: 10px; }
+    .hero h1 { font-size: clamp(34px, min(4vw, 7svh), 52px); }
+    .subheadline { margin-top: 12px; }
+    .hero-products { margin-top: 10px; }
+    .hero-cta { margin-top: 14px; padding: 12px 30px; }
+  }
+  @media (min-width: 769px) and (max-height: 700px) {
+    .hero { padding: 76px 24px 14px; }
+    .stage { height: 126px; }
+    .card { width: 68px; height: 92px; margin-left: -34px; margin-top: -46px; }
+    .headline-block { margin-top: 12px; }
+    .hero .headline-block::before { margin-bottom: 8px; }
+    .hero h1 { font-size: clamp(30px, min(3.6vw, 6.4svh), 44px); }
+    .subheadline { margin-top: 9px; }
+    .hero-products { margin-top: 8px; }
+    .hero-cta { margin-top: 11px; padding: 11px 28px; }
+  }
+  @media (max-width: 768px) and (max-height: 740px) {
+    .hero { padding: 80px 16px 16px; }
+    .carousel { margin-top: 14px; }
+    .stage { height: 128px; }
+    .headline-block { margin-top: 16px; }
+    .hero h1 { font-size: 27px; }
+    .subheadline { margin-top: 10px; }
+    .hero-products { margin-top: 8px; }
+    .hero-cta { margin-top: 12px; }
+  }
 </style>
   <link rel="preload" as="image" fetchpriority="high" href="assets/hero-video/hero-look-4.jpg">
   <link rel="preload" as="image" href="assets/hero-video/hero-look-3.jpg">
