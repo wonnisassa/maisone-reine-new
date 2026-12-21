@@ -135,7 +135,7 @@
         <button type="button" data-size="XL">XL</button>
       </div>
       <button class="btn" id="btnBeli" type="button">Add to Bag</button>
-      <p class="beli-note" id="beliNote">Checkout is via WhatsApp. Payment and delivery are confirmed directly with Maison Reine.</p>
+      <p class="beli-note" id="beliNote">Checkout is via WhatsApp. There is no online shipping checkout, your order and payment are confirmed directly with Maison Reine.</p>
     </div>
 
     <div class="aksi">
@@ -260,7 +260,7 @@ function perbaruiBeli() {
   var p = PRODUK[produkAktif];
   document.getElementById("beliNama").textContent = p.nama;
   document.getElementById("beliHarga").textContent = p.harga;
-  document.getElementById("beliNote").textContent = "Checkout is via WhatsApp. Payment and delivery are confirmed directly with Maison Reine.";
+  document.getElementById("beliNote").textContent = "Checkout is via WhatsApp. There is no online shipping checkout, your order and payment are confirmed directly with Maison Reine.";
 }
 document.getElementById("beliSize").addEventListener("click", function(e) {
   var b = e.target.closest("button[data-size]");

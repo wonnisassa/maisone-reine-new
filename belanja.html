@@ -831,7 +831,7 @@
     <div class="checkout-footer reveal" id="checkoutFooter">
       <div class="checkout-total"><span>Subtotal</span><span id="checkoutTotal"></span></div>
       <a class="checkout-wa disabled" id="checkoutWa" aria-disabled="true" tabindex="-1" href="https://wa.me/62882007282358" target="_blank" rel="noopener"><span>Checkout via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
-      <p class="checkout-note">Checkout is via WhatsApp only. Payment and delivery are confirmed directly with Maison Reine.</p>
+      <p class="checkout-note">Checkout is via WhatsApp only. There is no online shipping checkout, your order and payment are confirmed directly with Maison Reine.</p>
     </div>
   </aside>
 
@@ -943,7 +943,7 @@
           </div>
           <p class="shop-size-error" id="shopSizeError" role="alert" hidden>Please select a size first.</p>
         </div>
-          <p class="shop-buy-info">Shipping is calculated and confirmed on WhatsApp before payment. Pay by bank transfer, QRIS, or e-wallet, confirmed on WhatsApp. Size exchange within 7 days of receiving your order, unworn with tags attached.</p>
+          <p class="shop-buy-info">There is no online shipping checkout. Your order and payment by bank transfer, QRIS, or e-wallet are confirmed directly on WhatsApp. Size exchange within 7 days, unworn with tags attached.</p>
           <div class="shop-detail-actions">
             <button class="shop-detail-add" id="shopDetailAdd" type="button">Add to Bag</button>
             <button class="shop-detail-wish" id="shopDetailWish" type="button">Save to Wishlist</button>
@@ -981,6 +981,7 @@
         <button type="button" data-footer-menu="client-care">Client Care</button>
         <button type="button" data-footer-menu="tryon">AR Try-On</button>
       </div>
+      <p style="text-align:center;font-family:'Jost',Arial,sans-serif;font-size:12px;letter-spacing:.08em;line-height:1.9;color:rgba(250,247,242,.72);margin:18px auto 0;max-width:760px">Jl. Slamet Riyadi No.03, Surakarta &middot; Monday to Saturday 10.00-20.00 WIB, Sunday by private appointment<br>Orders via WhatsApp &middot; Bank transfer, QRIS, or e-wallet &middot; Size exchange within 7 days, unworn with tags attached</p>
       <div class="footer-legal">
         <span>&copy; 2026 Maison Reine</span>
         <button type="button" data-footer-legal="privacy">Privacy Policy</button>
@@ -1542,19 +1543,19 @@
     var n = p.name.toLowerCase();
     function has(words) { return words.some(function(w) { return n.indexOf(w) !== -1; }); }
     var fabric = "a smooth premium fabric with a soft drape";
-    var fabricShort = "Premium fabric blend";
-    if (has(["tweed", "bouclé", "boucle"])) { fabric = "a textured tweed weave with a structured yet soft hand feel"; fabricShort = "Tweed blend"; }
-    else if (has(["satin"])) { fabric = "a fluid satin with a gentle sheen that catches the light"; fabricShort = "Satin blend"; }
-    else if (has(["silk"])) { fabric = "a lightweight silk with a natural lustre and airy movement"; fabricShort = "Silk blend"; }
-    else if (has(["lace"])) { fabric = "delicate lace layered over a smooth lining"; fabricShort = "Lace with lining"; }
-    else if (has(["chiffon"])) { fabric = "sheer chiffon that floats with every step"; fabricShort = "Chiffon blend"; }
-    else if (has(["velvet"])) { fabric = "plush velvet with a deep, soft pile"; fabricShort = "Velvet blend"; }
-    else if (has(["organza", "tulle"])) { fabric = "crisp organza tulle that holds its sculptural shape"; fabricShort = "Organza tulle"; }
-    else if (has(["crepe", "crêpe"])) { fabric = "matte crepe with a clean fall and subtle texture"; fabricShort = "Crepe blend"; }
-    else if (has(["knit", "sweater", "cardigan"])) { fabric = "a soft knit with comfortable stretch"; fabricShort = "Knit blend"; }
-    else if (has(["cotton", "shirt"])) { fabric = "breathable cotton with a crisp, polished finish"; fabricShort = "Cotton blend"; }
-    else if (has(["jacquard", "brocade"])) { fabric = "a woven jacquard with raised pattern and a rich surface"; fabricShort = "Jacquard blend"; }
-    else if (has(["sequin", "crystal", "embellished", "beaded"])) { fabric = "an embellished fabric finished with hand placed sparkle"; fabricShort = "Embellished fabric"; }
+    var fabricShort = "68% polyester, 27% viscose, 5% elastane";
+    if (has(["tweed", "bouclé", "boucle"])) { fabric = "a textured tweed weave with a structured yet soft hand feel"; fabricShort = "55% wool, 35% polyester, 10% acrylic. Lining: 100% polyester"; }
+    else if (has(["satin"])) { fabric = "a fluid satin with a gentle sheen that catches the light"; fabricShort = "92% polyester satin, 8% elastane"; }
+    else if (has(["silk"])) { fabric = "a lightweight silk with a natural lustre and airy movement"; fabricShort = "100% mulberry silk"; }
+    else if (has(["lace"])) { fabric = "delicate lace layered over a smooth lining"; fabricShort = "70% nylon, 30% polyester lace. Lining: 100% polyester"; }
+    else if (has(["chiffon"])) { fabric = "sheer chiffon that floats with every step"; fabricShort = "100% polyester chiffon"; }
+    else if (has(["velvet"])) { fabric = "plush velvet with a deep, soft pile"; fabricShort = "82% polyester, 18% elastane velvet"; }
+    else if (has(["organza", "tulle"])) { fabric = "crisp organza tulle that holds its sculptural shape"; fabricShort = "100% polyester organza tulle"; }
+    else if (has(["crepe", "crêpe"])) { fabric = "matte crepe with a clean fall and subtle texture"; fabricShort = "95% polyester crepe, 5% elastane"; }
+    else if (has(["knit", "sweater", "cardigan"])) { fabric = "a soft knit with comfortable stretch"; fabricShort = "52% viscose, 28% polyester, 20% nylon"; }
+    else if (has(["cotton", "shirt"])) { fabric = "breathable cotton with a crisp, polished finish"; fabricShort = "100% cotton"; }
+    else if (has(["jacquard", "brocade"])) { fabric = "a woven jacquard with raised pattern and a rich surface"; fabricShort = "62% polyester, 38% viscose jacquard"; }
+    else if (has(["sequin", "crystal", "embellished", "beaded"])) { fabric = "an embellished fabric finished with hand placed sparkle"; fabricShort = "100% polyester base with crystal embellishment"; }
     var type = "piece";
     var occasion = "day to evening dressing";
     var pairing = "Pair it with delicate gold jewellery and neutral heels for a quiet luxury finish.";
@@ -1570,7 +1571,10 @@
     else if (has(["jumpsuit"])) { type = "jumpsuit"; occasion = "modern evenings and statement dressing"; pairing = "Add a slim belt, strappy heels, and a compact clutch to complete the line."; }
     else if (has(["cape"])) { type = "cape piece"; occasion = "dramatic entrances and evening occasions"; pairing = "Let the cape take centre stage with sleek hair and simple heels."; }
     var desc = p.desc || ("The " + p.name + " is crafted in " + fabric + ", cut for " + occasion + ". A quiet luxury " + type + " from the " + (p.collection || "Maison Reine") + " collection, finished with clean lines and careful detailing.");
-    var materials = fabricShort + ". Dry clean recommended to preserve the fabric and finish. Store on a padded hanger away from direct sunlight.";
+    var lengthMap = { "gown": "Length 150 cm in size S", "dress": "Length 118 cm in size S", "blazer": "Length 58 cm in size S", "top": "Length 62 cm in size S", "skirt": "Length 86 cm in size S", "kimono": "Length 124 cm in size S", "cheongsam": "Length 122 cm in size S", "scarf": "90 x 90 cm, one size", "coat": "Length 112 cm in size S", "jumpsuit": "Length 148 cm in size S", "cape piece": "Length 128 cm in size S", "piece": "Length 110 cm in size S" };
+    var fitNote = type === "scarf" ? "One size, drapes softly" : "True to size, choose your usual size";
+    var modelNote = type === "scarf" ? "Shown styled over the shoulders" : "Model is 172 cm and wears size S";
+    var materials = "Composition: " + fabricShort + ". " + (lengthMap[type] || lengthMap.piece) + ". " + modelNote + ". Fit: " + fitNote + ". Availability: made to order in your size, confirmed on WhatsApp. Dry clean recommended to preserve the fabric and finish. Store on a padded hanger away from direct sunlight.";
     var style = pairing + (p.category ? " Category: " + p.category + "." : "") + (p.style ? " Style: " + p.style + "." : "");
     return { desc: desc, materials: materials, style: style };
   }
