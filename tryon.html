@@ -169,7 +169,19 @@ const PRODUK = [
     // lengan badan sekitar 60px. Faktor lebar diturunkan dan lengan
     // dipersempit khusus produk ini, kerah dan pita tidak diubah.
     lebarFaktor: 1.60, lebarLengan: 0.64,
-    jangkarV: [[0, -0.18], [0.10, -0.025], [0.45, 0.52], [0.74, 0.97], [1, 1.10]] }
+    jangkarV: [[0, -0.18], [0.10, -0.025], [0.45, 0.52], [0.74, 0.97], [1, 1.10]] },
+  { nama: "Navy Double-Breasted Crest Blazer", harga: "Rp700.000", gambar: "assets/ar/navy-double-breasted-crest-blazer.webp",
+    // Blazer panjang sejenis noir, faktor lebar sama dengan noir yang
+    // sudah terkalibrasi dari foto uji. Hem cutout hampir setinggi
+    // manset, jadi jangkar hem di fraksi gambar 0,97.
+    lebarFaktor: 1.73,
+    jangkarV: [[0, -0.18], [0.11, -0.025], [0.58, 0.62], [0.97, 1.05], [1, 1.10]] },
+  { nama: "Sky Bow Tie Blouse", harga: "Rp600.000", gambar: "assets/ar/sky-bow-tie-blouse.webp",
+    // Blouse pita berlengan bishop sejenis ivory satin, faktor lebar
+    // sama dan lengan dipersempit sedikit lebih ringan karena volume
+    // lengannya lebih kecil. Hem cutout di fraksi gambar 0,94.
+    lebarFaktor: 1.60, lebarLengan: 0.70,
+    jangkarV: [[0, -0.18], [0.10, -0.025], [0.50, 0.55], [0.94, 1.00], [1, 1.10]] }
 ];
 
 const video = document.getElementById("kamera");
