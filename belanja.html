@@ -596,7 +596,7 @@
 
   @keyframes wishPulse { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
   .wish-fly { position: fixed; z-index: 320; pointer-events: none; color: #C9A96A; font-size: 24px; line-height: 1; text-shadow: 0 4px 14px rgba(0,0,0,0.35); }
-  .wish-pill { position: fixed; left: 50%; top: 84px; z-index: 321; transform: translate(-50%, -14px); background: rgba(250,247,242,0.97); border: 1px solid rgba(185,151,91,0.7); border-radius: 999px; padding: 10px 22px; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; color: #111111; box-shadow: 0 18px 44px rgba(0,0,0,0.28); opacity: 0; pointer-events: none; transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1); white-space: normal; text-align: center; line-height: 1.45; max-width: calc(100vw - 32px); }
+  .wish-pill { position: fixed; left: 50%; top: 84px; z-index: 321; transform: translate(-50%, -14px); background: rgba(250,247,242,0.97); border: 1px solid rgba(185,151,91,0.7); border-radius: 999px; padding: 10px 22px; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; color: #111111; box-shadow: 0 18px 44px rgba(0,0,0,0.28); opacity: 0; pointer-events: none; transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1); white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
   .wish-pill.show { opacity: 1; transform: translate(-50%, 0); }
   .wish-pill b { color: #B9975B; font-weight: normal; }
   .wishlist-backdrop { position: fixed; inset: 0; z-index: 240; background: rgba(17,17,17,0.42); opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
@@ -787,7 +787,7 @@
   .shop-filter-panel { border-radius: 6px; }
   .shop-info { transform: none; opacity: 1; padding: 12px 16px 14px; }
   .shop-card:hover .shop-info, .shop-card:focus-visible .shop-info { transform: none; opacity: 1; }
-  .shop-info-name { height: auto; font-size: 15px; line-height: 1.3; display: block; overflow: visible; overflow-wrap: break-word; }
+  .shop-info-name { height: auto; font-size: 15px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .shop-info-loop { transition: none; }
   .shop-card:hover .shop-info-loop { transform: none; }
   .shop-info-line:last-child { display: none; }
@@ -808,48 +808,6 @@
     .shop-detail-scroll { padding: 20px 22px 12px; }
     .shop-detail-footer { padding: 14px 22px 18px; }
   }
-
-  /* Paket bersih-bersih 2026-12-21: warna jujur satu colourway. */
-  .shop-colour-picker { margin: 0 0 12px; }
-  .shop-colour-btn { display: inline-flex; align-items: center; gap: 9px; cursor: default; }
-  .shop-colour-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(185,151,91,0.7); background: #FAF7F2; flex-shrink: 0; }
-  .shop-colour-note { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: var(--taupe); margin: 8px 0 0; }
-
-  /* Paket bersih-bersih: media loading ivory, bukan abu/hitam. */
-  .journal-card img, .look-card img, .shop-photo, .shop-detail-photo, .shop-suggest-photo, .pillar img, .collage img { background-color: #F4EFE8; }
-
-  /* Perbaikan label Shop 2026-12-21: nama dan harga adalah bar di dalam
-     bingkai kartu yang sama dengan fotonya, bukan overlay di bawah foto.
-     Grid diberi jarak antar kartu yang tegas supaya label tidak terbaca
-     sebagai milik gambar baris berikutnya. */
-  .shop-grid {
-    gap: 30px 22px;
-    background: transparent;
-    border: none;
-  }
-  .shop-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--ivory);
-    border: 1px solid rgba(185,151,91,0.55);
-    box-sizing: border-box;
-  }
-  .shop-photo { flex: none; }
-  .shop-info {
-    position: static;
-    flex: 1;
-    transform: none;
-    opacity: 1;
-    pointer-events: none;
-    background: var(--ivory);
-    border-top: 1px solid rgba(185,151,91,0.55);
-    padding: 12px 16px 14px;
-    box-sizing: border-box;
-  }
-  @media (max-width: 768px) {
-    .shop-grid { gap: 22px 14px; }
-    .shop-info { padding: 10px 12px 12px; }
-  }
 </style>
 </head>
 <body>
@@ -867,7 +825,7 @@
     <p class="checkout-title reveal" style="--d:.05s">My selection (<span id="checkoutCount">0</span>)</p>
     <div class="checkout-items" id="checkoutItems"></div>
     <div class="checkout-footer reveal" id="checkoutFooter">
-      <div class="checkout-total"><span>Subtotal</span><span id="checkoutTotal">Rp0</span></div>
+      <div class="checkout-total"><span>Subtotal</span><span id="checkoutTotal"></span></div>
       <a class="checkout-wa disabled" id="checkoutWa" aria-disabled="true" tabindex="-1" href="https://wa.me/62882007282358" target="_blank" rel="noopener"><span>Checkout via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <p class="checkout-note">Checkout is via WhatsApp only. Payment and delivery are confirmed directly with Maison Reine.</p>
     </div>
@@ -923,7 +881,7 @@
     <div class="shop-detail" role="dialog" aria-modal="true" aria-labelledby="shopDetailName">
       <button class="shop-detail-close" id="shopDetailClose" type="button" aria-label="Close">&times;</button>
             <div class="shop-detail-photo">
-        <img class="shop-detail-photo-img" id="shopDetailPhotoImg" src="" alt="" hidden loading="lazy" decoding="async">
+        <img class="shop-detail-photo-img" id="shopDetailPhotoImg" src="" alt="" hidden>
         <span class="shop-detail-photo-placeholder" id="shopDetailPhotoPlaceholder">
           <span class="shop-placeholder-mark" aria-hidden="true"></span>
           <span class="shop-detail-photo-name" id="shopDetailPhotoName"></span>
@@ -964,11 +922,6 @@
         <div class="shop-suggest-grid" id="shopSuggestGrid"></div>
         </div>
         <div class="shop-detail-footer">
-                <div class="shop-colour-picker">
-          <p class="shop-size-label">Colour <span class="shop-size-chosen" id="shopColourChosen">as shown</span></p>
-          <div class="shop-size-options"><button type="button" class="shop-size-btn shop-colour-btn selected" aria-pressed="true"><span class="shop-colour-swatch" id="shopColourSwatch" aria-hidden="true"></span><span id="shopColourName">As shown</span></button></div>
-          <p class="shop-colour-note">One colourway, exactly as pictured.</p>
-        </div>
         <div class="shop-size-picker" id="shopSizePicker">
           <p class="shop-size-label">Select size <span class="shop-size-chosen" id="shopSizeChosen"></span></p>
           <div class="shop-size-options" role="radiogroup" aria-label="Select size">
@@ -996,12 +949,12 @@
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-top-group footer-top-left">
-          <a href="shop?collection=Atelier">Atelier</a>
-          <a href="shop?collection=Muse">Muse</a>
-          <a href="shop?collection=Voyage">Voyage</a>
-          <a href="shop?collection=Signature">Signature</a>
-          <a href="shop?collection=Exclusive">Exclusive</a>
-          <a href="shop?collection=Japanese">Japanese</a>
+          <a href="belanja.html?collection=Atelier">Atelier</a>
+          <a href="belanja.html?collection=Muse">Muse</a>
+          <a href="belanja.html?collection=Voyage">Voyage</a>
+          <a href="belanja.html?collection=Signature">Signature</a>
+          <a href="belanja.html?collection=Exclusive">Exclusive</a>
+          <a href="belanja.html?collection=Japanese">Japanese</a>
         </div>
         <div class="footer-top-group footer-top-right">
           <a href="https://www.instagram.com/anisafazh_?dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a>
@@ -1195,7 +1148,7 @@
       removeBtn.className = "checkout-remove";
       removeBtn.type = "button";
       removeBtn.innerHTML = checkoutTrashSvg;
-      removeBtn.setAttribute("aria-label", "Remove " + name + " from bag");
+      removeBtn.setAttribute("aria-label", "Hapus " + name + " from bag");
       removeBtn.addEventListener("click", function() {
         shopSaveCart(shopGetCart().filter(function(n) { return n !== name; }));
         renderCheckout();
@@ -1246,7 +1199,7 @@
         + '<p class="checkout-empty-text reveal" style="--d:.2s">The selection is empty</p>'
         + '<p class="checkout-empty-quote reveal" style="--d:.38s">&ldquo;The essence of beauty dwells at the heart of all things.&rdquo;</p>'
         + '</div>';
-      checkoutTotalEl.textContent = "Rp0";
+      checkoutTotalEl.textContent = "";
       checkoutWaEl.classList.add("disabled");
       checkoutWaEl.setAttribute("aria-disabled", "true");
       checkoutWaEl.setAttribute("tabindex", "-1");
@@ -1370,7 +1323,7 @@
     if (countEl) countEl.textContent = shown.length + " of " + giftProducts.length + " pieces";
     var emptyEl = document.getElementById("shopEmpty");
     if (emptyEl) emptyEl.hidden = shown.length !== 0;
-    shown.forEach(function(p, idx) {
+    shown.forEach(function(p) {
       var card = document.createElement("article");
       card.className = "shop-card";
       card.tabIndex = 0;
@@ -1380,9 +1333,7 @@
       var img = document.createElement("img");
       img.src = p.photo;
       img.alt = p.name;
-      img.loading = idx < 6 ? "eager" : "lazy";
-      img.decoding = "async";
-      if (idx < 3) img.fetchPriority = "high";
+      img.loading = "lazy";
       img.style.objectPosition = p.pos || "center 20%";
       photo.appendChild(img);
       card.appendChild(photo);
@@ -1632,15 +1583,6 @@
     shopDetailPhotoName.textContent = p.name;
     shopDetailName.textContent = p.name;
     shopDetailPrice.textContent = p.price;
-    (function() {
-      var colourWords = [["ivory","#FAF7F2"],["noir","#111111"],["black","#111111"],["blush","#E8C4C4"],["rose","#D9A0A8"],["crimson","#8E2434"],["bordeaux","#5E2129"],["burgundy","#6E2233"],["emerald","#1F5C46"],["navy","#1E2A44"],["sky","#A9C6DE"],["champagne","#C9A96A"],["gold","#C9A96A"],["sakura","#F2C9D4"],["pastel","#EAD9E2"],["chocolate","#5A3A2A"],["brown","#7A5238"],["maroon","#5E2129"],["winter","#EDE8E0"],["midnight","#1B1E2B"],["crystal","#E8E4DA"]];
-      var lower = p.name.toLowerCase(), found = null;
-      for (var ci = 0; ci < colourWords.length; ci++) { if (lower.indexOf(colourWords[ci][0]) !== -1) { found = colourWords[ci]; break; } }
-      var sw = document.getElementById("shopColourSwatch"), cn = document.getElementById("shopColourName"), cc = document.getElementById("shopColourChosen");
-      if (sw) sw.style.background = found ? found[1] : "#FAF7F2";
-      if (cn) cn.textContent = found ? (found[0].charAt(0).toUpperCase() + found[0].slice(1) + ", as shown") : "As shown";
-      if (cc) cc.textContent = "as shown";
-    })();
     shopRenderSizePicker(p);
     if (p.collection) {
       shopDetailCollection.textContent = p.collection;
@@ -1806,7 +1748,7 @@
       } else if (key === "mixmatch") {
         window.location.href = "mixmatch.html";
       } else if (key === "artikel") {
-        window.location.href = "journal";
+        window.location.href = "artikel.html";
       } else if (key === "our-story") {
         window.location.href = "our-story.html";
       } else if (key === "client-care") {
@@ -1849,7 +1791,7 @@
   var panel = document.getElementById("searchPanel");
   var closeBtn = document.getElementById("searchClose");
   if (!btn || !overlay || !input || !panel) return;
-  var isBelanja = /\/(belanja\.html|shop\/?)$/.test(window.location.pathname);
+  var isBelanja = /belanja\.html/.test(window.location.pathname);
   var lastResults = [];
   var activeIdx = -1;
 
@@ -1877,7 +1819,7 @@
     }
     panel.innerHTML = lastResults.map(function(p, i) {
       return '<button class="search-result' + (i === activeIdx ? ' active' : '') + '" type="button" data-name="' + esc(p.name) + '">' +
-        '<img src="' + esc(p.photo) + '" alt="" loading="lazy" decoding="async">' +
+        '<img src="' + esc(p.photo) + '" alt="">' +
         '<span><span class="search-result-name">' + esc(p.name) + '</span>' +
         '<span class="search-result-meta">' + esc(p.collection) + '</span></span>' +
         '<span class="search-result-price">' + esc(p.price) + '</span></button>';
@@ -1892,7 +1834,7 @@
       closeSearch(true);
       setTimeout(function() { openShopDetail(name); }, 120);
     } else {
-      window.location.href = "shop?produk=" + encodeURIComponent(name);
+      window.location.href = "belanja.html?produk=" + encodeURIComponent(name);
     }
   }
   function openSearch() {
@@ -1965,7 +1907,7 @@
   var titleEl = document.getElementById("wishlistTitle");
   var pill = document.getElementById("wishPill");
   if (!btn || !drawer) return;
-  var isBelanja = /\/(belanja\.html|shop\/?)$/.test(window.location.pathname);
+  var isBelanja = /belanja\.html/.test(window.location.pathname);
   var pillTimer = null;
   function getList() { try { return JSON.parse(localStorage.getItem("maison-reine-wishlist") || "[]"); } catch (e) { return []; } }
   function saveList(list) { try { localStorage.setItem("maison-reine-wishlist", JSON.stringify(list)); } catch (e) {} }
@@ -1987,7 +1929,7 @@
     itemsEl.innerHTML = list.map(function(name) {
       var p = findProduct(name) || { name: name, collection: "", price: "", photo: "" };
       return '<div class="wishlist-item" role="button" tabindex="0" data-name="' + esc(p.name) + '">' +
-        (p.photo ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy" decoding="async">' : '') +
+        (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : '') +
         '<span><span class="wishlist-item-name">' + esc(p.name) + '</span>' +
         (p.collection ? '<span class="wishlist-item-meta">' + esc(p.collection) + '</span>' : '') +
         (p.price ? '<span class="wishlist-item-price">' + esc(p.price) + '</span>' : '') + '</span>' +
@@ -2000,7 +1942,7 @@
         closeDrawer();
         if (isBelanja && typeof openShopDetail === "function") setTimeout(function() { openShopDetail(name); }, 150);
         else if (typeof openShopDetail === "function" && findProduct(name) && catalog.indexOf(findProduct(name)) >= 65) setTimeout(function() { openShopDetail(name); }, 150);
-        else window.location.href = "shop?produk=" + encodeURIComponent(name);
+        else window.location.href = "belanja.html?produk=" + encodeURIComponent(name);
       });
     });
     itemsEl.querySelectorAll("[data-remove]").forEach(function(x) {
@@ -2082,7 +2024,7 @@
   <nav class="menu-drawer" id="menuDrawer" aria-label="Menu Maison Reine" aria-hidden="true">
     <button class="menu-drawer-close" id="menuDrawerClose" type="button" aria-label="Close menu">&times;</button>
     <p class="menu-drawer-title">Maison Reine</p>
-    <a class="menu-drawer-item" href="index.html">Home</a><a class="menu-drawer-item active" href="shop">Shop</a><a class="menu-drawer-item" href="mixmatch.html">Mix and Match</a><a class="menu-drawer-item" href="journal">Journal</a><a class="menu-drawer-item" href="our-story.html">Our Story</a><a class="menu-drawer-item" href="client-care.html">Client Care</a><a class="menu-drawer-item" href="tryon.html">AR Try-On</a>
+    <a class="menu-drawer-item" href="index.html">Home</a><a class="menu-drawer-item active" href="belanja.html">Shop</a><a class="menu-drawer-item" href="mixmatch.html">Mix and Match</a><a class="menu-drawer-item" href="artikel.html">Journal</a><a class="menu-drawer-item" href="our-story.html">Our Story</a><a class="menu-drawer-item" href="client-care.html">Client Care</a><a class="menu-drawer-item" href="tryon.html">AR Try-On</a>
   </nav>
 
 <script>

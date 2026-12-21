@@ -213,7 +213,7 @@
 
   @keyframes wishPulse { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
   .wish-fly { position: fixed; z-index: 320; pointer-events: none; color: #C9A96A; font-size: 24px; line-height: 1; text-shadow: 0 4px 14px rgba(0,0,0,0.35); }
-  .wish-pill { position: fixed; left: 50%; top: 84px; z-index: 321; transform: translate(-50%, -14px); background: rgba(250,247,242,0.97); border: 1px solid rgba(185,151,91,0.7); border-radius: 999px; padding: 10px 22px; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; color: #111111; box-shadow: 0 18px 44px rgba(0,0,0,0.28); opacity: 0; pointer-events: none; transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1); white-space: normal; text-align: center; line-height: 1.45; max-width: calc(100vw - 32px); }
+  .wish-pill { position: fixed; left: 50%; top: 84px; z-index: 321; transform: translate(-50%, -14px); background: rgba(250,247,242,0.97); border: 1px solid rgba(185,151,91,0.7); border-radius: 999px; padding: 10px 22px; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; color: #111111; box-shadow: 0 18px 44px rgba(0,0,0,0.28); opacity: 0; pointer-events: none; transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1); white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
   .wish-pill.show { opacity: 1; transform: translate(-50%, 0); }
   .wish-pill b { color: #B9975B; font-weight: normal; }
   .wishlist-backdrop { position: fixed; inset: 0; z-index: 240; background: rgba(17,17,17,0.42); opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
@@ -342,7 +342,7 @@
   html.js-reveal .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.75s ease var(--rd, 0s), transform 0.75s cubic-bezier(0.22,1,0.36,1) var(--rd, 0s); }
   html.js-reveal .reveal.visible { opacity: 1; transform: translateY(0); }
   .marquee { overflow: hidden; white-space: nowrap; border-top: 1px solid rgba(185,151,91,0.45); border-bottom: 1px solid rgba(185,151,91,0.45); padding: 16px 0; margin: 10px 0 54px; }
-  .marquee-track { display: inline-block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(19px, 2.6vw, 27px); letter-spacing: 0.34em; text-transform: uppercase; color: var(--black); animation: marqueeGo 60s linear infinite; will-change: transform; }
+  .marquee-track { display: inline-block; font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(19px, 2.6vw, 27px); letter-spacing: 0.34em; text-transform: uppercase; color: var(--black); animation: marqueeGo 36s linear infinite; will-change: transform; }
   .marquee:hover .marquee-track { animation-play-state: paused; }
   .marquee-track .dia { color: var(--gold); font-size: 0.55em; vertical-align: 0.35em; padding: 0 0.9em; }
   @keyframes marqueeGo { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -383,9 +383,6 @@
   .footer-top { padding-right: 36px; box-sizing: border-box; }
   .footer-top-right { flex-shrink: 0; }
   @media (max-width: 768px) { .footer-top { padding-right: 28px; } }
-
-  /* Paket bersih-bersih: media loading ivory, bukan abu/hitam. */
-  .journal-card img, .look-card img, .shop-photo, .shop-detail-photo, .shop-suggest-photo, .pillar img, .collage img { background-color: #F4EFE8; }
 </style>
 </head>
 <body>
@@ -393,13 +390,13 @@
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu"><span class="burger"><span></span><span></span><span></span></span><span>Menu</span></button>
     <a class="page-header-brand" href="index.html"><svg class="logo-crown" viewBox="0 0 48 30" aria-hidden="true"><circle cx="7" cy="6" r="1.8" fill="currentColor"/><circle cx="24" cy="3.5" r="2" fill="currentColor"/><circle cx="41" cy="6" r="1.8" fill="currentColor"/><path d="M7 10 L15 17 L24 7 L33 17 L41 10 L38.5 23 L9.5 23 Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="22.8" y="16.8" width="2.4" height="2.4" transform="rotate(45 24 18)" fill="currentColor"/><path d="M9.5 26.5 H38.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>MAISON REINE</span></a>
     <div class="page-header-right">
-      <button class="wishlist-menu" id="wishlistBtn" type="button" aria-label="Open wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.3-1.18C5.9 15.1 3 12.28 3 8.9 3 6.2 5.05 4.2 7.6 4.2c1.72 0 3.37.9 4.4 2.3 1.03-1.4 2.68-2.3 4.4-2.3C18.95 4.2 21 6.2 21 8.9c0 3.38-2.9 6.2-7.7 10.42L12 20.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="wishlist-count" id="headerWishlist">0</span></button><button class="search-icon" id="searchBtn" type="button" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15.3 15.3 L21 21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><a class="bag-icon" id="bagBtn" href="shop?tas=1" aria-label="Open shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="bag-count" id="headerCart">0</span></a>
+      <button class="wishlist-menu" id="wishlistBtn" type="button" aria-label="Open wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.3-1.18C5.9 15.1 3 12.28 3 8.9 3 6.2 5.05 4.2 7.6 4.2c1.72 0 3.37.9 4.4 2.3 1.03-1.4 2.68-2.3 4.4-2.3C18.95 4.2 21 6.2 21 8.9c0 3.38-2.9 6.2-7.7 10.42L12 20.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="wishlist-count" id="headerWishlist">0</span></button><button class="search-icon" id="searchBtn" type="button" aria-label="Search products"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M15.3 15.3 L21 21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><a class="bag-icon" id="bagBtn" href="belanja.html?tas=1" aria-label="Open shopping bag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg><span class="bag-count" id="headerCart">0</span></a>
     </div>
   </header>
 
   <main>
     <section class="story-hero">
-      <img src="assets/red-carpet.webp" alt="Maison Reine evening elegance" loading="lazy" decoding="async">
+      <img src="assets/red-carpet.webp" alt="Maison Reine evening elegance">
       <div class="story-hero-text">
         <p class="eyebrow">About Us</p>
         <h1>Our Story</h1>
@@ -420,11 +417,11 @@
           <p>We grew up admiring two very different worlds. On one side, the restraint of old money style, where quality speaks softly and nothing is ever excessive. On the other, the gentle beauty of Japanese aesthetics, where stillness, balance, and craftsmanship are treated as a form of respect. Between them, we found the poise of European tailoring, the way a clean line and a considered detail can say more than any slogan.</p>
           <p>Maison Reine is where these worlds meet. It is our answer to a wardrobe that feels calm, graceful, and made to be kept.</p>
         </div>
-        <div class="split-media"><img src="assets/migrasi/ivory-tweed-cropped-blazer.webp" alt="Ivory tailored blazer by Maison Reine" loading="lazy" decoding="async"></div>
+        <div class="split-media"><img src="assets/migrasi/ivory-tweed-cropped-blazer.webp" alt="Ivory tailored blazer by Maison Reine"></div>
       </section>
       <section class="split chapter">
         <span class="chapter-num" aria-hidden="true">02</span>
-        <div class="split-media"><img src="assets/migrasi/crimson-peony-kimono-dress.webp" alt="Crimson Peony Kimono Dress by Maison Reine" loading="lazy" decoding="async"></div>
+        <div class="split-media"><img src="assets/migrasi/crimson-peony-kimono-dress.webp" alt="Crimson Peony Kimono Dress by Maison Reine"></div>
         <div class="body-text">
           <p class="eyebrow">East and West</p>
           <h2 class="section-h">Where Kyoto Meets Paris</h2>
@@ -439,38 +436,38 @@
           <p class="body-text" style="max-width:680px;margin:0 auto">Maison Reine is a modest fashion house for women who value refinement over noise. Our world is built around six collection lines: Atelier, Muse, and Voyage, alongside Signature, Exclusive, and Japanese.</p>
         </div>
         <div class="pillars">
-          <a class="pillar" href="shop?collection=Atelier">
-            <div class="pillar-photo"><img src="assets/ring-model/bordeaux-pleated-gown.webp" alt="Atelier collection by Maison Reine" loading="lazy" decoding="async"></div>
+          <a class="pillar" href="belanja.html?collection=Atelier">
+            <div class="pillar-photo"><img src="assets/ring-model/bordeaux-pleated-gown.webp" alt="Atelier collection by Maison Reine"></div>
             <div class="pillar-body"><span class="pillar-num">01</span><h3>Atelier</h3>
             <p>Statement eveningwear and structured tailoring, rich velvets, pleated gowns, and atelier cuts made for milestone evenings.</p>
             <span class="pillar-hint">View collection &rarr;</span></div>
           </a>
-          <a class="pillar" href="shop?collection=Muse">
-            <div class="pillar-photo"><img src="assets/migrasi/ivory-satin-bow-blouse.webp" alt="Muse collection by Maison Reine" loading="lazy" decoding="async"></div>
+          <a class="pillar" href="belanja.html?collection=Muse">
+            <div class="pillar-photo"><img src="assets/migrasi/ivory-satin-bow-blouse.webp" alt="Muse collection by Maison Reine"></div>
             <div class="pillar-body"><span class="pillar-num">02</span><h3>Muse</h3>
             <p>Soft daily luxury in ivory and blush, fluid blouses, silk scarves, and gentle silhouettes for everyday sophistication.</p>
             <span class="pillar-hint">View collection &rarr;</span></div>
           </a>
-          <a class="pillar" href="shop?collection=Voyage">
-            <div class="pillar-photo"><img src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Voyage collection by Maison Reine" loading="lazy" decoding="async"></div>
+          <a class="pillar" href="belanja.html?collection=Voyage">
+            <div class="pillar-photo"><img src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Voyage collection by Maison Reine"></div>
             <div class="pillar-body"><span class="pillar-num">03</span><h3>Voyage</h3>
             <p>Silhouettes inspired by oriental poetry, modern kimono and cheongsam cuts, and graceful floral palettes that travel well.</p>
             <span class="pillar-hint">View collection &rarr;</span></div>
           </a>
-          <a class="pillar" href="shop?collection=Signature">
-            <div class="pillar-photo"><img src="assets/migrasi/noir-elegance-dress.webp" alt="Signature collection by Maison Reine" loading="lazy" decoding="async"></div>
+          <a class="pillar" href="belanja.html?collection=Signature">
+            <div class="pillar-photo"><img src="assets/migrasi/noir-elegance-dress.webp" alt="Signature collection by Maison Reine"></div>
             <div class="pillar-body"><span class="pillar-num">04</span><h3>Signature</h3>
             <p>Timeless house signatures, tailored blazers, classic shirts, pleated skirts, and silk scarves made to anchor a wardrobe. 24 pieces.</p>
             <span class="pillar-hint">View collection &rarr;</span></div>
           </a>
-          <a class="pillar" href="shop?collection=Exclusive">
-            <div class="pillar-photo"><img src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Exclusive collection by Maison Reine" loading="lazy" decoding="async"></div>
+          <a class="pillar" href="belanja.html?collection=Exclusive">
+            <div class="pillar-photo"><img src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Exclusive collection by Maison Reine"></div>
             <div class="pillar-body"><span class="pillar-num">05</span><h3>Exclusive</h3>
             <p>Occasion pieces with couture detail, embellished gowns, sculpted blouses, and refined statement silhouettes. 30 pieces.</p>
             <span class="pillar-hint">View collection &rarr;</span></div>
           </a>
-          <a class="pillar" href="shop?collection=Japanese">
-            <div class="pillar-photo"><img src="assets/migrasi/sakura-harmony-kimono.webp" alt="Japanese collection by Maison Reine" loading="lazy" decoding="async"></div>
+          <a class="pillar" href="belanja.html?collection=Japanese">
+            <div class="pillar-photo"><img src="assets/migrasi/sakura-harmony-kimono.webp" alt="Japanese collection by Maison Reine"></div>
             <div class="pillar-body"><span class="pillar-num">06</span><h3>Japanese</h3>
             <p>Kimono silhouettes, sakura motifs, and silk scarves shaped by Japanese stillness, balance, and craft. 11 pieces.</p>
             <span class="pillar-hint">View collection &rarr;</span></div>
@@ -488,8 +485,8 @@
         <p><em>Take your time. Look closely. Choose slowly. Welcome to Maison Reine.</em></p>
       </section>
       <div class="cta-row">
-        <a class="btn-line btn-solid" href="shop">Explore the Collection</a>
-        <a class="btn-line" href="journal">Read The Journal</a>
+        <a class="btn-line btn-solid" href="belanja.html">Explore the Collection</a>
+        <a class="btn-line" href="artikel.html">Read The Journal</a>
       </div>
     </div>
   </main>
@@ -498,12 +495,12 @@
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-top-group footer-top-left">
-          <a href="shop?collection=Atelier">Atelier</a>
-          <a href="shop?collection=Muse">Muse</a>
-          <a href="shop?collection=Voyage">Voyage</a>
-          <a href="shop?collection=Signature">Signature</a>
-          <a href="shop?collection=Exclusive">Exclusive</a>
-          <a href="shop?collection=Japanese">Japanese</a>
+          <a href="belanja.html?collection=Atelier">Atelier</a>
+          <a href="belanja.html?collection=Muse">Muse</a>
+          <a href="belanja.html?collection=Voyage">Voyage</a>
+          <a href="belanja.html?collection=Signature">Signature</a>
+          <a href="belanja.html?collection=Exclusive">Exclusive</a>
+          <a href="belanja.html?collection=Japanese">Japanese</a>
         </div>
         <div class="footer-top-group footer-top-right">
           <a href="https://www.instagram.com/anisafazh_?dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a>
@@ -514,9 +511,9 @@
       <div class="footer-line" aria-hidden="true"></div>
       <div class="footer-menu">
         <a href="index.html">Home</a>
-        <a href="shop">Shop</a>
+        <a href="belanja.html">Shop</a>
         <a href="mixmatch.html">Mix and Match</a>
-        <a href="journal">Journal</a>
+        <a href="artikel.html">Journal</a>
         <a href="our-story.html">Our Story</a>
         <a href="client-care.html">Client Care</a>
         <a href="tryon.html">AR Try-On</a>
@@ -551,7 +548,7 @@
   var panel = document.getElementById("searchPanel");
   var closeBtn = document.getElementById("searchClose");
   if (!btn || !overlay || !input || !panel) return;
-  var isBelanja = /\/(belanja\.html|shop\/?)$/.test(window.location.pathname);
+  var isBelanja = /belanja\.html/.test(window.location.pathname);
   var lastResults = [];
   var activeIdx = -1;
 
@@ -579,7 +576,7 @@
     }
     panel.innerHTML = lastResults.map(function(p, i) {
       return '<button class="search-result' + (i === activeIdx ? ' active' : '') + '" type="button" data-name="' + esc(p.name) + '">' +
-        '<img src="' + esc(p.photo) + '" alt="" loading="lazy" decoding="async">' +
+        '<img src="' + esc(p.photo) + '" alt="">' +
         '<span><span class="search-result-name">' + esc(p.name) + '</span>' +
         '<span class="search-result-meta">' + esc(p.collection) + '</span></span>' +
         '<span class="search-result-price">' + esc(p.price) + '</span></button>';
@@ -594,7 +591,7 @@
       closeSearch(true);
       setTimeout(function() { openShopDetail(name); }, 120);
     } else {
-      window.location.href = "shop?produk=" + encodeURIComponent(name);
+      window.location.href = "belanja.html?produk=" + encodeURIComponent(name);
     }
   }
   function openSearch() {
@@ -666,7 +663,7 @@
   var titleEl = document.getElementById("wishlistTitle");
   var pill = document.getElementById("wishPill");
   if (!btn || !drawer) return;
-  var isBelanja = /\/(belanja\.html|shop\/?)$/.test(window.location.pathname);
+  var isBelanja = /belanja\.html/.test(window.location.pathname);
   var pillTimer = null;
   function getList() { try { return JSON.parse(localStorage.getItem("maison-reine-wishlist") || "[]"); } catch (e) { return []; } }
   function saveList(list) { try { localStorage.setItem("maison-reine-wishlist", JSON.stringify(list)); } catch (e) {} }
@@ -688,7 +685,7 @@
     itemsEl.innerHTML = list.map(function(name) {
       var p = findProduct(name) || { name: name, collection: "", price: "", photo: "" };
       return '<div class="wishlist-item" role="button" tabindex="0" data-name="' + esc(p.name) + '">' +
-        (p.photo ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy" decoding="async">' : '') +
+        (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : '') +
         '<span><span class="wishlist-item-name">' + esc(p.name) + '</span>' +
         (p.collection ? '<span class="wishlist-item-meta">' + esc(p.collection) + '</span>' : '') +
         (p.price ? '<span class="wishlist-item-price">' + esc(p.price) + '</span>' : '') + '</span>' +
@@ -701,7 +698,7 @@
         closeDrawer();
         if (isBelanja && typeof openShopDetail === "function") setTimeout(function() { openShopDetail(name); }, 150);
         else if (typeof openShopDetail === "function" && findProduct(name) && catalog.indexOf(findProduct(name)) >= 65) setTimeout(function() { openShopDetail(name); }, 150);
-        else window.location.href = "shop?produk=" + encodeURIComponent(name);
+        else window.location.href = "belanja.html?produk=" + encodeURIComponent(name);
       });
     });
     itemsEl.querySelectorAll("[data-remove]").forEach(function(x) {
@@ -792,7 +789,7 @@
   <nav class="menu-drawer" id="menuDrawer" aria-label="Menu Maison Reine" aria-hidden="true">
     <button class="menu-drawer-close" id="menuDrawerClose" type="button" aria-label="Close menu">&times;</button>
     <p class="menu-drawer-title">Maison Reine</p>
-    <a class="menu-drawer-item" href="index.html">Home</a><a class="menu-drawer-item" href="shop">Shop</a><a class="menu-drawer-item" href="mixmatch.html">Mix and Match</a><a class="menu-drawer-item" href="journal">Journal</a><a class="menu-drawer-item active" href="our-story.html">Our Story</a><a class="menu-drawer-item" href="client-care.html">Client Care</a><a class="menu-drawer-item" href="tryon.html">AR Try-On</a>
+    <a class="menu-drawer-item" href="index.html">Home</a><a class="menu-drawer-item" href="belanja.html">Shop</a><a class="menu-drawer-item" href="mixmatch.html">Mix and Match</a><a class="menu-drawer-item" href="artikel.html">Journal</a><a class="menu-drawer-item active" href="our-story.html">Our Story</a><a class="menu-drawer-item" href="client-care.html">Client Care</a><a class="menu-drawer-item" href="tryon.html">AR Try-On</a>
   </nav>
 
 <script>

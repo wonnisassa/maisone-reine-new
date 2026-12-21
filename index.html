@@ -1401,8 +1401,8 @@
   }
   .checkout-item.reveal { transform-origin: left center; }
   @keyframes checkoutReveal {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; filter: blur(14px); transform: scale(1.28) translateY(12px); }
+    to { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); }
   }
   @media (prefers-reduced-motion: reduce) {
     .checkout-drawer.animate-in .reveal { animation: none; }
@@ -1721,15 +1721,15 @@
     margin: 44px 0;
   }
   .quote-line { display: block; }
-  .quote-reveal { opacity: 0.35; }
+  .quote-reveal { opacity: 0; }
   .quote-section.visible .quote-reveal,
   .photo-section.visible .quote-reveal {
     animation: quoteReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-delay: var(--d, 0s);
   }
   @keyframes quoteReveal {
-    from { opacity: 0.35; transform: translateY(14px); }
-    to { opacity: 1; transform: translateY(0); }
+    from { opacity: 0; filter: blur(14px); transform: scale(1.16) translateY(16px); }
+    to { opacity: 1; filter: blur(0); transform: scale(1) translateY(0); }
   }
   @media (max-width: 768px) {
     .quote-section { min-height: 60vh; padding: 70px 22px; }
@@ -2014,7 +2014,7 @@
 
   @keyframes wishPulse { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
   .wish-fly { position: fixed; z-index: 320; pointer-events: none; color: #C9A96A; font-size: 24px; line-height: 1; text-shadow: 0 4px 14px rgba(0,0,0,0.35); }
-  .wish-pill { position: fixed; left: 50%; top: 84px; z-index: 321; transform: translate(-50%, -14px); background: rgba(250,247,242,0.97); border: 1px solid rgba(185,151,91,0.7); border-radius: 999px; padding: 10px 22px; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; color: #111111; box-shadow: 0 18px 44px rgba(0,0,0,0.28); opacity: 0; pointer-events: none; transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1); white-space: normal; text-align: center; line-height: 1.45; max-width: calc(100vw - 32px); }
+  .wish-pill { position: fixed; left: 50%; top: 84px; z-index: 321; transform: translate(-50%, -14px); background: rgba(250,247,242,0.97); border: 1px solid rgba(185,151,91,0.7); border-radius: 999px; padding: 10px 22px; font-family: Georgia, 'Times New Roman', serif; font-size: 15px; color: #111111; box-shadow: 0 18px 44px rgba(0,0,0,0.28); opacity: 0; pointer-events: none; transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1); white-space: nowrap; max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
   .wish-pill.show { opacity: 1; transform: translate(-50%, 0); }
   .wish-pill b { color: #B9975B; font-weight: normal; }
   .wishlist-backdrop { position: fixed; inset: 0; z-index: 240; background: rgba(17,17,17,0.42); opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
@@ -2292,7 +2292,7 @@
   .headline-block { display: flex; flex-direction: column; align-items: center; }
   .card, .banner-carousel, .banner-preview, .photo-section, .creations-thumb, .shop-card-photo, .feature-mannequin-stage { background-color: #F4EFE8; }
   .product-caption, .shop-card-caption { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; gap: 2px; padding: 12px 56px 12px 16px; background: rgba(250,247,242,0.94); border-top: 1px solid rgba(185,151,91,0.45); text-align: left; pointer-events: none; }
-  .product-caption-name, .shop-card-caption-name { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.25; color: #111111; display: block; overflow: visible; overflow-wrap: break-word; }
+  .product-caption-name, .shop-card-caption-name { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.25; color: #111111; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .product-caption-price, .shop-card-caption-price { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--gold); }
   .shop-grid.mosaic .shop-love { bottom: auto; top: 12px; }
   .ring { padding-top: 104px; }
@@ -2327,82 +2327,8 @@
     .subheadline { white-space: nowrap; letter-spacing: 0.22em; font-size: 9.5px; }
     .hero-products { white-space: nowrap; font-size: 11.5px; }
   }
-
-  /* Paket bersih-bersih 2026-12-21: warna jujur satu colourway. */
-  .shop-colour-picker { margin: 0 0 12px; }
-  .shop-colour-btn { display: inline-flex; align-items: center; gap: 9px; cursor: default; }
-  .shop-colour-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(185,151,91,0.7); background: #FAF7F2; flex-shrink: 0; }
-  .shop-colour-note { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: var(--taupe); margin: 8px 0 0; }
-
-  /* Paket bersih-bersih 2026-12-21: katalog bebas tabrakan logo, kartu besar
-     nama dan harga masuk layar pertama, media ivory. */
-  .shop { padding-top: 118px; }
-  /* Caption kedua kartu besar harus masuk satu layar bersama gridnya:
-     foto dibatasi 44dvh supaya kartu kanan yang membentang dua baris
-     tidak mendorong nama dan harganya jauh ke bawah caption kiri,
-     dan banner frame dibatasi supaya grid lebih cepat masuk layar. */
-  .new-arrivals-frame, .discover-frame { max-height: 62dvh; }
-  .new-arrivals-grid .product-photo img, .discover-grid .product-photo img { max-height: 44dvh; }
-  .new-arrivals-grid .product-card:nth-child(3) .product-photo img,
-  .discover-grid .look-card:nth-child(1) .product-photo img { max-height: 44dvh; }
-  /* Di desktop caption kartu besar jadi label di kiri atas foto, supaya
-     nama dan harga kartu kiri dan kanan sama-sama terlihat di layar
-     pertama section, tidak menunggu gulir sampai bawah foto tinggi. */
-  @media (min-width: 769px) {
-    .new-arrivals-grid .product-caption, .discover-grid .product-caption {
-      top: 14px; bottom: auto; left: 14px; right: auto;
-      max-width: calc(100% - 28px); box-sizing: border-box;
-      padding: 10px 16px; border: 1px solid rgba(185,151,91,0.55);
-    }
-  }
-  .creations-caption { margin: 14px auto 0; display: inline-flex; flex-direction: column; gap: 2px; padding: 10px 22px; background: rgba(250,247,242,0.94); border: 1px solid rgba(185,151,91,0.5); border-radius: 3px; color: #111111; }
-  .creations-caption-name { font-family: Georgia, 'Times New Roman', serif; font-size: 16px; line-height: 1.3; overflow-wrap: break-word; }
-  .creations-caption-price { font-family: Arial, Helvetica, sans-serif; font-size: 14px; color: var(--gold); }
-  .product-photo, .shop-photo, .gift-result-photo, .creations, .gift { background-color: #F4EFE8; }
-  @media (max-width: 768px) {
-    .shop { padding-top: 96px; }
-    .new-arrivals-grid .product-photo img, .discover-grid .product-photo img { max-height: 52dvh; }
-    .creations-caption { max-width: calc(100vw - 48px); box-sizing: border-box; }
-  }
-
-  /* Perbaikan hero 2026-12-21: hero responsif terhadap tinggi layar.
-     Pada layar laptop pendek, carousel, judul, dan jarak menyusut
-     supaya tombol Shop the Collection selalu terlihat utuh tanpa
-     scroll. Layar tinggi tidak berubah. */
-  @media (min-width: 769px) and (max-height: 860px) {
-    .hero { padding: 88px 24px 18px; }
-    .stage { height: 158px; }
-    .card { width: 80px; height: 108px; margin-left: -40px; margin-top: -54px; }
-    .headline-block { margin-top: 18px; }
-    .hero .headline-block::before { margin-bottom: 10px; }
-    .hero h1 { font-size: clamp(34px, min(4vw, 7svh), 52px); }
-    .subheadline { margin-top: 12px; }
-    .hero-products { margin-top: 10px; }
-    .hero-cta { margin-top: 14px; padding: 12px 30px; }
-  }
-  @media (min-width: 769px) and (max-height: 700px) {
-    .hero { padding: 76px 24px 14px; }
-    .stage { height: 126px; }
-    .card { width: 68px; height: 92px; margin-left: -34px; margin-top: -46px; }
-    .headline-block { margin-top: 12px; }
-    .hero .headline-block::before { margin-bottom: 8px; }
-    .hero h1 { font-size: clamp(30px, min(3.6vw, 6.4svh), 44px); }
-    .subheadline { margin-top: 9px; }
-    .hero-products { margin-top: 8px; }
-    .hero-cta { margin-top: 11px; padding: 11px 28px; }
-  }
-  @media (max-width: 768px) and (max-height: 740px) {
-    .hero { padding: 80px 16px 16px; }
-    .carousel { margin-top: 14px; }
-    .stage { height: 128px; }
-    .headline-block { margin-top: 16px; }
-    .hero h1 { font-size: 27px; }
-    .subheadline { margin-top: 10px; }
-    .hero-products { margin-top: 8px; }
-    .hero-cta { margin-top: 12px; }
-  }
 </style>
-  <link rel="preload" as="image" fetchpriority="high" href="assets/hero-video/hero-look-4.jpg">
+  <link rel="preload" as="image" href="assets/hero-video/hero-look-4.jpg">
   <link rel="preload" as="image" href="assets/hero-video/hero-look-3.jpg">
   <link rel="preload" as="image" href="assets/hero-video/hero-look-5.jpg">
 </head>
@@ -2430,7 +2356,7 @@
       <h1>Where ideas become endless<br>possibilities</h1>
       <p class="subheadline">Welcome to the Maison Reine Boutique</p>
       <p class="hero-products">Blazers, dresses, gowns, kimonos, and scarves</p>
-      <a class="hero-cta" href="shop">Shop the Collection</a>
+      <a class="hero-cta" href="belanja.html">Shop the Collection</a>
     </div>
 
     <div class="spacer"></div>
@@ -2456,21 +2382,21 @@
       <div class="new-arrivals-grid">
         <article class="product-card" data-product="Ivory Crystal-Embellished Asymmetrical Gown" data-price="Rp1.000.000" data-collection="Atelier" tabindex="0">
           <div class="product-photo">
-            <img src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Ivory Crystal-Embellished Asymmetrical Gown" loading="lazy" decoding="async">
+            <img src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Ivory Crystal-Embellished Asymmetrical Gown">
             <button class="wishlist-btn" data-product="Ivory Crystal-Embellished Asymmetrical Gown" aria-label="Add Ivory Crystal-Embellished Asymmetrical Gown to Wishlist">&#9825;</button>
             <span class="product-caption"><span class="product-caption-name">Ivory Crystal-Embellished Asymmetrical Gown</span><span class="product-caption-price">Rp1.000.000</span></span>
           </div>
         </article>
         <article class="product-card" data-product="Winter Rose Cape Dress" data-price="Rp900.000" data-collection="Voyage" tabindex="0">
           <div class="product-photo">
-            <img src="assets/migrasi/winter-rose-cape-dress.webp" alt="Winter Rose Cape Dress" loading="lazy" decoding="async">
+            <img src="assets/migrasi/winter-rose-cape-dress.webp" alt="Winter Rose Cape Dress">
             <button class="wishlist-btn" data-product="Winter Rose Cape Dress" aria-label="Add Winter Rose Cape Dress to Wishlist">&#9825;</button>
             <span class="product-caption"><span class="product-caption-name">Winter Rose Cape Dress</span><span class="product-caption-price">Rp900.000</span></span>
           </div>
         </article>
         <article class="product-card" data-product="Ivory Wisteria Kimono" data-price="Rp800.000" data-collection="Voyage" tabindex="0">
           <div class="product-photo">
-            <img src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Ivory Wisteria Kimono" loading="lazy" decoding="async">
+            <img src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Ivory Wisteria Kimono">
             <button class="wishlist-btn" data-product="Ivory Wisteria Kimono" aria-label="Add Ivory Wisteria Kimono to Wishlist">&#9825;</button>
             <span class="product-caption"><span class="product-caption-name">Ivory Wisteria Kimono</span><span class="product-caption-price">Rp800.000</span></span>
           </div>
@@ -2503,21 +2429,21 @@
       <div class="discover-grid">
         <article class="product-card look-card" data-look="Ivory Couture Floral Draped Blouse" data-items="Ivory Couture Floral Draped Blouse" tabindex="0">
           <div class="product-photo">
-            <img src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt="Ivory Couture Floral Draped Blouse" loading="lazy" decoding="async">
+            <img src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt="Ivory Couture Floral Draped Blouse">
             <button class="wishlist-btn" data-product="Ivory Couture Floral Draped Blouse" aria-label="Add Ivory Couture Floral Draped Blouse to Wishlist">&#9825;</button>
             <span class="product-caption"><span class="product-caption-name">Ivory Couture Floral Draped Blouse</span><span class="product-caption-price">Rp650.000</span></span>
           </div>
         </article>
         <article class="product-card look-card" data-look="Blush Ruffle Corset Dress" data-items="Blush Ruffle Corset Dress" tabindex="0">
           <div class="product-photo">
-            <img src="assets/migrasi/blush-ruffle-corset-dress.webp" alt="Blush Ruffle Corset Dress" loading="lazy" decoding="async">
+            <img src="assets/migrasi/blush-ruffle-corset-dress.webp" alt="Blush Ruffle Corset Dress">
             <button class="wishlist-btn" data-product="Blush Ruffle Corset Dress" aria-label="Add Blush Ruffle Corset Dress to Wishlist">&#9825;</button>
             <span class="product-caption"><span class="product-caption-name">Blush Ruffle Corset Dress</span><span class="product-caption-price">Rp950.000</span></span>
           </div>
         </article>
         <article class="product-card look-card" data-look="Ivory Bouclé Blazer with Gold Buttons" data-items="Ivory Bouclé Blazer with Gold Buttons" tabindex="0">
           <div class="product-photo">
-            <img src="assets/migrasi/ivory-boucle-blazer-gold-buttons.webp" alt="Ivory Bouclé Blazer with Gold Buttons" loading="lazy" decoding="async">
+            <img src="assets/migrasi/ivory-boucle-blazer-gold-buttons.webp" alt="Ivory Bouclé Blazer with Gold Buttons">
             <button class="wishlist-btn" data-product="Ivory Bouclé Blazer with Gold Buttons" aria-label="Add Ivory Bouclé Blazer with Gold Buttons to Wishlist">&#9825;</button>
             <span class="product-caption"><span class="product-caption-name">Ivory Bouclé Blazer with Gold Buttons</span><span class="product-caption-price">Rp900.000</span></span>
           </div>
@@ -2557,7 +2483,7 @@
     </div>
     <div class="feature-banner-visual">
       <div class="feature-mannequin-stage">
-        <img src="assets/feature/mixmatch-mannequin.webp" alt="Mannequin wearing an Ivory Tweed Cropped Blazer and Luna Flow Skirt" loading="lazy" decoding="async">
+        <img src="assets/feature/mixmatch-mannequin.webp" alt="Mannequin wearing an Ivory Tweed Cropped Blazer and Luna Flow Skirt">
         <div class="feature-outfit-total">Your Outfit · Rp1.200.000</div>
       </div>
     </div>
@@ -2565,21 +2491,20 @@
 
   <div class="creations-dwell">
   <section class="creations" id="creations" aria-label="Creations for the Holidays Maison Reine">
-    <img class="creations-bg" id="creationsBg" src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Creations for the Holidays, Ivory Wisteria Kimono" loading="lazy" decoding="async">
-    <img class="creations-bg creations-bg-next" id="creationsBgNext" src="" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    <img class="creations-bg" id="creationsBg" src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Creations for the Holidays, Ivory Wisteria Kimono">
+    <img class="creations-bg creations-bg-next" id="creationsBgNext" src="" alt="" aria-hidden="true">
     <div class="creations-overlay"></div>
     <div class="creations-inner">
       <h2>Creations for the Holidays</h2>
       <p class="creations-sub">A selection designed for the most special occasions.</p>
       <button class="creations-discover" id="creationsDiscover">Discover more</button>
       <div class="creations-thumbs">
-        <img class="creations-thumb" data-product="Ivory Crystal-Embellished Asymmetrical Gown" data-price="Rp1.000.000" src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Ivory Crystal-Embellished Asymmetrical Gown" tabindex="0" loading="lazy" decoding="async">
-        <img class="creations-thumb" data-product="Winter Rose Cape Dress" data-price="Rp900.000" src="assets/migrasi/winter-rose-cape-dress.webp" alt="Winter Rose Cape Dress" tabindex="0" loading="lazy" decoding="async">
-        <img class="creations-thumb active" data-product="Ivory Wisteria Kimono" data-price="Rp800.000" src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Ivory Wisteria Kimono" tabindex="0" loading="lazy" decoding="async">
-        <img class="creations-thumb" data-product="Ivory Couture Floral Draped Blouse" data-price="Rp650.000" src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt="Ivory Couture Floral Draped Blouse" tabindex="0" loading="lazy" decoding="async">
-        <img class="creations-thumb" data-product="Blush Ruffle Corset Dress" data-price="Rp950.000" src="assets/migrasi/blush-ruffle-corset-dress.webp" alt="Blush Ruffle Corset Dress" tabindex="0" loading="lazy" decoding="async">
+        <img class="creations-thumb" data-product="Ivory Crystal-Embellished Asymmetrical Gown" src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Ivory Crystal-Embellished Asymmetrical Gown" tabindex="0">
+        <img class="creations-thumb" data-product="Winter Rose Cape Dress" src="assets/migrasi/winter-rose-cape-dress.webp" alt="Winter Rose Cape Dress" tabindex="0">
+        <img class="creations-thumb active" data-product="Ivory Wisteria Kimono" src="assets/migrasi/ivory-wisteria-kimono.webp" alt="Ivory Wisteria Kimono" tabindex="0">
+        <img class="creations-thumb" data-product="Ivory Couture Floral Draped Blouse" src="assets/migrasi/ivory-couture-floral-draped-blouse.webp" alt="Ivory Couture Floral Draped Blouse" tabindex="0">
+        <img class="creations-thumb" data-product="Blush Ruffle Corset Dress" src="assets/migrasi/blush-ruffle-corset-dress.webp" alt="Blush Ruffle Corset Dress" tabindex="0">
       </div>
-      <p class="creations-caption" id="creationsCaption"><span class="creations-caption-name" id="creationsCaptionName">Ivory Wisteria Kimono</span><span class="creations-caption-price" id="creationsCaptionPrice">Rp800.000</span></p>
       <p class="creations-note" id="creationsNote"></p>
     </div>
   </section>
@@ -2592,7 +2517,7 @@
   </section>
 
   <section class="gift" id="gift" aria-label="Find the ideal gift Maison Reine">
-    <img class="gift-bg" id="giftBg" src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Find the ideal gift" loading="lazy" decoding="async">
+    <img class="gift-bg" id="giftBg" src="assets/migrasi/ivory-crystal-embellished-asymmetrical-gown.webp" alt="Find the ideal gift">
     <div class="gift-overlay"></div>
     <div class="gift-inner">
       <div id="giftPanel">
@@ -2627,7 +2552,7 @@
       <div class="feature-phone">
         <span class="feature-corner tl"></span><span class="feature-corner tr"></span><span class="feature-corner bl"></span><span class="feature-corner br"></span>
         <div class="feature-scan"></div>
-        <img src="assets/ar/noir-single-button-blazer.webp" alt="Noir Single-Button Blazer in the AR Try-On camera frame" loading="lazy" decoding="async">
+        <img src="assets/ar/noir-single-button-blazer.webp" alt="Noir Single-Button Blazer in the AR Try-On camera frame">
         <div class="feature-controls">Size adjustment<div class="feature-slider"></div>Take Photo</div>
       </div>
     </div>
@@ -2644,7 +2569,7 @@
   </section>
 
   <section class="photo-section" id="section10" aria-label="Step Into Elegance Maison Reine">
-    <img src="assets/red-carpet.webp" alt="Elegant steps on the red carpet Maison Reine" loading="lazy" decoding="async">
+    <img src="assets/red-carpet.webp" alt="Elegant steps on the red carpet Maison Reine">
     <div class="photo-section-text">
       <p class="photo-section-eyebrow quote-reveal" style="--d:.1s">Maison Reine</p>
       <h2 class="quote-reveal" style="--d:.3s">Step Into Elegance</h2>
@@ -2655,12 +2580,12 @@
     <div class="footer-inner">
       <div class="footer-top">
         <div class="footer-top-group footer-top-left">
-          <a href="shop?collection=Atelier">Atelier</a>
-          <a href="shop?collection=Muse">Muse</a>
-          <a href="shop?collection=Voyage">Voyage</a>
-          <a href="shop?collection=Signature">Signature</a>
-          <a href="shop?collection=Exclusive">Exclusive</a>
-          <a href="shop?collection=Japanese">Japanese</a>
+          <a href="belanja.html?collection=Atelier">Atelier</a>
+          <a href="belanja.html?collection=Muse">Muse</a>
+          <a href="belanja.html?collection=Voyage">Voyage</a>
+          <a href="belanja.html?collection=Signature">Signature</a>
+          <a href="belanja.html?collection=Exclusive">Exclusive</a>
+          <a href="belanja.html?collection=Japanese">Japanese</a>
         </div>
         <div class="footer-top-group footer-top-right">
           <a href="https://www.instagram.com/anisafazh_?dmpr=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">Instagram</a>
@@ -2690,7 +2615,7 @@
     <div class="shop-detail" role="dialog" aria-modal="true" aria-labelledby="shopDetailName">
       <button class="shop-detail-close" id="shopDetailClose" type="button" aria-label="Close">&times;</button>
             <div class="shop-detail-photo">
-        <img class="shop-detail-photo-img" id="shopDetailPhotoImg" src="" alt="" hidden loading="lazy" decoding="async">
+        <img class="shop-detail-photo-img" id="shopDetailPhotoImg" src="" alt="" hidden>
         <span class="shop-detail-photo-placeholder" id="shopDetailPhotoPlaceholder">
           <span class="shop-placeholder-mark" aria-hidden="true"></span>
           <span class="shop-detail-photo-name" id="shopDetailPhotoName"></span>
@@ -2731,11 +2656,6 @@
         <div class="shop-suggest-grid" id="shopSuggestGrid"></div>
         </div>
         <div class="shop-detail-footer">
-                <div class="shop-colour-picker">
-          <p class="shop-size-label">Colour <span class="shop-size-chosen" id="shopColourChosen">as shown</span></p>
-          <div class="shop-size-options"><button type="button" class="shop-size-btn shop-colour-btn selected" aria-pressed="true"><span class="shop-colour-swatch" id="shopColourSwatch" aria-hidden="true"></span><span id="shopColourName">As shown</span></button></div>
-          <p class="shop-colour-note">One colourway, exactly as pictured.</p>
-        </div>
         <div class="shop-size-picker" id="shopSizePicker">
           <p class="shop-size-label">Select size <span class="shop-size-chosen" id="shopSizeChosen"></span></p>
           <div class="shop-size-options" role="radiogroup" aria-label="Select size">
@@ -2779,7 +2699,7 @@
     <p class="checkout-title reveal" style="--d:.05s">My selection (<span id="checkoutCount">0</span>)</p>
     <div class="checkout-items" id="checkoutItems"></div>
     <div class="checkout-footer reveal" id="checkoutFooter">
-      <div class="checkout-total"><span>Subtotal</span><span id="checkoutTotal">Rp0</span></div>
+      <div class="checkout-total"><span>Subtotal</span><span id="checkoutTotal"></span></div>
       <a class="checkout-wa disabled" id="checkoutWa" aria-disabled="true" tabindex="-1" href="https://wa.me/62882007282358" target="_blank" rel="noopener"><span>Checkout via WhatsApp</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
       <p class="checkout-note">Checkout is via WhatsApp only. Payment and delivery are confirmed directly with Maison Reine.</p>
     </div>
@@ -3008,7 +2928,7 @@
   var hovering = false;
   function startAuto() {
     stopAuto();
-    timer = setInterval(function() { if (!dragging && !hovering) move(1); }, 7000);
+    timer = setInterval(function() { if (!dragging && !hovering) move(1); }, 4500);
   }
   function stopAuto() {
     if (timer) { clearInterval(timer); timer = null; }
@@ -3392,9 +3312,6 @@
       }
       try { localStorage.setItem("maison-reine-product", name); } catch (e) {}
       creationsNote.innerHTML = "<strong>" + name + "</strong> selected.<br>Click once more to view details.";
-      var capName = document.getElementById("creationsCaptionName"), capPrice = document.getElementById("creationsCaptionPrice");
-      if (capName) capName.textContent = name;
-      if (capPrice) capPrice.textContent = thumb.getAttribute("data-price") || "";
     }
     thumb.addEventListener("click", selectCreation);
     thumb.addEventListener("keydown", function(e) { if (e.key === "Enter") selectCreation(); });
@@ -3744,7 +3661,7 @@
       card.className = "shop-card " + mosaicAreas[i];
       card.tabIndex = 0;
       card.setAttribute("aria-label", p.name + ", " + p.price);
-      card.innerHTML = "<img class=\"shop-card-photo\" src=\"" + p.photo + "\" alt=\"" + p.name + "\" loading=\"lazy\" decoding=\"async\">" +
+      card.innerHTML = "<img class=\"shop-card-photo\" src=\"" + p.photo + "\" alt=\"" + p.name + "\" loading=\"lazy\">" +
         "<span class=\"shop-card-caption\"><span class=\"shop-card-caption-name\">" + p.name + "</span><span class=\"shop-card-caption-price\">" + p.price + "</span></span>";
       var love = document.createElement("button");
       love.className = "shop-love";
@@ -3863,7 +3780,7 @@
       card.className = "shop-suggest-card";
       card.tabIndex = 0;
       card.setAttribute("aria-label", s.name + ", " + s.price);
-      card.innerHTML = "<div class=\"shop-suggest-photo\"><img src=\"" + s.photo + "\" alt=\"" + s.name + "\" loading=\"lazy\" decoding=\"async\"></div>" +
+      card.innerHTML = "<div class=\"shop-suggest-photo\"><img src=\"" + s.photo + "\" alt=\"" + s.name + "\"></div>" +
         "<h4 class=\"shop-suggest-name\">" + s.name + "</h4>" +
         "<p class=\"shop-suggest-price\">" + s.price + "</p>";
       function openSug() { openShopDetail(s.name); }
@@ -3926,15 +3843,6 @@
     shopDetailPhotoName.textContent = p.name;
     shopDetailName.textContent = p.name;
     shopDetailPrice.textContent = p.price;
-    (function() {
-      var colourWords = [["ivory","#FAF7F2"],["noir","#111111"],["black","#111111"],["blush","#E8C4C4"],["rose","#D9A0A8"],["crimson","#8E2434"],["bordeaux","#5E2129"],["burgundy","#6E2233"],["emerald","#1F5C46"],["navy","#1E2A44"],["sky","#A9C6DE"],["champagne","#C9A96A"],["gold","#C9A96A"],["sakura","#F2C9D4"],["pastel","#EAD9E2"],["chocolate","#5A3A2A"],["brown","#7A5238"],["maroon","#5E2129"],["winter","#EDE8E0"],["midnight","#1B1E2B"],["crystal","#E8E4DA"]];
-      var lower = p.name.toLowerCase(), found = null;
-      for (var ci = 0; ci < colourWords.length; ci++) { if (lower.indexOf(colourWords[ci][0]) !== -1) { found = colourWords[ci]; break; } }
-      var sw = document.getElementById("shopColourSwatch"), cn = document.getElementById("shopColourName"), cc = document.getElementById("shopColourChosen");
-      if (sw) sw.style.background = found ? found[1] : "#FAF7F2";
-      if (cn) cn.textContent = found ? (found[0].charAt(0).toUpperCase() + found[0].slice(1) + ", as shown") : "As shown";
-      if (cc) cc.textContent = "as shown";
-    })();
     shopRenderSizePicker(p);
     if (p.collection) {
       shopDetailCollection.textContent = p.collection;
@@ -4094,13 +4002,13 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (key === "belanja") {
         closeMenuDrawer();
-        window.location.href = "shop";
+        window.location.href = "belanja.html";
       } else if (key === "mixmatch") {
         window.location.href = "mixmatch.html";
       } else if (key === "mixmatch") {
         window.location.href = "mixmatch.html";
       } else if (key === "artikel") {
-        window.location.href = "journal";
+        window.location.href = "artikel.html";
       } else if (key === "our-story") {
         window.location.href = "our-story.html";
       } else if (key === "client-care") {
@@ -4184,7 +4092,7 @@
       removeBtn.className = "checkout-remove";
       removeBtn.type = "button";
       removeBtn.innerHTML = checkoutTrashSvg;
-      removeBtn.setAttribute("aria-label", "Remove " + name + " from bag");
+      removeBtn.setAttribute("aria-label", "Hapus " + name + " from bag");
       removeBtn.addEventListener("click", function() {
         shopSaveCart(shopGetCart().filter(function(n) { return n !== name; }));
         renderCheckout();
@@ -4235,7 +4143,7 @@
         + '<p class="checkout-empty-text reveal" style="--d:.2s">The selection is empty</p>'
         + '<p class="checkout-empty-quote reveal" style="--d:.38s">&ldquo;The essence of beauty dwells at the heart of all things.&rdquo;</p>'
         + '</div>';
-      checkoutTotalEl.textContent = "Rp0";
+      checkoutTotalEl.textContent = "";
       checkoutWaEl.classList.add("disabled");
       checkoutWaEl.setAttribute("aria-disabled", "true");
       checkoutWaEl.setAttribute("tabindex", "-1");
@@ -4308,7 +4216,7 @@
   }
   function bannerAuto() {
     clearInterval(bannerTimer);
-    bannerTimer = setInterval(function() { bannerShow(bannerIndex + 1); }, 7000);
+    bannerTimer = setInterval(function() { bannerShow(bannerIndex + 1); }, 4500);
   }
   if (bannerSlides.length) {
     bannerPreviews.forEach(function(preview, j) {
@@ -4404,9 +4312,9 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else if (key === "belanja") {
         if (footerNote) footerNote.textContent = "";
-        window.location.href = "shop";
+        window.location.href = "belanja.html";
       } else if (key === "artikel") {
-        window.location.href = "journal";
+        window.location.href = "artikel.html";
       } else if (key === "our-story") {
         window.location.href = "our-story.html";
       } else if (key === "client-care") {
@@ -4563,7 +4471,7 @@
   var panel = document.getElementById("searchPanel");
   var closeBtn = document.getElementById("searchClose");
   if (!btn || !overlay || !input || !panel) return;
-  var isBelanja = /\/(belanja\.html|shop\/?)$/.test(window.location.pathname);
+  var isBelanja = /belanja\.html/.test(window.location.pathname);
   var lastResults = [];
   var activeIdx = -1;
 
@@ -4591,7 +4499,7 @@
     }
     panel.innerHTML = lastResults.map(function(p, i) {
       return '<button class="search-result' + (i === activeIdx ? ' active' : '') + '" type="button" data-name="' + esc(p.name) + '">' +
-        '<img src="' + esc(p.photo) + '" alt="" loading="lazy" decoding="async">' +
+        '<img src="' + esc(p.photo) + '" alt="">' +
         '<span><span class="search-result-name">' + esc(p.name) + '</span>' +
         '<span class="search-result-meta">' + esc(p.collection) + '</span></span>' +
         '<span class="search-result-price">' + esc(p.price) + '</span></button>';
@@ -4606,7 +4514,7 @@
       closeSearch(true);
       setTimeout(function() { openShopDetail(name); }, 120);
     } else {
-      window.location.href = "shop?produk=" + encodeURIComponent(name);
+      window.location.href = "belanja.html?produk=" + encodeURIComponent(name);
     }
   }
   function openSearch() {
@@ -4679,7 +4587,7 @@
   var titleEl = document.getElementById("wishlistTitle");
   var pill = document.getElementById("wishPill");
   if (!btn || !drawer) return;
-  var isBelanja = /\/(belanja\.html|shop\/?)$/.test(window.location.pathname);
+  var isBelanja = /belanja\.html/.test(window.location.pathname);
   var pillTimer = null;
   function getList() { try { return JSON.parse(localStorage.getItem("maison-reine-wishlist") || "[]"); } catch (e) { return []; } }
   function saveList(list) { try { localStorage.setItem("maison-reine-wishlist", JSON.stringify(list)); } catch (e) {} }
@@ -4701,7 +4609,7 @@
     itemsEl.innerHTML = list.map(function(name) {
       var p = findProduct(name) || { name: name, collection: "", price: "", photo: "" };
       return '<div class="wishlist-item" role="button" tabindex="0" data-name="' + esc(p.name) + '">' +
-        (p.photo ? '<img src="' + esc(p.photo) + '" alt="" loading="lazy" decoding="async">' : '') +
+        (p.photo ? '<img src="' + esc(p.photo) + '" alt="">' : '') +
         '<span><span class="wishlist-item-name">' + esc(p.name) + '</span>' +
         (p.collection ? '<span class="wishlist-item-meta">' + esc(p.collection) + '</span>' : '') +
         (p.price ? '<span class="wishlist-item-price">' + esc(p.price) + '</span>' : '') + '</span>' +
@@ -4714,7 +4622,7 @@
         closeDrawer();
         if (isBelanja && typeof openShopDetail === "function") setTimeout(function() { openShopDetail(name); }, 150);
         else if (typeof openShopDetail === "function" && findProduct(name) && catalog.indexOf(findProduct(name)) >= 65) setTimeout(function() { openShopDetail(name); }, 150);
-        else window.location.href = "shop?produk=" + encodeURIComponent(name);
+        else window.location.href = "belanja.html?produk=" + encodeURIComponent(name);
       });
     });
     itemsEl.querySelectorAll("[data-remove]").forEach(function(x) {
