@@ -4869,8 +4869,10 @@
   function go(n) {
     var next = Math.max(0, Math.min(panels.length - 1, n));
     if (next === index) { render(); return; }
+    var dari = index;
     index = next;
-    if (next > 0) panels[index].scrollTop = 0;
+    if (next === dari - 1) panels[index].scrollTop = panels[index].scrollHeight;
+    else if (next > 0) panels[index].scrollTop = 0;
     render();
   }
   window.maisonPagerGoTo = function(id) {
