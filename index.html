@@ -2767,13 +2767,14 @@
     var div = document.createElement("div");
     div.className = "card " + look.cls;
     var video = document.createElement("video");
-    video.src = look.src;
+    var ringan = window.matchMedia("(max-width: 768px)").matches || (navigator.connection && navigator.connection.saveData);
+    if (!ringan || idx === 3) video.src = look.src;
     video.poster = look.poster;
-    video.autoplay = true;
+    video.autoplay = !ringan || idx === 3;
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
-    video.preload = idx === 3 ? "auto" : "metadata";
+    video.preload = ringan && idx !== 3 ? "none" : (idx === 3 ? "auto" : "metadata");
     video.setAttribute("aria-label", look.title);
     video.draggable = false;
     div.appendChild(video);
@@ -4918,6 +4919,12 @@
   });
   render();
 })();
+</script>
+<script>
+  document.querySelectorAll("img").forEach(function(img, i) {
+    if (i > 2 && !img.hasAttribute("loading")) img.setAttribute("loading", "lazy");
+    img.setAttribute("decoding", "async");
+  });
 </script>
 </body>
 </html>
