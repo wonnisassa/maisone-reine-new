@@ -826,6 +826,26 @@
     .shop-detail-footer { padding: 14px 22px 18px; }
   }
 </style>
+
+<style>
+  /* Dua foto produk: awal produk saja background polos ivory, hover foto dipakai. */
+  .shop-photo, .product-photo, .shop-suggest-photo { position: relative; background: #FAF7F2; }
+  img.duo-a, img.duo-b { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+  img.duo-a { opacity: 1; object-position: center; z-index: 1; }
+  img.duo-b { opacity: 0; z-index: 0; }
+  .shop-card:hover img.duo-a, .shop-card:focus-visible img.duo-a,
+  .product-card:hover img.duo-a, .product-card:focus-visible img.duo-a,
+  .shop-suggest-card:hover img.duo-a, .shop-suggest-card:focus-visible img.duo-a { opacity: 0; }
+  .shop-card:hover img.duo-b, .shop-card:focus-visible img.duo-b,
+  .product-card:hover img.duo-b, .product-card:focus-visible img.duo-b,
+  .shop-suggest-card:hover img.duo-b, .shop-suggest-card:focus-visible img.duo-b { opacity: 1; }
+  .shop-detail-photo { position: relative; background: #FAF7F2; }
+  .shop-detail-photo img.duo-slide-b { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+  .shop-detail-photo.show-worn img.duo-slide-b { opacity: 1; }
+  .duo-dots { position: absolute; left: 0; right: 0; bottom: 14px; z-index: 5; display: flex; justify-content: center; gap: 8px; }
+  .duo-dots button { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #B9975B; background: rgba(250,247,242,0.85); padding: 0; cursor: pointer; }
+  .duo-dots button.on { background: #C9A96A; }
+</style>
 </head>
 <body>
   <header class="page-header">
@@ -2067,6 +2087,87 @@
   backdrop.addEventListener("click", closeMenu);
   document.getElementById("menuDrawerClose").addEventListener("click", closeMenu);
   document.addEventListener("keydown", function(e) { if (e.key === "Escape" && drawer.classList.contains("open")) closeMenu(); });
+})();
+</script>
+
+<script>
+(function() {
+  function produkSrc(src) {
+    return src ? src.replace(/assets\/(migrasi|ring-model)\//, "assets/produk/") : src;
+  }
+  function isWorn(src) { return /assets\/(migrasi|ring-model)\//.test(src || ""); }
+  function enhance(img) {
+    if (!img || img.dataset.duo || !isWorn(img.getAttribute("src"))) return;
+    img.dataset.duo = "1";
+    var a = document.createElement("img");
+    a.className = "duo-a";
+    a.src = produkSrc(img.getAttribute("src"));
+    a.alt = img.alt || "";
+    a.loading = "lazy";
+    img.classList.add("duo-b");
+    img.parentNode.insertBefore(a, img);
+  }
+  function enhanceAll() {
+    document.querySelectorAll(".shop-photo > img, .product-photo > img, .shop-card > img.shop-card-photo, .shop-suggest-photo > img").forEach(enhance);
+  }
+  enhanceAll();
+  var pending = false;
+  new MutationObserver(function() {
+    if (pending) return;
+    pending = true;
+    requestAnimationFrame(function() { pending = false; enhanceAll(); });
+  }).observe(document.body, { childList: true, subtree: true });
+
+  /* Slide dua foto di popup detail. */
+  var detailImg = document.getElementById("shopDetailPhotoImg");
+  if (!detailImg) return;
+  var photoBox = detailImg.parentNode;
+  var wornImg = document.createElement("img");
+  wornImg.className = "duo-slide-b";
+  wornImg.alt = "";
+  wornImg.hidden = true;
+  photoBox.appendChild(wornImg);
+  var dots = document.createElement("div");
+  dots.className = "duo-dots";
+  dots.hidden = true;
+  dots.innerHTML = '<button type="button" class="on" aria-label="Product photo"></button><button type="button" aria-label="Worn photo"></button>';
+  photoBox.appendChild(dots);
+  var slide = 0, guard = false;
+  function setSlide(i) {
+    slide = i;
+    photoBox.classList.toggle("show-worn", i === 1);
+    dots.children[0].classList.toggle("on", i === 0);
+    dots.children[1].classList.toggle("on", i === 1);
+  }
+  dots.children[0].addEventListener("click", function(e) { e.stopPropagation(); setSlide(0); });
+  dots.children[1].addEventListener("click", function(e) { e.stopPropagation(); setSlide(1); });
+  var touchX = null;
+  photoBox.addEventListener("touchstart", function(e) { touchX = e.touches[0].clientX; }, { passive: true });
+  photoBox.addEventListener("touchend", function(e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    touchX = null;
+    if (Math.abs(dx) > 40) setSlide(dx < 0 ? 1 : 0);
+  }, { passive: true });
+  new MutationObserver(function() {
+    if (guard) return;
+    var src = detailImg.getAttribute("src");
+    if (isWorn(src)) {
+      guard = true;
+      wornImg.src = src;
+      wornImg.alt = detailImg.alt || "";
+      wornImg.style.objectPosition = detailImg.style.objectPosition || "center 20%";
+      wornImg.hidden = false;
+      detailImg.src = produkSrc(src);
+      detailImg.style.objectPosition = "center";
+      dots.hidden = false;
+      setSlide(0);
+      guard = false;
+    } else if (!src) {
+      dots.hidden = true;
+      wornImg.hidden = true;
+    }
+  }).observe(detailImg, { attributes: true, attributeFilter: ["src"] });
 })();
 </script>
 </body>
