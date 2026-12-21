@@ -1,1 +1,0 @@
-{"$schema":"https://openapi.vercel.sh/vercel.json","redirects":[{"destination":"/shop","permanent":true,"source":"/belanja.html"},{"destination":"/journal","permanent":true,"source":"/artikel.html"}],"rewrites":[{"destination":"/belanja.html","source":"/shop"},{"destination":"/artikel.html","source":"/journal"}]}
