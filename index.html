@@ -4785,6 +4785,6 @@
 .hp-caption-name{font-family:Georgia,serif;font-size:16px;line-height:1.25;color:#111111}
 .hp-caption-price{font-family:Arial,sans-serif;font-size:14px;color:#B9975B}
 </style>
-<script>document.querySelectorAll('.product-card[data-product],.look-card[data-product],.shop-card[data-product]').forEach(function(c){if(c.querySelector('.hp-caption'))return;var s=document.createElement('span');s.className='hp-caption';s.innerHTML='<span class="hp-caption-name"></span><span class="hp-caption-price"></span>';s.children[0].textContent=c.dataset.product;s.children[1].textContent=c.dataset.price||'';(c.querySelector('.product-photo,.shop-card-photo')||c).appendChild(s);});</script>
+<script>document.querySelectorAll('.product-card,.look-card,.shop-card').forEach(function(c){if(c.querySelector('.hp-caption'))return;var s=document.createElement('span');s.className='hp-caption';s.innerHTML='<span class="hp-caption-name"></span><span class="hp-caption-price"></span>';var P={'Ivory Couture Floral Draped Blouse':'Rp650.000','Blush Ruffle Corset Dress':'Rp950.000','Ivory Bouclé Blazer with Gold Buttons':'Rp900.000','Ivory Crystal-Embellished Asymmetrical Gown':'Rp1.000.000','Winter Rose Cape Dress':'Rp900.000','Ivory Wisteria Kimono':'Rp800.000'};var n=c.dataset.product||c.dataset.look||(c.querySelector('img')||{}).alt||'';s.children[0].textContent=n;s.children[1].textContent=c.dataset.price||P[n]||'';(c.querySelector('.product-photo,.shop-card-photo')||c).appendChild(s);});</script>
 </body>
 </html>
