@@ -2287,6 +2287,7 @@
     <div class="headline-block">
       <h1>Where ideas become endless<br>possibilities</h1>
       <p class="subheadline">Welcome to the Maison Reine Boutique</p>
+      <a class="hero-cta" href="belanja.html"><span>Shop the Collection</span><span aria-hidden="true">&rarr;</span></a>
     </div>
 
     <div class="spacer"></div>
@@ -4775,5 +4776,15 @@
   render();
 })();
 </script>
+<style>
+.hero-cta{box-sizing:border-box;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;max-width:calc(100vw - 88px);margin-top:26px;padding:16px 36px;background-image:linear-gradient(120deg,#B9975B,#C9A96A 55%,#E3CFA3);background-size:165% 100%;border:0;border-radius:999px;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;white-space:nowrap;box-shadow:0 14px 34px rgba(0,0,0,.42),0 0 22px rgba(201,169,106,.22);transition:background-position .6s ease,box-shadow .45s ease}
+.hero-cta:hover{background-position:100% 0;box-shadow:0 16px 38px rgba(0,0,0,.46),0 0 36px rgba(201,169,106,.42)}
+.product-card,.look-card,.shop-card{position:relative}
+.hp-caption{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;flex-direction:column;gap:2px;padding:12px 56px 12px 16px;background:rgba(250,247,242,.94);border-top:1px solid rgba(185,151,91,.45);text-align:left;opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease;pointer-events:none}
+.product-card:hover .hp-caption,.look-card:hover .hp-caption,.shop-card:hover .hp-caption{opacity:1;transform:none}
+.hp-caption-name{font-family:Georgia,serif;font-size:16px;line-height:1.25;color:#111111}
+.hp-caption-price{font-family:Arial,sans-serif;font-size:14px;color:#B9975B}
+</style>
+<script>document.querySelectorAll('.product-card[data-product],.look-card[data-product],.shop-card[data-product]').forEach(function(c){if(c.querySelector('.hp-caption'))return;var s=document.createElement('span');s.className='hp-caption';s.innerHTML='<span class="hp-caption-name"></span><span class="hp-caption-price"></span>';s.children[0].textContent=c.dataset.product;s.children[1].textContent=c.dataset.price||'';(c.querySelector('.product-photo,.shop-card-photo')||c).appendChild(s);});</script>
 </body>
 </html>
