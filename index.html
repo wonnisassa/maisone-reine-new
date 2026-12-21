@@ -2377,6 +2377,13 @@
   .shop-card, .product-card { box-shadow: 0 10px 26px rgba(17,17,17,0.12); }
   .shop-grid { gap: 18px; background: transparent; border: none; }
   .shop-info { background: #FAF7F2; z-index: 3; }
+  /* New Arrivals dan Discover muat satu layar: frame video dipendekkan, grid kartu terlihat tanpa scroll dalam. */
+  .new-arrivals-frame, .discover-frame { height: 42dvh; aspect-ratio: auto; }
+  .new-arrivals-grid, .discover-grid { gap: 18px; margin-top: 14px; }
+  .new-arrivals-grid .product-photo, .discover-grid .product-photo { height: 34dvh; }
+  .new-arrivals-grid .product-photo img, .discover-grid .product-photo img { height: 100%; aspect-ratio: auto; }
+  @media (max-width: 768px) { .new-arrivals-frame, .discover-frame { height: 34dvh; } .new-arrivals-grid .product-photo, .discover-grid .product-photo { height: 30dvh; } }
+
   /* Mosaic katalog: tinggi pasti satu layar, foto utuh, caption tidak menimpa. */
   .shop-grid.mosaic { height: calc(100dvh - 215px); max-height: 760px; min-height: 420px; margin-top: 98px; align-content: start; }
   .shop-grid.mosaic .shop-card { overflow: hidden; min-height: 0; background: radial-gradient(ellipse at 50% 38%, #F4F4F2 0%, #E9E9E6 58%, #DBDBD7 100%); }
