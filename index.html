@@ -2416,6 +2416,12 @@
   .new-arrivals-grid .product-card, .discover-grid .look-card { grid-column: auto !important; grid-row: auto !important; }
   .new-arrivals-grid .product-photo, .discover-grid .product-photo { height: 54dvh !important; }
   .new-arrivals-frame, .discover-frame { height: 28dvh !important; }
+
+  /* Section New Arrivals Discover full halaman. */
+  #new-arrivals, #discover { height: 100dvh; display: flex; flex-direction: column; }
+  .new-arrivals-inner, .discover-inner { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+  .new-arrivals-grid, .discover-grid { flex: 1; min-height: 0; }
+  .new-arrivals-grid .product-photo, .discover-grid .product-photo { height: 100% !important; }
   /* Mosaic katalog: tinggi pasti satu layar, foto utuh, caption tidak menimpa. */
   .shop-grid.mosaic { height: calc(100dvh - 215px); max-height: 760px; min-height: 420px; margin-top: 98px; align-content: start; }
   .shop-grid.mosaic .shop-card { overflow: hidden; min-height: 0; background: radial-gradient(ellipse at 50% 38%, #F4F4F2 0%, #E9E9E6 58%, #DBDBD7 100%); }
