@@ -4929,7 +4929,7 @@
   window.addEventListener("wheel", function(e) {
     if (overlayOpen()) return;
     var dir0 = e.deltaY > 0 ? 1 : -1;
-    if (Math.abs(e.deltaY) >= 4 && !atEdge(dir0)) return;
+    if (Math.abs(e.deltaY) >= 4 && !atEdge(dir0)) { e.preventDefault(); panels[index].scrollTop += e.deltaY; return; }
     e.preventDefault();
     lastWheelAt = Date.now();
     if (lock || Math.abs(e.deltaY) < 4) return;
