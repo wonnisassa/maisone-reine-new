@@ -191,9 +191,9 @@
   <button class="menu-drawer-close" id="menuDrawerClose" type="button" aria-label="Close menu">&times;</button>
   <p class="menu-drawer-title">Menu</p>
   <a class="menu-drawer-item" href="index.html">Home</a>
-  <a class="menu-drawer-item" href="belanja.html">Shop</a>
+  <a class="menu-drawer-item" href="shop">Shop</a>
   <a class="menu-drawer-item active" href="mixmatch.html">Mix and Match</a>
-  <a class="menu-drawer-item" href="artikel.html">Journal</a>
+  <a class="menu-drawer-item" href="journal">Journal</a>
   <a class="menu-drawer-item" href="our-story.html">Our Story</a>
   <a class="menu-drawer-item" href="client-care.html">Client Care</a>
   <a class="menu-drawer-item" href="tryon.html">AR Try-On</a>
@@ -252,9 +252,9 @@
   <div class="mm-footer-line"></div>
   <nav>
     <a href="index.html">Home</a>
-    <a href="belanja.html">Shop</a>
+    <a href="shop">Shop</a>
     <a href="mixmatch.html">Mix and Match</a>
-    <a href="artikel.html">Journal</a>
+    <a href="journal">Journal</a>
     <a href="our-story.html">Our Story</a>
     <a href="client-care.html">Client Care</a>
     <a href="tryon.html">AR Try-On</a>
@@ -275,7 +275,7 @@
   <div class="checkout-footer">
     <div class="checkout-subtotal">
       <span class="mm-total-label">Subtotal</span>
-      <span class="mm-total" id="checkoutTotal"></span>
+      <span class="mm-total" id="checkoutTotal">Rp0</span>
     </div>
     <a class="checkout-wa disabled" id="checkoutWa" aria-disabled="true" tabindex="-1" href="https://wa.me/62882007282358" target="_blank" rel="noopener">Checkout via WhatsApp</a>
   </div>
@@ -399,7 +399,7 @@
       card.type = "button";
       card.className = "mm-card" + (state[p.slot] === p.name ? " wearing" : "");
       card.innerHTML = '<span class="mm-wearing-badge">Wearing</span>'
-        + '<img src="' + p.photo + '" alt="' + p.name + '" loading="lazy">'
+        + '<img src="' + p.photo + '" alt="' + p.name + '" loading="lazy" decoding="async">'
         + '<span class="mm-card-body" style="display:block">'
         + '<span class="mm-card-name" style="display:block">' + p.name + "</span>"
         + '<span class="mm-card-meta" style="display:block">' + (OLD_COLLECTION[p.name] === activeCollection ? activeCollection : p.collection) + " Collection</span>"
@@ -643,7 +643,7 @@
       row.appendChild(bottom);
       box.appendChild(row);
     });
-    document.getElementById("checkoutTotal").textContent = cart.length ? formatPrice(total) : "";
+    document.getElementById("checkoutTotal").textContent = cart.length ? formatPrice(total) : "Rp0";
     var wa = document.getElementById("checkoutWa");
     if (cart.length) {
       wa.classList.remove("disabled");
