@@ -3874,10 +3874,10 @@
     });
     document.querySelectorAll(".shop-acc-body").forEach(function(body) { body.hidden = true; body.classList.remove("acc-open"); body.style.height = ""; body.style.paddingBottom = ""; });
     shopRenderSuggest(p);
-    var detailScroll = document.querySelector(".shop-detail-scroll");
-    if (detailScroll) detailScroll.scrollTop = 0;
     shopDetailBackdrop.hidden = false;
+    document.querySelectorAll(".shop-detail-scroll, .shop-detail-card, .shop-detail").forEach(function(el) { el.scrollTop = 0; });
     requestAnimationFrame(function() {
+      document.querySelectorAll(".shop-detail-scroll, .shop-detail-card, .shop-detail").forEach(function(el) { el.scrollTop = 0; });
       requestAnimationFrame(function() { shopDetailBackdrop.classList.add("show"); });
     });
   }
