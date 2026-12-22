@@ -224,7 +224,6 @@
 <main class="mm-main">
   <div class="mm-stage-wrap">
     <button class="mm-btn mm-btn-plain mm-stage-reset" id="resetBtnStage" type="button">Reset Mannequin</button>
-    <button class="mm-btn mm-btn-plain mm-stage-reset" id="backViewBtn" type="button" style="margin-left:8px">Back View</button>
     <div class="mm-stage" id="stage">
       <div class="mm-disc"></div>
     </div>
@@ -556,12 +555,6 @@
   }
   document.getElementById("resetBtn").addEventListener("click", resetMannequin);
   document.getElementById("resetBtnStage").addEventListener("click", resetMannequin);
-  var backView = false;
-  document.getElementById("backViewBtn").addEventListener("click", function() {
-    backView = !backView;
-    this.textContent = backView ? "Front View" : "Back View";
-    stage.style.transform = backView ? "scaleX(-1)" : "";
-  });
 
   /* Saved combinations */
   function getSaved() {
