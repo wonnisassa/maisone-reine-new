@@ -407,7 +407,7 @@
     var left = ANCHORS[a.left], right = ANCHORS[a.right], top = ANCHORS[a.top];
     var baseW = right.x - left.x + 19;
     var w = p.slot === "bottoms" ? baseW * waistScale(p) + 6 : baseW;
-    if (p.name === "Black Satin Halter Top with Lace Hem") w = 44;
+    if (p.name === "Black Satin Halter Top with Lace Hem") w = 40;
     return { w: w, t: top.y - (p.slot === "bottoms" ? 1.5 : 2), x: (left.x + right.x) / 2 - 50 + (p.slot === "bottoms" ? 1.5 : 0) };
   }
 
