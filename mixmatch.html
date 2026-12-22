@@ -396,11 +396,18 @@
     bottoms: {top:"waist", left:"hipDipLeft", right:"hipDipRight", bottom:"ankle"},
     scarves: {top:"neckBase", left:"shoulderLeft", right:"shoulderRight", bottom:"chestCenter"}
   };
+  var MANNEQUIN_WAIST_PERCENT = 46.3;
+  function waistScale(p) {
+    var waistWidthPercent = p.waistWidthPercent || (p.slot === "bottoms" ? 49 : 100);
+    return MANNEQUIN_WAIST_PERCENT / waistWidthPercent;
+  }
   function alignToAnchors(p) {
     var a = PRODUCT_ANCHORS[p.slot];
     if (!a) return {w:p.w, t:p.t, x:p.x || 0};
     var left = ANCHORS[a.left], right = ANCHORS[a.right], top = ANCHORS[a.top];
-    return { w: right.x - left.x + (p.slot === "bottoms" ? 30 : 19), t: top.y - (p.slot === "bottoms" ? 0.8 : 2), x: (left.x + right.x) / 2 - 50 };
+    var baseW = right.x - left.x + 19;
+    var w = p.slot === "bottoms" ? baseW * waistScale(p) / 0.945 * 0.945 : baseW;
+    return { w: w, t: top.y - (p.slot === "bottoms" ? 0.8 : 2), x: (left.x + right.x) / 2 - 50 };
   }
 
   function renderStage() {
