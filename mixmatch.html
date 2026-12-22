@@ -378,7 +378,9 @@
   neckLayer.style.top = "1.5%";
   neckLayer.style.display = "block";
   neckLayer.style.pointerEvents = "none";
-  neckLayer.style.clipPath = "inset(0 42% 86% 42%)";
+  neckLayer.style.clipPath = "inset(0 42% 85% 42%)";
+  neckLayer.style.webkitMaskImage = "linear-gradient(to bottom, black 82%, transparent 100%)";
+  neckLayer.style.maskImage = "linear-gradient(to bottom, black 82%, transparent 100%)";
 
   function renderStage() {
     CATEGORIES.forEach(function(c) {
