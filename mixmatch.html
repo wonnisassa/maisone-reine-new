@@ -406,7 +406,7 @@
     if (!a) return {w:p.w, t:p.t, x:p.x || 0};
     var left = ANCHORS[a.left], right = ANCHORS[a.right], top = ANCHORS[a.top];
     var baseW = right.x - left.x + 19;
-    var w = p.slot === "bottoms" ? baseW * waistScale(p) + 2 : baseW;
+    var w = p.slot === "bottoms" ? baseW * waistScale(p) + 4 : baseW;
     return { w: w, t: top.y - (p.slot === "bottoms" ? 0.8 : 2), x: (left.x + right.x) / 2 - 50 + (p.slot === "bottoms" ? 1.5 : 0) };
   }
 
