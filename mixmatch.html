@@ -400,7 +400,7 @@
     var a = PRODUCT_ANCHORS[p.slot];
     if (!a) return {w:p.w, t:p.t, x:p.x || 0};
     var left = ANCHORS[a.left], right = ANCHORS[a.right], top = ANCHORS[a.top];
-    return { w: right.x - left.x + 19, t: top.y - 2, x: (left.x + right.x) / 2 - 50 };
+    return { w: right.x - left.x + (p.slot === "bottoms" ? 22 : 19), t: top.y - (p.slot === "bottoms" ? 0.8 : 2), x: (left.x + right.x) / 2 - 50 };
   }
 
   function renderStage() {
