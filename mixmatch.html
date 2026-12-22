@@ -407,7 +407,7 @@
     var left = ANCHORS[a.left], right = ANCHORS[a.right], top = ANCHORS[a.top];
     var baseW = right.x - left.x + 19;
     var w = p.slot === "bottoms" ? baseW * waistScale(p) + 6 : baseW;
-    var OV = {"Ivory Ruffle Ribbon Blouse":{w:57,t:17.5,x:0},"Cocoa Lace-Trim Peplum Blouse":{w:60,t:15,x:0},"Black Satin Halter Top with Lace Hem":{w:38,t:15,x:0},"Ivory Tweed Cropped Blazer":{w:58,t:15.5,x:0},"Blush Tweed Cropped Blazer":{w:58,t:15,x:0},"Charcoal Wide-Leg Pleated Trousers":{w:62,t:36.5,x:0.5},"Ivory Couture Floral Draped Blouse":{w:58,t:17,x:0},"Sky Striped Shirt":{w:57,t:15,x:0},"Ivory Pocket Shirt":{w:57,t:15,x:0},"Navy Pleated Peplum Shirt":{w:60,t:15,x:0},"Noir Single-Button Blazer":{w:57,t:15,x:0},"Navy Double-Breasted Crest Blazer":{w:57,t:15,x:0}};
+    var OV = {"Ivory Ruffle Ribbon Blouse":{w:57,t:17.5,x:0},"Cocoa Lace-Trim Peplum Blouse":{w:60,t:15,x:0},"Black Satin Halter Top with Lace Hem":{w:38,t:15,x:0},"Ivory Tweed Cropped Blazer":{w:58,t:15.5,x:0},"Blush Tweed Cropped Blazer":{w:58,t:15,x:0},"Charcoal Wide-Leg Pleated Trousers":{w:62,t:36.5,x:0.5},"Ivory Couture Floral Draped Blouse":{w:58,t:17,x:0},"Sky Striped Shirt":{w:57,t:15,x:0},"Ivory Pocket Shirt":{w:57,t:15,x:0},"Navy Pleated Peplum Shirt":{w:60,t:15,x:0},"Noir Single-Button Blazer":{w:57,t:15,x:0},"Navy Double-Breasted Crest Blazer":{w:57,t:15,x:0},"Ivory Puff-Sleeve Tie-Cuff Shirt":{w:57,t:15,x:0},"Azure Striped Asymmetric Wrap Shirt":{w:57,t:15,x:0},"Ivory Satin Bow Blouse":{w:57,t:15,x:0},"Sky Bow Tie Blouse":{w:57,t:15,x:0}};
     if (OV[p.name]) return OV[p.name];
     return { w: w, t: top.y - (p.slot === "bottoms" ? 1.5 : 2), x: (left.x + right.x) / 2 - 50 + (p.slot === "bottoms" ? 0.5 : 0) };
   }
