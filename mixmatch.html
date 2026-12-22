@@ -372,6 +372,13 @@
   mannequinImg.style.width = "49.4%";
   mannequinImg.style.top = "1.5%";
   mannequinImg.style.display = "block";
+  var neckLayer = makeLayer("neck", 7);
+  neckLayer.src = MM_MANNEQUIN;
+  neckLayer.style.width = "49.4%";
+  neckLayer.style.top = "1.5%";
+  neckLayer.style.display = "block";
+  neckLayer.style.pointerEvents = "none";
+  neckLayer.style.clipPath = "inset(0 42% 86% 42%)";
 
   function renderStage() {
     CATEGORIES.forEach(function(c) {
