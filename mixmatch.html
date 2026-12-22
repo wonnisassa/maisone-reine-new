@@ -382,6 +382,27 @@
   neckLayer.style.webkitMaskImage = "linear-gradient(to bottom, black 78%, transparent 100%)";
   neckLayer.style.maskImage = "linear-gradient(to bottom, black 78%, transparent 100%)";
 
+
+  /* Anchor points mannequin, persen dari container */
+  var ANCHORS = {
+    neckBase: {x:50, y:15}, shoulderLeft: {x:31, y:18}, shoulderRight: {x:69, y:18},
+    chestCenter: {x:50, y:27}, waist: {x:50, y:38}, hipWidest: {x:50, y:45},
+    hipDipLeft: {x:32, y:42}, hipDipRight: {x:68, y:42},
+    thighJoin: {x:50, y:52}, knee: {x:50, y:72}, ankle: {x:50, y:94}
+  };
+  var PRODUCT_ANCHORS = {
+    tops: {top:"neckBase", left:"shoulderLeft", right:"shoulderRight", bottom:"waist"},
+    outerwear: {top:"neckBase", left:"shoulderLeft", right:"shoulderRight", bottom:"hipWidest"},
+    bottoms: {top:"waist", left:"hipDipLeft", right:"hipDipRight", bottom:"ankle"},
+    scarves: {top:"neckBase", left:"shoulderLeft", right:"shoulderRight", bottom:"chestCenter"}
+  };
+  function alignToAnchors(p) {
+    var a = PRODUCT_ANCHORS[p.slot];
+    if (!a) return {w:p.w, t:p.t, x:p.x || 0};
+    var left = ANCHORS[a.left], right = ANCHORS[a.right], top = ANCHORS[a.top];
+    return { w: right.x - left.x + 19, t: top.y - 2, x: (left.x + right.x) / 2 - 50 };
+  }
+
   function renderStage() {
     CATEGORIES.forEach(function(c) {
       var img = layerEls[c.key];
@@ -389,9 +410,10 @@
       if (!name) { img.style.display = "none"; return; }
       var p = byName[name];
       img.src = p.cutout;
-      img.style.width = p.w + "%";
-      img.style.top = p.t + "%";
-      img.style.left = (50 + (p.x || 0)) + "%";
+      var al = alignToAnchors(p);
+      img.style.width = al.w + "%";
+      img.style.top = al.t + "%";
+      img.style.left = (50 + al.x) + "%";
       img.style.display = "block";
     });
   }
